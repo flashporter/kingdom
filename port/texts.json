@@ -1,0 +1,8 @@
+{
+  "why": "the game's texts name the mouse; on the console A is the mouse button after a game ends (port.json keys). ADAPTATION: the console has no mouse.",
+  "code": [
+    {"was": "click to retry", "now": "press A to retry", "in": "GameOverState"},
+    {"was": "Click to continue or wait to enter highscore.", "now": "Press A to continue.", "in": "PlayState",
+     "why": "there is no highscore board on the console (MochiScores); A continues from the last save"}
+  ]
+}

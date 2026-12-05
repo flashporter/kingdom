@@ -1,0 +1,116 @@
+as2c report
+classes written: 189
+parse errors: 0
+
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 88
+  Accessibility
+  AccessibilityProperties
+  ApplicationDomain
+  AsyncErrorEvent
+  AudioPlaybackMode
+  BevelFilter
+  BitmapFilterQuality
+  BitmapFilterType
+  BlendMode
+  CapsStyle
+  ContextMenu
+  ContextMenuBuiltInItems
+  ContextMenuEvent
+  ContextMenuItem
+  ConvolutionFilter
+  DefinitionError
+  DropShadowFilter
+  EOFError
+  ElementFormat
+  EvalError
+  ExplodingText
+  ExtensionContext
+  ExternalInterface
+  File
+  FileMode
+  FileStream
+  FlxBaker
+  FlxBumpmap
+  FlxButton
+  FlxEmitter
+  FlxMatrixblock
+  FlxTileblock
+  FocusEvent
+  FontDescription
+  FontLookup
+  FontPosture
+  FontStyle
+  FontType
+  FontWeight
+  GlowFilter
+  GradientType
+  IllegalOperationError
+  InterpolationMethod
+  InvalidSWFError
+  JointStyle
+  LineScaleMode
+  LoaderContext
+  MemoryError
+  MochiAd
+  MouseCursor
+  Multitouch
+  MultitouchInputMode
+  NativeApplication
+  NativeProcess
+  NativeProcessExitEvent
+  NativeProcessStartupInfo
+  PixelSnapping
+  QName
+  ScriptTimeoutError
+  SecurityDomain
+  ShaderFilter
+  ShaderInput
+  ShaderJob
+  ShaderParameter
+  SpreadMethod
+  StackOverflowError
+  StageDisplayState
+  StageOrientation
+  StageOrientationEvent
+  StageQuality
+  SystemIdleMode
+  TextBlock
+  TextElement
+  TextFieldAutoSize
+  TextFormatAlign
+  TextLine
+  TouchEvent
+  TransformGestureEvent
+  URLStream
+  Utils3D
+  VerifyError
+  Video
+  XMLNode
+  pkgfn_clearInterval
+  pkgfn_clearTimeout
+  pkgfn_registerClassAlias
+  pkgfn_sendToURL
+  pkgfn_setInterval
+
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 5
+  FlxG.as:288: _game._requestedState = new (FlxU.getClass(FlxU.getClassName(_game._state,false)))();
+  FlxU.as:295: static public function getClass(Name:String):Class
+  FlxU.as:297: return getDefinitionByName(Name) as Class;
+  FlxPreloader.as:127: var mainClass:Class = Class(getDefinitionByName(className));
+  PlayState.as:408: var classRef:Class = getDefinitionByName(objType) as Class;
+
+classes that crashed the tool: 0
+
+names no source defines (ReferenceError #1065 when reached, as in Flash Player): 1
+  GameOverState.as:32 MochiWrapper
+
+untranslated places (AS2C_TODO): 0
+
+texts changed by port/texts.json "code": 2 of 2
+  'click to retry' -> 'press A to retry': GameOverState.as:22
+  'Click to continue or wait to enter highscore.' -> 'Press A to continue.': PlayState.as:1102 PlayState.as:1103
+
+engine functions that are called but not declared in the engine headers: 0
+
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 229
+  A ALT ANY B BACKSLASH BACKSPACE C CAPSLOCK COMMA CONTROL D DELETE DOWN E EIGHT END ENTER ESCAPE F FIVE FOUR G GET H HEAD HOME I INSERT Img L LBRACKET LEFT M MINUS N NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO ONE OPTIONS P PAGEDOWN PAGEUP PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT S SCOREBOARD_ID SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB TEXT THREE TWO U UP V W X ZERO _mochiad_ctr_failed addChild addEventListener alive alpha ambient ambientAmount api_token api_url api_version apply args artist auto bitmapData blue boardID call callbackID callbackMethod callbackObject callee cancel clear click close code coins color cols concat connect consumable contrast count current darkness data enabled enterFrame error errorCode event f fade float fog get green handshake histogram id id3 inc init item key kill last lc left length listenLC loaderInfo loaderURL log m matrix mochiad_options mute n name newChannel numChildren object onClose onDataGet onDataPut onDisplay onError onEvent onReceive op open options os parameters paused phase play privateProperties progress properties push put rain red removeEventListener render resize retreat right rows saturation save score screen scroll scrollFactor select send servURL services servicesURL setChildIndex slice solid songName sound splice split stage stats status stop string substr t tag target text timeOfDay timeToNextPhase timer toJSON type unload value volume w walk watch widget width wind x y

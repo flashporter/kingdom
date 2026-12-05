@@ -1,5 +1,5 @@
 # title click then ride right to the village
-30 mouse down
-32 mouse up
-200 key RIGHT down
-2400 key RIGHT up
+30 btn A down
+32 btn A up
+200 btn RIGHT down
+2400 btn RIGHT up

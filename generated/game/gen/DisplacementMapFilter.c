@@ -1,0 +1,64 @@
+/* flash/filters/DisplacementMapFilter.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT DisplacementMapFilter_gvt = {
+	.BitmapFilter_clone = (void *)DisplacementMapFilter_clone,
+	.BitmapFilter_applyTo = (void *)DisplacementMapFilter_applyTo,
+};
+const As3Class DisplacementMapFilter_class = {
+	"DisplacementMapFilter", &BitmapFilter_class, NULL,
+	.gvt = &DisplacementMapFilter_gvt,
+};
+
+DisplacementMapFilter *DisplacementMapFilter_new(BitmapData *mapBitmap, Point *mapPoint, uint32_t componentX, uint32_t componentY, Number scaleX, Number scaleY, const char *mode, uint32_t color, Number alpha)
+{
+	DisplacementMapFilter *self = as3_alloc_obj(sizeof *self);
+	self->klass = &DisplacementMapFilter_class;
+	BitmapFilter_fields((BitmapFilter *)self);
+	DisplacementMapFilter_fields((DisplacementMapFilter *)self);
+	DisplacementMapFilter_ctor(self, mapBitmap, mapPoint, componentX, componentY, scaleX, scaleY, mode, color, alpha);
+	return self;
+}
+
+void DisplacementMapFilter_ctor(DisplacementMapFilter *self, BitmapData *mapBitmap, Point *mapPoint, uint32_t componentX, uint32_t componentY, Number scaleX, Number scaleY, const char *mode, uint32_t color, Number alpha)
+{
+	SUPER(BitmapFilter_ctor((BitmapFilter *)self));
+	AS3_STORE_WB(BitmapData *, self->mapBitmap, mapBitmap);
+	AS3_STORE_WB(Point *, self->mapPoint, ((mapPoint == NULL) ? Point_alloc(0, 0) : mapPoint));
+	self->componentX = componentX;
+	self->componentY = componentY;
+	self->scaleX = scaleX;
+	self->scaleY = scaleY;
+	AS3_STORE_WB(const char *, self->mode, mode);
+	self->color = color;
+	self->alpha = alpha;
+}
+
+BitmapFilter *DisplacementMapFilter_clone(DisplacementMapFilter *self)
+{
+	BitmapData *_t1;
+	Point *_t2;
+	AS3_SELF(self);
+	return (BitmapFilter *)(_t1 = self->mapBitmap, _t2 = Point_clone((Point *)self->mapPoint), DisplacementMapFilter_new(_t1, _t2, self->componentX, self->componentY, self->scaleX, self->scaleY, self->mode, self->color, self->alpha));
+	return NULL;
+}
+
+void DisplacementMapFilter_applyTo(DisplacementMapFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint)
+{
+	AS3_SELF(self);
+	if (self->mapBitmap != NULL) {
+		FilterNative_displacement(target, (const BitmapData *)source, (*sourceRect), (*destPoint), self->mapBitmap, (*self->mapPoint), self->componentX, self->componentY, self->scaleX, self->scaleY, self->mode, self->color, self->alpha);
+	}
+}
+
+/* the field initialisers of a library class: run by every X_new before the constructors */
+void DisplacementMapFilter_fields(DisplacementMapFilter *self)
+{
+	self->scaleX = NAN;
+	self->scaleY = NAN;
+	self->alpha = NAN;
+}
+
+void DisplacementMapFilter_static_init(void)
+{
+}

@@ -1,35 +1,24 @@
-# Kingdom 3DS
+# Kingdom
 
-Nintendo 3DS port of **Kingdom** by noio (music by Pez). The original ActionScript is translated line by line to C,
-with stereoscopic 3D, a water reflection that continues on the lower screen, and 3DS controls.
-Works on Old and New 3DS.
-
-All media is taken from the [original repository](https://github.com/noio/kingdom) and embedded in the .3dsx.
+**Kingdom** by noio (Thomas van den Berg), music Pez on the Nintendo 3DS. The game's own ActionScript, translated to C with [FlashPorter](https://github.com/flashporter/flashporter).
 
 ## Play
 
-1. Download **kingdom.3dsx** from [Releases](https://github.com/Reqrefusion/kingdom-3ds/releases) and copy it to `SD:/3ds/`.
-2. Start it from the Homebrew Launcher.
+Copy `kingdom.3dsx` to `SD:/3ds/` and start it from the Homebrew Launcher, or install `kingdom.cia` with FBI and start it from the HOME menu. Sound needs `SD:/3ds/dspfirm.cdc` (dumped from your own console). Saves go to `SD:/3ds/kingdom/`.
 
-Sound needs `SD:/3ds/dspfirm.cdc` (dumped from your own console). Saves and settings go to `SD:/3ds/kingdom-3ds/`.
-
-| | |
-| --- | --- |
-| D-pad / Circle Pad | ride, drop a coin (down or A) |
-| Title: A or touch / Y | new game / continue |
-| START | menu (3D depth, water, music, screen size) |
-| L + R | developer statistics |
+START + SELECT leaves the game.
 
 ## Build
 
-```sh
-python tools/build_release.py --sdk C:/devkitPro
+```
+python engine/tools/port.py build        release/kingdom.3dsx
+python engine/tools/port.py cia          release/kingdom.cia (needs makerom and bannertool)
 ```
 
-Needs devkitPro (devkitARM, libctru, Citro2D, Citro3D), Python 3.9+, Pillow and ffmpeg. Details: [docs/BUILDING.md](docs/BUILDING.md).
-Translating other Flash games the same way: [docs/PORTING_GUIDE.md](docs/PORTING_GUIDE.md).
+Needs devkitPro (3ds-dev), Python 3.9 or newer and Pillow.
 
-## License
+`engine/`, `generated/`, `assets/` and `flashporter.lock` are written by FlashPorter: changes made there by hand are lost. The game's own files are `original/` (its source), `port/` (functions replaced on the 3DS), `home/` (icon and banner), `tests/` and `port.json`.
 
-Kingdom and its assets are © 2013 Thomas "noio" van den Berg. This port is under the original license
-([LICENSE](LICENSE)): non-commercial, not for mobile phones, license included in every copy. See [COPYRIGHT.md](COPYRIGHT.md).
+## Source
+
+Original game: noio/kingdom.

@@ -1,0 +1,48 @@
+/* flash/events/HTTPStatusEvent.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const char *HTTPStatusEvent_HTTP_STATUS = "httpStatus";
+const char *HTTPStatusEvent_HTTP_RESPONSE_STATUS = "httpResponseStatus";
+
+static const GameVT HTTPStatusEvent_gvt = {
+	.Event_clone = (void *)HTTPStatusEvent_clone,
+};
+const As3Class HTTPStatusEvent_class = {
+	"HTTPStatusEvent", &Event_class, NULL,
+	.gvt = &HTTPStatusEvent_gvt,
+};
+
+HTTPStatusEvent *HTTPStatusEvent_new(const char *type, bool bubbles, bool cancelable, int32_t status, bool redirected)
+{
+	HTTPStatusEvent *self = as3_alloc_obj(sizeof *self);
+	self->klass = &HTTPStatusEvent_class;
+	Event_fields((Event *)self);
+	HTTPStatusEvent_fields((HTTPStatusEvent *)self);
+	HTTPStatusEvent_ctor(self, type, bubbles, cancelable, status, redirected);
+	return self;
+}
+
+void HTTPStatusEvent_ctor(HTTPStatusEvent *self, const char *type, bool bubbles, bool cancelable, int32_t status, bool redirected)
+{
+	SUPER(Event_ctor((Event *)self, type, bubbles, cancelable));
+	self->status = status;
+	self->redirected = redirected;
+}
+
+Event *HTTPStatusEvent_clone(HTTPStatusEvent *self)
+{
+	AS3_SELF(self);
+	return (Event *)HTTPStatusEvent_new(self->type, self->bubbles, self->cancelable, self->status, self->redirected);
+	return NULL;
+}
+
+/* the field initialisers of a library class: run by every X_new before the constructors */
+void HTTPStatusEvent_fields(HTTPStatusEvent *self)
+{
+	AS3_STORE_WB(As3List *, self->responseHeaders, List_new());
+	self->redirected = false;
+}
+
+void HTTPStatusEvent_static_init(void)
+{
+}

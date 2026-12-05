@@ -1,0 +1,24 @@
+{"frame": "#e8b84a",
+ "icon": [
+  {"pic": "original/assets/gfx/title.png", "crop": [232, 4, 48, 48]},
+  {"fill": "#2d5f88", "box": [0, 0, 1, 1]},
+  {"pic": "original/assets/gfx/title.png", "crop": [60, 88, 48, 22], "at": [24, 44]},
+  {"pic": "original/assets/gfx/king.png", "crop": [12, 24, 40, 40], "at": [24, 21]}
+ ],
+ "banner": [
+  {"pic": "original/assets/gfx/title.png", "crop": [26, 0, 256, 128]},
+  {"pic": "original/assets/gfx/title.png", "crop": [100, 1, 86, 31], "at": [45, 15]},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [10, 115]},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [30, 115], "flip": true},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [50, 115]},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [70, 115], "flip": true},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [90, 115]},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [110, 115], "flip": true},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [130, 115]},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [150, 115], "flip": true},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [170, 115]},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [190, 115], "flip": true},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [210, 115]},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [230, 115], "flip": true},
+  {"pic": "original/assets/gfx/title.png", "crop": [0, 104, 20, 24], "at": [250, 115]}
+ ]}

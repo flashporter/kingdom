@@ -1,0 +1,7 @@
+# ride to the village (converted from kingdom-3ds/tests/ride_village.txt)
+# freeze 900
+# title click then ride right to the village
+30 btn A down
+32 btn A up
+200 btn RIGHT down
+2400 btn RIGHT up

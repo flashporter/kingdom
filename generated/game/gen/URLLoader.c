@@ -1,0 +1,126 @@
+/* flash/net/URLLoader.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+typedef struct URLLoader_load_env URLLoader_load_env;
+struct URLLoader_load_env {
+	void *up;
+	URLLoader *self;
+	const char *url;
+	const char *text;
+	URLLoader *self_;
+	int32_t id;
+};
+static void URLLoader_fn1(URLLoader_load_env *_penv);
+static Any URLLoader_fn1_thunk(void *_penv, int argc, const Any *argv);
+
+static const GameVT URLLoader_gvt = {
+	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
+	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class URLLoader_class = {
+	"URLLoader", &EventDispatcher_class, NULL,
+	.gvt = &URLLoader_gvt,
+};
+
+URLLoader *URLLoader_new(URLRequest *request)
+{
+	URLLoader *self = as3_alloc_obj(sizeof *self);
+	self->klass = &URLLoader_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	URLLoader_fields((URLLoader *)self);
+	URLLoader_ctor(self, request);
+	return self;
+}
+
+void URLLoader_ctor(URLLoader *self, URLRequest *request)
+{
+	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
+	if (request != NULL) {
+		URLLoader_load((URLLoader *)self, request);
+	}
+}
+
+bool URLLoader_isLocal(const char *url)
+{
+	return (((url != NULL) && (as3_str_indexOf(AS3_NN(const char *, url), "://", 0) < 0)) && (as3_str_indexOf(AS3_NN(const char *, url), "mailto:", 0) != 0));
+	return false;
+}
+
+void URLLoader_load(URLLoader *self, URLRequest *request)
+{
+	AS3_SELF(self);
+	URLLoader_load_env *_env = as3_alloc_obj(sizeof *_env);
+	_env->up = NULL;
+	_env->self = self;
+	_env->url = NULL;
+	_env->text = NULL;
+	_env->self_ = NULL;
+	_env->id = 0;
+	AS3_STORE_WB(const char *, _env->url, AS3_NN(URLRequest *, request)->url);
+	AS3_STORE_WB(const char *, _env->text, (URLLoader_isLocal(_env->url) ? NativeFile_read(_env->url) : NULL));
+	AS3_STORE_WB(URLLoader *, _env->self_, self);
+	_env->id = ++self->_loading;
+	(TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)URLLoader_fn1, URLLoader_fn1_thunk, 0), 0, List_new(), false);
+}
+
+void URLLoader_close(URLLoader *self)
+{
+	AS3_SELF(self);
+	self->_loading++;
+}
+
+/* the field initialisers of a library class: run by every X_new before the constructors */
+void URLLoader_fields(URLLoader *self)
+{
+	self->data = ANY_UNDEF;
+	AS3_STORE_WB(const char *, self->dataFormat, "text");
+	self->bytesLoaded = 0;
+	self->bytesTotal = 0;
+	self->_loading = 0;
+}
+
+void URLLoader_static_init(void)
+{
+}
+
+static void URLLoader_fn1(URLLoader_load_env *_penv)
+{
+	(void)_penv;
+	Number _t1;
+	URLLoader *self = _penv->self;
+	(void)self;
+	if (_penv->id != AS3_NN(URLLoader *, _penv->self_)->_loading) {
+		return;
+	}
+	/* stopped (close) or replaced (load again) */
+	if (_penv->text == NULL) {
+		EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)HTTPStatusEvent_new(HTTPStatusEvent_HTTP_STATUS, false, false, 0, false));
+		EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2032: Stream Error. URL: ", _penv->url), 2032));
+		return;
+	}
+	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, Event_new(Event_OPEN, false, false));
+	AS3_NN(URLLoader *, _penv->self_)->bytesLoaded = AS3_UINT((_t1 = as3_strlen(AS3_NN(const char *, _penv->text)), AS3_NN(URLLoader *, _penv->self_)->bytesTotal = AS3_UINT(_t1), _t1));
+	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)ProgressEvent_new(ProgressEvent_PROGRESS, false, false, as3_strlen(AS3_NN(const char *, _penv->text)), as3_strlen(AS3_NN(const char *, _penv->text))));
+	if (as3_streq(AS3_NN(URLLoader *, _penv->self_)->dataFormat, URLLoaderDataFormat_VARIABLES)) {
+		AS3_STORE_WB_ANY(AS3_NN(URLLoader *, _penv->self_)->data, any_obj(URLVariables_new(_penv->text)));
+	} else {
+		AS3_STORE_WB_ANY(AS3_NN(URLLoader *, _penv->self_)->data, any_str(_penv->text));
+	}
+	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)HTTPStatusEvent_new(HTTPStatusEvent_HTTP_STATUS, false, false, 200, false));
+	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, Event_new(Event_COMPLETE, false, false));
+}
+
+static Any URLLoader_fn1_thunk(void *_penv, int argc, const Any *argv)
+{
+	(void)argc, (void)argv;
+	URLLoader_fn1(_penv);
+	return ANY_UNDEF;
+}
+

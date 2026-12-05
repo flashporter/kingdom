@@ -1,19 +1,62 @@
 {
-  "_about": "Project settings read by tools/port.py and tools/build_release.py. To port ANOTHER Flash game, copy this repository and change these values (see PORTING_GUIDE.md).",
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md); \"translated\": how the game is translated, \"3ds\": what belongs to that console.",
   "name": "kingdom",
-  "product": "kingdom",
   "title": "Kingdom",
-  "data_root": "sdmc:/3ds/kingdom-3ds",
+  "description": "Kingdom (Flixel) for Nintendo 3DS",
+  "author": "noio (Thomas van den Berg), music Pez / FlashPorter",
   "original_repo": "noio/kingdom",
-  "original_commit": "56d4e622461b72df8fa8f69d09fbd63dab7a1346",
-  "source_dir": "work/kingdom-56d4e622461b72df8fa8f69d09fbd63dab7a1346",
-  "swf": "",
-  "assets": "translit_assets",
-  "host_exe": "kingdom_host.exe",
-  "devkitpro": "C:/devkitPro",
-  "azahar_exe": "",
-  "azahar_sdmc": "%APPDATA%/Azahar/sdmc",
-  "ruffle_exe": "",
-  "msvc_vcvars": "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Auxiliary/Build/vcvars64.bat",
-  "min_static_match_percent": 87.0
+  "asset_root": "original",
+  "3ds": {
+    "_keys": "A and a touch click in the menu; the D-Pad rides; Down or A drops a coin; A is the mouse button after a game ends too (PlayState's game over and GameOverState: 'press A to retry'; the game reads the mouse there only)",
+    "keys": [
+      [
+        "A",
+        65536,
+        "MenuState",
+        null
+      ],
+      [
+        "TOUCH",
+        65536,
+        "MenuState",
+        null
+      ],
+      [
+        "LEFT",
+        37,
+        null,
+        null
+      ],
+      [
+        "RIGHT",
+        39,
+        null,
+        null
+      ],
+      [
+        "DOWN",
+        40,
+        null,
+        null
+      ],
+      [
+        "A",
+        40,
+        null,
+        null
+      ],
+      [
+        "A",
+        65536,
+        "PlayState",
+        null
+      ],
+      [
+        "A",
+        65536,
+        "GameOverState",
+        null
+      ]
+    ]
+  }
 }

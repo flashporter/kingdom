@@ -1,3 +1,4 @@
+# written by FlashPorter (tools/game_repo/workflows): changes made here are lost with the next sync
 name: Build 3DSX
 
 on:
@@ -27,18 +28,18 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Install the conversion tools (ffmpeg for the music, Pillow for the images)
+      - name: Install Pillow (the icon)
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ffmpeg python3-pil ca-certificates
+          apt-get install -y --no-install-recommends python3 python3-pil ca-certificates
       - name: Make sure the 3DS libraries are present
         run: dkp-pacman -S --noconfirm --needed 3ds-citro2d 3ds-citro3d libctru || true
-      - name: Check Python syntax and the parity boundary
-        run: |
-          python3 -c "import ast,pathlib; [ast.parse(p.read_text(encoding='utf-8')) for folder in ['tools','tests'] for p in pathlib.Path(folder).rglob('*.py')]"
-          python3 tools/check_parity_boundary.py
-      - name: Build kingdom.3dsx (the original assets are downloaded, verified, converted and embedded)
-        run: python3 tools/build_release.py --sdk /opt/devkitpro
+      - name: engine/, generated/ and assets/ are what FlashPorter wrote
+        run: python3 engine/tools/port.py verify
+      - name: Build kingdom.3dsx
+        run: python3 engine/tools/port.py build
+        env:
+          DEVKITPRO: /opt/devkitpro
       - name: Upload the application
         uses: actions/upload-artifact@v7
         with:
@@ -55,7 +56,7 @@ jobs:
     permissions:
       contents: write
     concurrency:
-      group: publish-kingdom-release
+      group: publish-release
       cancel-in-progress: false
     steps:
       - name: Download the application
@@ -64,6 +65,7 @@ jobs:
           name: kingdom.3dsx
           path: release
       - name: Publish GitHub Release
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_NAME: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release_tag }}
@@ -78,7 +80,7 @@ jobs:
           fi
           git check-ref-format "refs/tags/$RELEASE_TAG"
           test -s release/kingdom.3dsx
-          NOTES='Copy kingdom.3dsx to SD:/3ds/. The images, music and sounds of the original open-source Kingdom are inside the file. Non-commercial use only: see LICENSE.'
+          NOTES='Copy kingdom.3dsx to SD:/3ds/.'
           if [[ "$RELEASE_TAG" == latest ]]; then
             if gh release view latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
               gh release upload latest release/kingdom.3dsx --repo "$GITHUB_REPOSITORY" --clobber

@@ -1,0 +1,5 @@
+# ride_village.txt of the hand port, for the translated program
+30 touch 160 150
+33 touch up
+200 btn RIGHT down
+2400 btn RIGHT up

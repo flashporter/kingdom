@@ -1,6 +1,57 @@
 /* mochi/as3/MochiScores.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+
 typedef struct MochiScores_showLeaderboard_env MochiScores_showLeaderboard_env;
 struct MochiScores_showLeaderboard_env {
 	void *up;
@@ -30,15 +81,11 @@ void MochiScores_ctor(MochiScores *self)
 
 void MochiScores_onClose(Any args)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	if ((any_to_bool(args) && any_eq(dyn_get_site(&_ds1, &MochiScores_class, args, "error"), any_bool(true))) && any_to_bool(MochiScores_onErrorHandler)) {
-		if (any_is_null(dyn_get_site(&_ds2, &MochiScores_class, args, "errorCode"))) {
-			dyn_set_site(&_ds3, &MochiScores_class, args, "errorCode", any_str("IOError"));
+	if ((any_to_bool(args) && any_eq(dyn_get_site(&_dx1, &MochiScores_class, args, "error"), any_bool(true))) && any_to_bool(MochiScores_onErrorHandler)) {
+		if (any_is_null(dyn_get_site(&_dx2, &MochiScores_class, args, "errorCode"))) {
+			dyn_set_site(&_dx3, &MochiScores_class, args, "errorCode", any_str("IOError"));
 		}
-		any_callv(MochiScores_onErrorHandler, 1, (Any[]){dyn_get_site(&_ds4, &MochiScores_class, args, "errorCode")});
+		any_callv(MochiScores_onErrorHandler, 1, (Any[]){dyn_get_site(&_dx4, &MochiScores_class, args, "errorCode")});
 		(MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_doClose();
 		return;
 	}
@@ -65,42 +112,6 @@ void MochiScores_setBoardID(const char *boardID)
  */
 void MochiScores_showLeaderboard(Any options)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
 	Number n = NAN;
 	MochiScores_showLeaderboard_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
@@ -109,40 +120,40 @@ void MochiScores_showLeaderboard(Any options)
 		(MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_setContainer(any_obj(NULL), true);
 		/* MochiServices.stayOnTop(); */
 		(MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_bringToTop(NULL);
-		if (!any_is_null(dyn_get_site(&_ds1, &MochiScores_class, options, "name"))) {
-			if (as3_is(any_to_inst(dyn_get_site(&_ds2, &MochiScores_class, options, "name")), &TextField_class)) {
-				if (any_to_num(dyn_get_site(&_ds3, &MochiScores_class, dyn_get_site(&_ds4, &MochiScores_class, dyn_get_site(&_ds5, &MochiScores_class, options, "name"), "text"), "length")) > 0) {
-					dyn_set_site(&_ds6, &MochiScores_class, options, "name", dyn_get_site(&_ds7, &MochiScores_class, dyn_get_site(&_ds8, &MochiScores_class, options, "name"), "text"));
+		if (!any_is_null(dyn_get_site(&_dx5, &MochiScores_class, options, "name"))) {
+			if (as3_is(any_to_inst(dyn_get_site(&_dx6, &MochiScores_class, options, "name")), &TextField_class)) {
+				if (any_to_num(dyn_get_site(&_dx9, &MochiScores_class, dyn_get_site(&_dx8, &MochiScores_class, dyn_get_site(&_dx7, &MochiScores_class, options, "name"), "text"), "length")) > 0) {
+					dyn_set_site(&_dx12, &MochiScores_class, options, "name", dyn_get_site(&_dx11, &MochiScores_class, dyn_get_site(&_dx10, &MochiScores_class, options, "name"), "text"));
 				}
 			}
 		}
-		if (!any_is_null(dyn_get_site(&_ds9, &MochiScores_class, options, "score"))) {
-			if (as3_is(any_to_inst(dyn_get_site(&_ds10, &MochiScores_class, options, "score")), &TextField_class)) {
-				if (any_to_num(dyn_get_site(&_ds11, &MochiScores_class, dyn_get_site(&_ds12, &MochiScores_class, dyn_get_site(&_ds13, &MochiScores_class, options, "score"), "text"), "length")) > 0) {
-					dyn_set_site(&_ds14, &MochiScores_class, options, "score", dyn_get_site(&_ds15, &MochiScores_class, dyn_get_site(&_ds16, &MochiScores_class, options, "score"), "text"));
+		if (!any_is_null(dyn_get_site(&_dx13, &MochiScores_class, options, "score"))) {
+			if (as3_is(any_to_inst(dyn_get_site(&_dx14, &MochiScores_class, options, "score")), &TextField_class)) {
+				if (any_to_num(dyn_get_site(&_dx17, &MochiScores_class, dyn_get_site(&_dx16, &MochiScores_class, dyn_get_site(&_dx15, &MochiScores_class, options, "score"), "text"), "length")) > 0) {
+					dyn_set_site(&_dx20, &MochiScores_class, options, "score", dyn_get_site(&_dx19, &MochiScores_class, dyn_get_site(&_dx18, &MochiScores_class, options, "score"), "text"));
 				}
-			} else if (as3_is(any_to_inst(dyn_get_site(&_ds17, &MochiScores_class, options, "score")), &MochiDigits_class)) {
-				dyn_set_site(&_ds18, &MochiScores_class, options, "score", dyn_get_site(&_ds19, &MochiScores_class, dyn_get_site(&_ds20, &MochiScores_class, options, "score"), "value"));
+			} else if (as3_is(any_to_inst(dyn_get_site(&_dx21, &MochiScores_class, options, "score")), &MochiDigits_class)) {
+				dyn_set_site(&_dx24, &MochiScores_class, options, "score", dyn_get_site(&_dx23, &MochiScores_class, dyn_get_site(&_dx22, &MochiScores_class, options, "score"), "value"));
 			}
-			n = any_to_num(dyn_get_site(&_ds21, &MochiScores_class, options, "score"));
+			n = any_to_num(dyn_get_site(&_dx25, &MochiScores_class, options, "score"));
 			/* check if score is a numeric value */
 			if (isnan(n)) {
-				As3_traceOn ? as3_trace(AS3_CAT("ERROR: Submitted score '", any_to_str(dyn_get_site(&_ds22, &MochiScores_class, options, "score")), "' will be rejected, score is 'Not a Number'")) : (void)0;
+				As3_traceOn ? as3_trace(AS3_CAT("ERROR: Submitted score '", any_to_str(dyn_get_site(&_dx26, &MochiScores_class, options, "score")), "' will be rejected, score is 'Not a Number'")) : (void)0;
 			} else if ((n == (-INFINITY)) || (n == INFINITY)) {
-				As3_traceOn ? as3_trace(AS3_CAT("ERROR: Submitted score '", any_to_str(dyn_get_site(&_ds23, &MochiScores_class, options, "score")), "' will be rejected, score is an infinite")) : (void)0;
+				As3_traceOn ? as3_trace(AS3_CAT("ERROR: Submitted score '", any_to_str(dyn_get_site(&_dx27, &MochiScores_class, options, "score")), "' will be rejected, score is an infinite")) : (void)0;
 			} else {
-				if (floor(n) != n) {
-					As3_traceOn ? as3_trace(AS3_CAT("WARNING: Submitted score '", any_to_str(dyn_get_site(&_ds24, &MochiScores_class, options, "score")), "' will be truncated")) : (void)0;
+				if (as3_floor(n) != n) {
+					As3_traceOn ? as3_trace(AS3_CAT("WARNING: Submitted score '", any_to_str(dyn_get_site(&_dx28, &MochiScores_class, options, "score")), "' will be truncated")) : (void)0;
 				}
-				dyn_set_site(&_ds25, &MochiScores_class, options, "score", any_num(n));
+				dyn_set_site(&_dx29, &MochiScores_class, options, "score", any_num(n));
 			}
 		}
-		if (!any_is_null(dyn_get_site(&_ds26, &MochiScores_class, options, "onDisplay"))) {
-			dyn_callv_site(&_ds27, &MochiScores_class, options, "onDisplay", 0, NULL);
+		if (!any_is_null(dyn_get_site(&_dx30, &MochiScores_class, options, "onDisplay"))) {
+			dyn_callv_site(&_dx31, &MochiScores_class, options, "onDisplay", 0, NULL);
 		} else {
 			if (!any_is_null(((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_get_clip()))) {
 				if (as3_is(any_to_inst(((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_get_clip())), &MovieClip_class)) {
-					dyn_callv_site(&_ds28, &MochiScores_class, ((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_get_clip()), "stop", 0, NULL);
+					dyn_callv_site(&_dx32, &MochiScores_class, ((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_get_clip()), "stop", 0, NULL);
 				} else {
 					As3_traceOn ? as3_trace("Warning: Container is not a MovieClip, cannot call default onDisplay.") : (void)0;
 				}
@@ -151,27 +162,27 @@ void MochiScores_showLeaderboard(Any options)
 	} else {
 		options = any_obj(Dict_new());
 		if (as3_is(any_to_inst(((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_get_clip())), &MovieClip_class)) {
-			dyn_callv_site(&_ds29, &MochiScores_class, ((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_get_clip()), "stop", 0, NULL);
+			dyn_callv_site(&_dx33, &MochiScores_class, ((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_get_clip()), "stop", 0, NULL);
 		} else {
 			As3_traceOn ? as3_trace("Warning: Container is not a MovieClip, cannot call default onDisplay.") : (void)0;
 		}
 	}
-	if (!any_is_null(dyn_get_site(&_ds30, &MochiScores_class, options, "onClose"))) {
-		MochiScores_onCloseHandler = dyn_get_site(&_ds31, &MochiScores_class, options, "onClose");
+	if (!any_is_null(dyn_get_site(&_dx34, &MochiScores_class, options, "onClose"))) {
+		MochiScores_onCloseHandler = dyn_get_site(&_dx35, &MochiScores_class, options, "onClose");
 	} else {
 		MochiScores_onCloseHandler = any_fn4(_env, (void *)MochiScores_fn1, MochiScores_fn1_thunk, 0);
 	}
-	if (!any_is_null(dyn_get_site(&_ds32, &MochiScores_class, options, "onError"))) {
-		MochiScores_onErrorHandler = dyn_get_site(&_ds33, &MochiScores_class, options, "onError");
+	if (!any_is_null(dyn_get_site(&_dx37, &MochiScores_class, options, "onError"))) {
+		MochiScores_onErrorHandler = dyn_get_site(&_dx38, &MochiScores_class, options, "onError");
 	} else {
 		MochiScores_onErrorHandler = any_obj(NULL);
 	}
-	if (any_is_null(dyn_get_site(&_ds34, &MochiScores_class, options, "boardID"))) {
+	if (any_is_null(dyn_get_site(&_dx39, &MochiScores_class, options, "boardID"))) {
 		if (MochiScores_boardID != NULL) {
-			dyn_set_site(&_ds35, &MochiScores_class, options, "boardID", any_str(MochiScores_boardID));
+			dyn_set_site(&_dx40, &MochiScores_class, options, "boardID", any_str(MochiScores_boardID));
 		}
 	}
-	(MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_warnID(any_coerce_str(dyn_get_site(&_ds36, &MochiScores_class, options, "boardID")), true);
+	(MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_warnID(any_coerce_str(dyn_get_site(&_dx41, &MochiScores_class, options, "boardID")), true);
 	As3_traceOn ? as3_trace("[MochiScores] NOTE: Security Sandbox Violation errors below are normal") : (void)0;
 	(MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_send("scores_showLeaderboard", any_obj(Dict_of(1, "options", options)), any_obj(NULL), any_fn(NULL, (void *)MochiScores_onClose));
 }
@@ -211,7 +222,7 @@ void MochiScores_submit(Number score, const char *name, Any callbackObj, Any cal
 	} else if ((score == (-INFINITY)) || (score == INFINITY)) {
 		As3_traceOn ? as3_trace(AS3_CAT("ERROR: Submitted score '", as3_num_str(score), "' will be rejected, score is an infinite")) : (void)0;
 	} else {
-		if (floor(score) != score) {
+		if (as3_floor(score) != score) {
 			As3_traceOn ? as3_trace(AS3_CAT("WARNING: Submitted score '", as3_num_str(score), "' will be truncated")) : (void)0;
 		}
 		score = score;
@@ -238,15 +249,6 @@ void MochiScores_requestList(Any callbackObj, Any callbackMethod)
  */
 Any MochiScores_scoresArrayToObjects(Any scores)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	Any so = ANY_NULL;
 	Number i = NAN;
 	Number j = NAN;
@@ -262,15 +264,15 @@ Any MochiScores_scoresArrayToObjects(Any scores)
 	for (_l1 = any_keys(scores), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		item = any_coerce_str(List_get(_l1, _i1));
 		if (as3_streq(any_typeof((dyn_index_in(&MochiScores_class, scores, any_str(item)))), "object")) {
-			if (!any_is_null(dyn_get_site(&_ds1, &MochiScores_class, dyn_index_in(&MochiScores_class, scores, any_str(item)), "cols")) && !any_is_null(dyn_get_site(&_ds2, &MochiScores_class, dyn_index_in(&MochiScores_class, scores, any_str(item)), "rows"))) {
+			if (!any_is_null(dyn_get_site(&_dx42, &MochiScores_class, dyn_index_in(&MochiScores_class, scores, any_str(item)), "cols")) && !any_is_null(dyn_get_site(&_dx43, &MochiScores_class, dyn_index_in(&MochiScores_class, scores, any_str(item)), "rows"))) {
 				dyn_index_set_in(&MochiScores_class, so, any_str(item), any_obj(List_new()));
 				o = dyn_index_in(&MochiScores_class, scores, any_str(item));
-				for (j = 0; j < any_to_num(dyn_get_site(&_ds3, &MochiScores_class, dyn_get_site(&_ds4, &MochiScores_class, o, "rows"), "length")); j++) {
+				for (j = 0; j < any_to_num(dyn_get_site(&_dx45, &MochiScores_class, dyn_get_site(&_dx44, &MochiScores_class, o, "rows"), "length")); j++) {
 					row_obj = any_obj(Dict_new());
-					for (i = 0; i < any_to_num(dyn_get_site(&_ds5, &MochiScores_class, dyn_get_site(&_ds6, &MochiScores_class, o, "cols"), "length")); i++) {
-						dyn_index_set_in(&MochiScores_class, row_obj, dyn_index_in(&MochiScores_class, dyn_get_site(&_ds7, &MochiScores_class, o, "cols"), any_num(i)), dyn_index_in(&MochiScores_class, dyn_index_in(&MochiScores_class, dyn_get_site(&_ds8, &MochiScores_class, o, "rows"), any_num(j)), any_num(i)));
+					for (i = 0; i < any_to_num(dyn_get_site(&_dx47, &MochiScores_class, dyn_get_site(&_dx46, &MochiScores_class, o, "cols"), "length")); i++) {
+						dyn_index_set_in(&MochiScores_class, row_obj, dyn_index_in(&MochiScores_class, dyn_get_site(&_dx49, &MochiScores_class, o, "cols"), any_num(i)), dyn_index_in(&MochiScores_class, dyn_index_in(&MochiScores_class, dyn_get_site(&_dx48, &MochiScores_class, o, "rows"), any_num(j)), any_num(i)));
 					}
-					dyn_callv_site(&_ds9, &MochiScores_class, dyn_index_in(&MochiScores_class, so, any_str(item)), "push", 1, (Any[]){row_obj});
+					dyn_callv_site(&_dx50, &MochiScores_class, dyn_index_in(&MochiScores_class, so, any_str(item)), "push", 1, (Any[]){row_obj});
 				}
 			} else {
 				dyn_index_set_in(&MochiScores_class, so, any_str(item), any_obj(Dict_new()));
@@ -295,7 +297,7 @@ static void MochiScores_fn1(MochiScores_showLeaderboard_env *_penv)
 {
 	(void)_penv;
 	if (as3_is(any_to_inst(((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_get_clip())), &MovieClip_class)) {
-		dyn_callv_in(&MochiScores_class, ((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_get_clip()), "play", 0, NULL);
+		dyn_callv_site(&_dx36, &MochiScores_class, ((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_get_clip()), "play", 0, NULL);
 	} else {
 		As3_traceOn ? as3_trace("Warning: Container is not a MovieClip, cannot call default onClose.") : (void)0;
 	}

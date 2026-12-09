@@ -1,6 +1,22 @@
 /* Utils.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+
 Number Utils_DEG_TO_RAD = NAN;
 As3List *Utils_ROMAN_VALUES;
 As3List *Utils_ROMAN_LETTERS;
@@ -228,9 +244,6 @@ uint32_t Utils_HSVtoRGB(Number h, Number s, Number v)
 
 Any Utils_RGBtoHSV(uint32_t color)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any rgb = ANY_NULL;
 	Number red = NAN;
 	Number green = NAN;
@@ -245,9 +258,9 @@ Any Utils_RGBtoHSV(uint32_t color)
 	Number delta_g = NAN;
 	Number delta_b = NAN;
 	rgb = Utils_getRGB(color);
-	red = ((Number)(any_to_num(dyn_get_site(&_ds1, NULL, rgb, "red"))) / 255);
-	green = ((Number)(any_to_num(dyn_get_site(&_ds2, NULL, rgb, "green"))) / 255);
-	blue = ((Number)(any_to_num(dyn_get_site(&_ds3, NULL, rgb, "blue"))) / 255);
+	red = ((Number)(any_to_num(dyn_get_site(&_dx1, NULL, rgb, "red"))) / 255);
+	green = ((Number)(any_to_num(dyn_get_site(&_dx2, NULL, rgb, "green"))) / 255);
+	blue = ((Number)(any_to_num(dyn_get_site(&_dx3, NULL, rgb, "blue"))) / 255);
 	min = Math_min(Math_min(red, green), blue);
 	max = Math_max(Math_max(red, green), blue);
 	delta = (max - min);
@@ -319,18 +332,6 @@ uint32_t Utils_interpolateColor(uint32_t color1, uint32_t color2, Number f)
 
 uint32_t Utils_interpolateColorAndAlpha(uint32_t color1, uint32_t color2, uint32_t steps, uint32_t currentStep)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	Any src1 = ANY_NULL;
 	Any src2 = ANY_NULL;
 	uint32_t a = 0;
@@ -339,10 +340,10 @@ uint32_t Utils_interpolateColorAndAlpha(uint32_t color1, uint32_t color2, uint32
 	uint32_t b = 0;
 	src1 = Utils_getRGB(color1);
 	src2 = Utils_getRGB(color2);
-	a = AS3_UINT(any_to_num(any_add(any_num((((Number)((((any_to_num(dyn_get_site(&_ds1, NULL, src2, "alpha")) - any_to_num(dyn_get_site(&_ds2, NULL, src1, "alpha")))) * currentStep)) / steps))), dyn_get_site(&_ds3, NULL, src1, "alpha"))));
-	r = AS3_UINT(any_to_num(any_add(any_num((((Number)((((any_to_num(dyn_get_site(&_ds4, NULL, src2, "red")) - any_to_num(dyn_get_site(&_ds5, NULL, src1, "red")))) * currentStep)) / steps))), dyn_get_site(&_ds6, NULL, src1, "red"))));
-	g = AS3_UINT(any_to_num(any_add(any_num((((Number)((((any_to_num(dyn_get_site(&_ds7, NULL, src2, "green")) - any_to_num(dyn_get_site(&_ds8, NULL, src1, "green")))) * currentStep)) / steps))), dyn_get_site(&_ds9, NULL, src1, "green"))));
-	b = AS3_UINT(any_to_num(any_add(any_num((((Number)((((any_to_num(dyn_get_site(&_ds10, NULL, src2, "blue")) - any_to_num(dyn_get_site(&_ds11, NULL, src1, "blue")))) * currentStep)) / steps))), dyn_get_site(&_ds12, NULL, src1, "blue"))));
+	a = AS3_UINT(any_to_num(any_add(any_num((((Number)((((any_to_num(dyn_get_site(&_dx4, NULL, src2, "alpha")) - any_to_num(dyn_get_site(&_dx5, NULL, src1, "alpha")))) * currentStep)) / steps))), dyn_get_site(&_dx6, NULL, src1, "alpha"))));
+	r = AS3_UINT(any_to_num(any_add(any_num((((Number)((((any_to_num(dyn_get_site(&_dx7, NULL, src2, "red")) - any_to_num(dyn_get_site(&_dx8, NULL, src1, "red")))) * currentStep)) / steps))), dyn_get_site(&_dx9, NULL, src1, "red"))));
+	g = AS3_UINT(any_to_num(any_add(any_num((((Number)((((any_to_num(dyn_get_site(&_dx10, NULL, src2, "green")) - any_to_num(dyn_get_site(&_dx11, NULL, src1, "green")))) * currentStep)) / steps))), dyn_get_site(&_dx12, NULL, src1, "green"))));
+	b = AS3_UINT(any_to_num(any_add(any_num((((Number)((((any_to_num(dyn_get_site(&_dx13, NULL, src2, "blue")) - any_to_num(dyn_get_site(&_dx14, NULL, src1, "blue")))) * currentStep)) / steps))), dyn_get_site(&_dx15, NULL, src1, "blue"))));
 	return Utils_getColor32(a, r, g, b);
 	return 0;
 }
@@ -442,7 +443,7 @@ const char *Utils_toRoman(int32_t n)
 	Number _t1;
 	s = "";
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, Utils_ROMAN_LETTERS)->length); i++) {
-		c = AS3_INT(floor(((Number)n / (any_to_num(List_get(Utils_ROMAN_VALUES, i))))));
+		c = AS3_INT(as3_floor(((Number)n / (any_to_num(List_get(Utils_ROMAN_VALUES, i))))));
 		_t1 = (n - (c * any_to_num(List_get(Utils_ROMAN_VALUES, i)))), n = AS3_INT(_t1), _t1;
 		while (c > 0) {
 			s = AS3_CAT(as3_str_add_any(s, List_get(Utils_ROMAN_LETTERS, i)));

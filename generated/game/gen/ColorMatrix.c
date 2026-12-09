@@ -1,6 +1,11 @@
 /* com/quasimondo/geom/ColorMatrix.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 As3List *ColorMatrix_COLOR_DEFICIENCY_TYPES;
 Number ColorMatrix_LUMA_R = 0.212671;
 Number ColorMatrix_LUMA_G = 0.71516;
@@ -44,13 +49,10 @@ ColorMatrix *ColorMatrix_new(Any mat)
  */
 void ColorMatrix_ctor(ColorMatrix *self, Any mat)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	if (as3_is(any_to_inst(mat), &ColorMatrix_class)) {
-		AS3_STORE_WB(As3List *, self->matrix, ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &ColorMatrix_class, dyn_get_site(&_ds2, &ColorMatrix_class, mat, "matrix"), "concat", 0, NULL))));
+		AS3_STORE_WB(As3List *, self->matrix, ((As3List *)any_to_obj(dyn_callv_site(&_dx2, &ColorMatrix_class, dyn_get_site(&_dx1, &ColorMatrix_class, mat, "matrix"), "concat", 0, NULL))));
 	} else if (as3_is(any_to_inst(mat), &As3List_class)) {
-		AS3_STORE_WB(As3List *, self->matrix, ((As3List *)any_to_obj(dyn_callv_site(&_ds3, &ColorMatrix_class, mat, "concat", 0, NULL))));
+		AS3_STORE_WB(As3List *, self->matrix, ((As3List *)any_to_obj(dyn_callv_site(&_dx3, &ColorMatrix_class, mat, "concat", 0, NULL))));
 	} else {
 		ColorMatrix_reset((ColorMatrix *)self);
 	}
@@ -696,7 +698,6 @@ void ColorMatrix_RGB2YIQ(ColorMatrix *self)
  */
 void ColorMatrix_autoDesaturate(ColorMatrix *self, BitmapData *bitmapData, bool stretchLevels, bool outputToBlueOnly)
 {
-	static As3DynSite _ds1;
 	As3List *histogram = NULL;
 	Number sum_r = NAN;
 	Number sum_g = NAN;
@@ -709,7 +710,7 @@ void ColorMatrix_autoDesaturate(ColorMatrix *self, BitmapData *bitmapData, bool 
 	Number offset = NAN;
 	Number f = NAN;
 	AS3_SELF(self);
-	histogram = ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &ColorMatrix_class, any_obj(bitmapData), "histogram", 1, (Any[]){any_rect(as3_copy((Rectangle[]){BitmapData_get_rect(bitmapData)}, sizeof(Rectangle)))})));
+	histogram = ((As3List *)any_to_obj(dyn_callv_site(&_dx4, &ColorMatrix_class, any_obj(bitmapData), "histogram", 1, (Any[]){any_rect(as3_copy((Rectangle[]){BitmapData_get_rect(bitmapData)}, sizeof(Rectangle)))})));
 	sum_r = 0;
 	sum_g = 0;
 	sum_b = 0;

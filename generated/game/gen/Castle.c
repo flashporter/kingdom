@@ -1,6 +1,8 @@
 /* Castle.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const char Castle_CastleImg[] = "/assets/gfx/castle.png";
 int32_t Castle_POST = 0;
 int32_t Castle_PLATFORM = 1;
@@ -87,12 +89,11 @@ void Castle_ctor(Castle *self, Number X, Number Y)
 
 void Castle_morph(Castle *self, int32_t stage)
 {
-	static As3DynSite _ds1;
 	Citizen *archer = NULL;
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->archer_positions, ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &Castle_class, dyn_index_in(&Castle_class, any_obj(Castle_ARCHER_POSITIONS), List_get(Castle_ARCHER_POSITION_INDEX, stage)), "slice", 0, NULL))));
+	AS3_STORE_WB(As3List *, self->archer_positions, ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &Castle_class, dyn_index_in(&Castle_class, any_obj(Castle_ARCHER_POSITIONS), List_get(Castle_ARCHER_POSITION_INDEX, stage)), "slice", 0, NULL))));
 	for (_l1 = AS3_NN(FlxGroup *, self->archers)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;

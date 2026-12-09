@@ -1,6 +1,33 @@
 /* mochi/as3/MochiInventory.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+
 const char *MochiInventory_CONSUMER_KEY = "MochiConsumables";
 const char *MochiInventory_KEY_SALT = " syncMaint\001";
 const char *MochiInventory_READY = "InvReady";
@@ -89,62 +116,32 @@ void MochiInventory_removeEventListener(const char *eventType, Any delegate)
 
 void MochiInventory_newItems(MochiInventory *self, Any event)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
 	AS3_SELF(self);
-	if (!(any_to_bool(dyn_index_in(&MochiInventory_class, any_obj(self), any_str(AS3_CAT(as3_any_add_str(dyn_get_site(&_ds1, &MochiInventory_class, event, "id"), MochiInventory_KEY_SALT))))))) {
-		dyn_index_set_in(&MochiInventory_class, any_obj(self), any_str(AS3_CAT(as3_any_add_str(dyn_get_site(&_ds2, &MochiInventory_class, event, "id"), MochiInventory_KEY_SALT))), any_num(0));
+	if (!(any_to_bool(dyn_index_in(&MochiInventory_class, any_obj(self), any_str(AS3_CAT(as3_any_add_str(dyn_get_site(&_dx1, &MochiInventory_class, event, "id"), MochiInventory_KEY_SALT))))))) {
+		dyn_index_set_in(&MochiInventory_class, any_obj(self), any_str(AS3_CAT(as3_any_add_str(dyn_get_site(&_dx2, &MochiInventory_class, event, "id"), MochiInventory_KEY_SALT))), any_num(0));
 	}
-	if (!(any_to_bool(dyn_index_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_ds3, &MochiInventory_class, event, "id"))))) {
-		dyn_index_set_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_ds4, &MochiInventory_class, event, "id"), any_num(0));
+	if (!(any_to_bool(dyn_index_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_dx3, &MochiInventory_class, event, "id"))))) {
+		dyn_index_set_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_dx4, &MochiInventory_class, event, "id"), any_num(0));
 	}
-	dyn_index_set_in(&MochiInventory_class, any_obj(self), any_str(AS3_CAT(as3_any_add_str(dyn_get_site(&_ds5, &MochiInventory_class, event, "id"), MochiInventory_KEY_SALT))), any_add(dyn_index_in(&MochiInventory_class, any_obj(self), any_str(AS3_CAT(as3_any_add_str(dyn_get_site(&_ds6, &MochiInventory_class, event, "id"), MochiInventory_KEY_SALT)))), dyn_get_site(&_ds7, &MochiInventory_class, event, "count")));
-	dyn_index_set_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_ds8, &MochiInventory_class, event, "id"), any_add(dyn_index_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_ds9, &MochiInventory_class, event, "id")), dyn_get_site(&_ds10, &MochiInventory_class, event, "count")));
+	dyn_index_set_in(&MochiInventory_class, any_obj(self), any_str(AS3_CAT(as3_any_add_str(dyn_get_site(&_dx5, &MochiInventory_class, event, "id"), MochiInventory_KEY_SALT))), any_add(dyn_index_in(&MochiInventory_class, any_obj(self), any_str(AS3_CAT(as3_any_add_str(dyn_get_site(&_dx5, &MochiInventory_class, event, "id"), MochiInventory_KEY_SALT)))), dyn_get_site(&_dx6, &MochiInventory_class, event, "count")));
+	dyn_index_set_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_dx7, &MochiInventory_class, event, "id"), any_add(dyn_index_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_dx7, &MochiInventory_class, event, "id")), dyn_get_site(&_dx8, &MochiInventory_class, event, "count")));
 	/* Do consumables! */
-	if (dyn_bool_site(&_ds11, &MochiInventory_class, event, "privateProperties") && dyn_bool_site(&_ds12, &MochiInventory_class, dyn_get_site(&_ds13, &MochiInventory_class, event, "privateProperties"), "consumable")) {
-		if (!(any_to_bool(dyn_index_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_ds14, &MochiInventory_class, dyn_get_site(&_ds15, &MochiInventory_class, event, "privateProperties"), "tag"))))) {
-			dyn_index_set_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_ds16, &MochiInventory_class, dyn_get_site(&_ds17, &MochiInventory_class, event, "privateProperties"), "tag"), any_num(0));
+	if (dyn_bool_site(&_dx9, &MochiInventory_class, event, "privateProperties") && dyn_bool_site(&_dx11, &MochiInventory_class, dyn_get_site(&_dx10, &MochiInventory_class, event, "privateProperties"), "consumable")) {
+		if (!(any_to_bool(dyn_index_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_dx13, &MochiInventory_class, dyn_get_site(&_dx12, &MochiInventory_class, event, "privateProperties"), "tag"))))) {
+			dyn_index_set_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_dx15, &MochiInventory_class, dyn_get_site(&_dx14, &MochiInventory_class, event, "privateProperties"), "tag"), any_num(0));
 		}
-		dyn_index_set_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_ds18, &MochiInventory_class, dyn_get_site(&_ds19, &MochiInventory_class, event, "privateProperties"), "tag"), any_add(dyn_index_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_ds20, &MochiInventory_class, dyn_get_site(&_ds21, &MochiInventory_class, event, "privateProperties"), "tag")), any_num((any_to_num(dyn_get_site(&_ds22, &MochiInventory_class, dyn_get_site(&_ds23, &MochiInventory_class, event, "privateProperties"), "inc")) * any_to_num(dyn_get_site(&_ds24, &MochiInventory_class, event, "count"))))));
+		dyn_index_set_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_dx17, &MochiInventory_class, dyn_get_site(&_dx16, &MochiInventory_class, event, "privateProperties"), "tag"), any_add(dyn_index_in(&MochiInventory_class, any_obj(self), dyn_get_site(&_dx17, &MochiInventory_class, dyn_get_site(&_dx16, &MochiInventory_class, event, "privateProperties"), "tag")), any_num((any_to_num(dyn_get_site(&_dx19, &MochiInventory_class, dyn_get_site(&_dx18, &MochiInventory_class, event, "privateProperties"), "inc")) * any_to_num(dyn_get_site(&_dx20, &MochiInventory_class, event, "count"))))));
 	}
 }
 
 void MochiInventory_itemOwned(MochiInventory *self, Any event)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
-	dyn_index_set_in(&MochiInventory_class, self->_storeSync, dyn_get_site(&_ds1, &MochiInventory_class, event, "id"), any_obj(Dict_of(2, "properties", dyn_get_site(&_ds2, &MochiInventory_class, event, "properties"), "count", dyn_get_site(&_ds3, &MochiInventory_class, event, "count"))));
+	dyn_index_set_in(&MochiInventory_class, self->_storeSync, dyn_get_site(&_dx23, &MochiInventory_class, event, "id"), any_obj(Dict_of(2, "properties", dyn_get_site(&_dx21, &MochiInventory_class, event, "properties"), "count", dyn_get_site(&_dx22, &MochiInventory_class, event, "count"))));
 }
 
 void MochiInventory_getConsumableBag(MochiInventory *self, MochiUserData *userData)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	const char *key = NULL;
 	Number unsynced = NAN;
 	uint32_t _i1;
@@ -170,14 +167,14 @@ void MochiInventory_getConsumableBag(MochiInventory *self, MochiUserData *userDa
 	}
 	for (_l5 = any_keys(self->_storeSync), _i5 = 0; _l5 != NULL && _i5 < _l5->length; _i5++) {
 		key = any_coerce_str(List_get(_l5, _i5));
-		unsynced = any_to_num(dyn_get_site(&_ds1, &MochiInventory_class, dyn_index_in(&MochiInventory_class, self->_storeSync, any_str(key)), "count"));
+		unsynced = any_to_num(dyn_get_site(&_dx24, &MochiInventory_class, dyn_index_in(&MochiInventory_class, self->_storeSync, any_str(key)), "count"));
 		if (any_to_bool(dyn_index_in(&MochiInventory_class, self->_consumableProperties, any_str(AS3_CAT(key, MochiInventory_KEY_SALT))))) {
-			unsynced -= any_to_num(dyn_get_site(&_ds2, &MochiInventory_class, dyn_index_in(&MochiInventory_class, self->_consumableProperties, any_str(AS3_CAT(key, MochiInventory_KEY_SALT))), "value"));
+			unsynced -= any_to_num(dyn_get_site(&_dx25, &MochiInventory_class, dyn_index_in(&MochiInventory_class, self->_consumableProperties, any_str(AS3_CAT(key, MochiInventory_KEY_SALT))), "value"));
 		}
 		if (unsynced == 0) {
 			continue;
 		}
-		MochiInventory_newItems((MochiInventory *)self, any_obj(Dict_of(3, "id", any_str(key), "count", any_num(unsynced), "properties", dyn_get_site(&_ds3, &MochiInventory_class, dyn_index_in(&MochiInventory_class, self->_storeSync, any_str(key)), "properties"))));
+		MochiInventory_newItems((MochiInventory *)self, any_obj(Dict_of(3, "id", any_str(key), "count", any_num(unsynced), "properties", dyn_get_site(&_dx26, &MochiInventory_class, dyn_index_in(&MochiInventory_class, self->_storeSync, any_str(key)), "properties"))));
 	}
 	MochiInventory_triggerEvent(MochiInventory_READY, any_obj(Dict_new()));
 }

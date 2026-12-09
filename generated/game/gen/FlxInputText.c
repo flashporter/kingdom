@@ -147,7 +147,7 @@ void FlxInputText_onTextChange(FlxInputText *self, Event *event)
 			as3_throw(any_obj(Error_new(AS3_CAT("FlxInputText: Unknown filterMode (", as3_num_str(self->filterMode), ")"), 0)));
 			;
 		}
-		TextField_set_text(self->_textField, RegExp_stringReplace(TextField_get_text(self->_textField), pattern, any_str("")));
+		TextField_set_text(self->_textField, ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringReplace(TextField_get_text(self->_textField), pattern, any_str(""))));
 	}
 }
 

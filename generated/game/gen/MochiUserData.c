@@ -1,6 +1,17 @@
 /* mochi/as3/MochiUserData.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+
 Number MochiUserData_MAX_USER_ID_LENGTH = 36;
 Number MochiUserData_MAX_KEY_LENGTH = 20;
 Number MochiUserData_ERROR_CALLBACK_TIMEOUT = 100;
@@ -87,8 +98,6 @@ As3Bytes *MochiUserData_base64decode(MochiUserData *self, const char *str)
 
 void MochiUserData_request(MochiUserData *self, const char *volatile _operation, As3Bytes *volatile _data)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	const char *volatile api_url = NULL;
 	const char *volatile api_token = NULL;
 	URLVariables *volatile args = NULL;
@@ -105,8 +114,8 @@ void MochiUserData_request(MochiUserData *self, const char *volatile _operation,
 	}
 	AS3_STORE_WB(URLLoader *, self->_loader, URLLoader_new(NULL));
 	args = URLVariables_new(NULL);
-	dyn_set_site(&_ds1, &MochiUserData_class, any_obj(args), "op", any_str(_operation));
-	dyn_set_site(&_ds2, &MochiUserData_class, any_obj(args), "key", any_str(self->key));
+	dyn_set_site(&_dx1, &MochiUserData_class, any_obj(args), "op", any_str(_operation));
+	dyn_set_site(&_dx2, &MochiUserData_class, any_obj(args), "key", any_str(self->key));
 	req = URLRequest_new(AS3_CAT(((MochiSocial_inited ? (void)0 : MochiSocial_static_init()), MochiSocial_getAPIURL()), "/", "MochiUserData?", URLVariables_toString((URLVariables *)args)));
 	AS3_STORE_WB(const char *, AS3_NN(URLRequest *, req)->method, URLRequestMethod_POST);
 	AS3_STORE_WB(const char *, AS3_NN(URLRequest *, req)->contentType, "application/x-mochi-userdata");
@@ -138,7 +147,6 @@ void MochiUserData_request(MochiUserData *self, const char *volatile _operation,
 
 void MochiUserData_completeHandler(MochiUserData *self, Event *volatile event)
 {
-	static As3DynSite _ds1;
 	const char *_t2;
 	AS3_SELF(self);
 	{
@@ -146,7 +154,7 @@ void MochiUserData_completeHandler(MochiUserData *self, Event *volatile event)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			if (dyn_bool_site(&_ds1, &MochiUserData_class, AS3_NN(URLLoader *, self->_loader)->data, "length")) {
+			if (dyn_bool_site(&_dx3, &MochiUserData_class, AS3_NN(URLLoader *, self->_loader)->data, "length")) {
 				AS3_STORE_WB_ANY(self->data, MochiUserData_deserialize((MochiUserData *)self, ((As3Bytes *)any_to_obj(AS3_NN(URLLoader *, self->_loader)->data))));
 			} else {
 				AS3_STORE_WB_ANY(self->data, any_obj(NULL));
@@ -264,17 +272,13 @@ void MochiUserData_put(const char *key, Any obj, Any callback)
 
 void MochiUserData_onDataGet(MochiUserData *self, Any obj)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	As3Bytes *arr = NULL;
 	AS3_SELF(self);
-	if (dyn_bool_site(&_ds1, &MochiUserData_class, obj, "error")) {
-		self->isError = dyn_bool_site(&_ds2, &MochiUserData_class, obj, "error");
-		AS3_STORE_WB(const char *, self->errorCode, any_coerce_str(dyn_get_site(&_ds3, &MochiUserData_class, obj, "errorCode")));
+	if (dyn_bool_site(&_dx4, &MochiUserData_class, obj, "error")) {
+		self->isError = dyn_bool_site(&_dx5, &MochiUserData_class, obj, "error");
+		AS3_STORE_WB(const char *, self->errorCode, any_coerce_str(dyn_get_site(&_dx6, &MochiUserData_class, obj, "errorCode")));
 	} else {
-		arr = MochiUserData_base64decode((MochiUserData *)self, any_coerce_str(dyn_get_site(&_ds4, &MochiUserData_class, obj, "data")));
+		arr = MochiUserData_base64decode((MochiUserData *)self, any_coerce_str(dyn_get_site(&_dx7, &MochiUserData_class, obj, "data")));
 		AS3_STORE_WB_ANY(self->data, MochiUserData_deserialize((MochiUserData *)self, arr));
 	}
 	if (!any_is_null(self->callback)) {
@@ -284,13 +288,10 @@ void MochiUserData_onDataGet(MochiUserData *self, Any obj)
 
 void MochiUserData_onDataPut(MochiUserData *self, Any obj)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
-	if (dyn_bool_site(&_ds1, &MochiUserData_class, obj, "error")) {
-		self->isError = dyn_bool_site(&_ds2, &MochiUserData_class, obj, "error");
-		AS3_STORE_WB(const char *, self->errorCode, any_coerce_str(dyn_get_site(&_ds3, &MochiUserData_class, obj, "errorCode")));
+	if (dyn_bool_site(&_dx8, &MochiUserData_class, obj, "error")) {
+		self->isError = dyn_bool_site(&_dx9, &MochiUserData_class, obj, "error");
+		AS3_STORE_WB(const char *, self->errorCode, any_coerce_str(dyn_get_site(&_dx10, &MochiUserData_class, obj, "errorCode")));
 	}
 	if (!any_is_null(self->callback)) {
 		MochiUserData_performCallback((MochiUserData *)self);

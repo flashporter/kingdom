@@ -1,7 +1,7 @@
 /* mochi/as3/Base64Decoder.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table1[256] = {
+static const Number _table2[256] = {
 	64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64,
 	64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64,
 	64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 62, 64, 64, 64, 63,
@@ -190,6 +190,6 @@ void Base64Decoder_static_init(void)
 	if (Base64Decoder_inited)
 		return;
 	Base64Decoder_inited = true;
-	Base64Decoder_inverse = List_ofNums(_table1, 256);
+	Base64Decoder_inverse = List_ofNums(_table2, 256);
 }
 

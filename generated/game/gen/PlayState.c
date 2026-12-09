@@ -1,6 +1,11 @@
 /* PlayState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 const char PlayState_font[] = "assets/04b03.ttf";
 const char PlayState_LevelCity[] = "/assets/levels/compiled/fields.oel";
 const char PlayState_TilesImg[] = "/assets/gfx/tiles.png";
@@ -158,7 +163,6 @@ void PlayState_create(PlayState *self)
 
 void PlayState_setWeatherFromInput(PlayState *self)
 {
-	static As3DynSite _ds1;
 	const char *txt = NULL;
 	Any object = ANY_NULL;
 	Any w = ANY_NULL;
@@ -177,7 +181,7 @@ void PlayState_setWeatherFromInput(PlayState *self)
 		k = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&PlayState_class, w, any_str(k), dyn_index_in(&PlayState_class, AS3_NN(Weather *, self->weather)->targetState, any_str(k)));
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, object, any_str(k))) {
-			if (as3_streq(any_to_str(dyn_callv_site(&_ds1, &PlayState_class, dyn_index_in(&PlayState_class, object, any_str(k)), "substr", 2, (Any[]){any_num(0), any_num(2)})), "0x")) {
+			if (as3_streq(any_to_str(dyn_callv_site(&_dx1, &PlayState_class, dyn_index_in(&PlayState_class, object, any_str(k)), "substr", 2, (Any[]){any_num(0), any_num(2)})), "0x")) {
 				col = AS3_UINT(parseInt(any_to_str(dyn_index_in(&PlayState_class, object, any_str(k)))));
 				FlxG_log(any_str(AS3_CAT(k, ": ", as3_num_toString(col, 16))));
 				dyn_index_set_in(&PlayState_class, w, any_str(k), any_num(col));
@@ -204,8 +208,6 @@ void PlayState_progressAll(PlayState *self)
 
 void PlayState_buildLevel(PlayState *self, const void *levelXML)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3Xml *oel = NULL;
 	const void *backdropFarGraphic = NULL;
 	const void *backdropCloseGraphic = NULL;
@@ -283,7 +285,7 @@ void PlayState_buildLevel(PlayState *self, const void *levelXML)
 	if (!any_eq(any_obj(Xml_child(oel, "backdrop")), ANY_UNDEF)) {
 		PlayState_buildObjects((PlayState *)self, Xml_child(Xml_childAt(oel, "backdrop", 0), "*"), self->backdrop);
 		for (i = 0; i < AS3_NN(FlxGroup *, self->backdrop)->length; i++) {
-			dyn_set_site(&_ds1, &PlayState_class, dyn_get_site(&_ds2, &PlayState_class, List_get(AS3_NN(FlxGroup *, self->backdrop)->members, i), "scrollFactor"), "x", any_num(0.5));
+			dyn_set_site(&_dx3, &PlayState_class, dyn_get_site(&_dx2, &PlayState_class, List_get(AS3_NN(FlxGroup *, self->backdrop)->members, i), "scrollFactor"), "x", any_num(0.5));
 		}
 	}
 	/* Add Ground Tiles */
@@ -848,7 +850,6 @@ void PlayState_daybreak(PlayState *self)
 
 void PlayState_saveProgress(PlayState *self)
 {
-	static As3DynSite _ds1;
 	int32_t numBeggars = 0;
 	As3List *numCitizens = NULL;
 	int32_t i = 0;
@@ -862,7 +863,7 @@ void PlayState_saveProgress(PlayState *self)
 	numBeggars = FlxGroup_countLiving((FlxGroup *)self->beggars);
 	numCitizens = LIST(any_num(0), any_num(0), any_num(0), any_num(0));
 	for (i = 0; i < AS3_NN(FlxGroup *, self->characters)->length; i++) {
-		if (!any_is_null(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)) && any_to_bool((dyn_get_site(&_ds1, &PlayState_class, List_get(AS3_NN(FlxGroup *, self->characters)->members, i), "alive")))) {
+		if (!any_is_null(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)) && any_to_bool((dyn_get_site(&_dx4, &PlayState_class, List_get(AS3_NN(FlxGroup *, self->characters)->members, i), "alive")))) {
 			_t1 = any_to_num(List_get(numCitizens, AS3_NN(Citizen *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)), Citizen)))->occupation)), List_set(numCitizens, AS3_NN(Citizen *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)), Citizen)))->occupation, any_add(List_get(numCitizens, AS3_NN(Citizen *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)), Citizen)))->occupation), any_num(1))), _t1;
 		}
 	}
@@ -909,17 +910,17 @@ void PlayState_setProgress(PlayState *self, const char *s)
 	PlayState_progressAll((PlayState *)self);
 	FlxG_flash(0xFFFFFFFFu, 3, any_obj(NULL), false);
 	FlxG_log(any_str(AS3_CAT("Skip to ", s)));
-	newDay = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("D(\\d+)"), "")), 1))));
-	ph = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("A(\\d+)"), "")), 1))));
-	playerX = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("X(\\d+)"), "")), 1))));
-	numBeggars = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("B(\\d+)"), "")), 1))));
-	numPoor = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("P(\\d+)"), "")), 1))));
-	numFarmers = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("F(\\d+)"), "")), 1))));
-	numHunters = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("H(\\d+)"), "")), 1))));
-	wallStages = RegExp_stringMatch(s, RegExp_new(any_str("W(\\d)(\\d)(\\d)(\\d)(\\d)(\\d)"), ""));
-	castleStage = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("C(\\d)"), "")), 1))));
-	shopSupply = RegExp_stringMatch(s, RegExp_new(any_str("S(\\d)(\\d)"), ""));
-	gold = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("G(\\d)"), "")), 1))));
+	newDay = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("D(\\d+)"), ""))), 1))));
+	ph = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("A(\\d+)"), ""))), 1))));
+	playerX = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("X(\\d+)"), ""))), 1))));
+	numBeggars = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("B(\\d+)"), ""))), 1))));
+	numPoor = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("P(\\d+)"), ""))), 1))));
+	numFarmers = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("F(\\d+)"), ""))), 1))));
+	numHunters = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("H(\\d+)"), ""))), 1))));
+	wallStages = ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("W(\\d)(\\d)(\\d)(\\d)(\\d)(\\d)"), "")));
+	castleStage = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("C(\\d)"), ""))), 1))));
+	shopSupply = ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("S(\\d)(\\d)"), "")));
+	gold = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("G(\\d)"), ""))), 1))));
 	while (FlxGroup_countLiving((FlxGroup *)self->beggars) < numBeggars) {
 		FlxGroup_add((FlxGroup *)self->beggars, (FlxBasic *)Citizen_new(AS3_INT(((Number)((self->kingdomRight + self->kingdomLeft)) / 2)), 0));
 	}

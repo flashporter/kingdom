@@ -92,7 +92,7 @@ void Light_draw(Light *self)
 	AS3_SELF(self);
 	if (self->burning) {
 		FlxObject_getScreenXY((FlxObject *)self, self->_point, NULL);
-		_t1 = self->beam, _t2 = AS3_INT(floor((AS3_NN(FlxPoint *, self->_point)->x - ((Number)(AS3_NN(FlxSprite *, self->beam)->width) / 2)))), FlxSprite_stamp((FlxSprite *)self->darkness, _t1, _t2, AS3_INT(floor((AS3_NN(FlxPoint *, self->_point)->y - ((Number)(AS3_NN(FlxSprite *, self->beam)->height) / 2)))));
+		_t1 = self->beam, _t2 = AS3_INT(as3_floor((AS3_NN(FlxPoint *, self->_point)->x - ((Number)(AS3_NN(FlxSprite *, self->beam)->width) / 2)))), FlxSprite_stamp((FlxSprite *)self->darkness, _t1, _t2, AS3_INT(as3_floor((AS3_NN(FlxPoint *, self->_point)->y - ((Number)(AS3_NN(FlxSprite *, self->beam)->height) / 2)))));
 	}
 	SUPER(FlxSprite_draw((FlxSprite *)self));
 }

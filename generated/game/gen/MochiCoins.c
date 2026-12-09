@@ -1,6 +1,9 @@
 /* mochi/as3/MochiCoins.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 typedef struct MochiCoins_$static_static_env MochiCoins_$static_static_env;
 struct MochiCoins_$static_static_env {
 	void *up;
@@ -70,8 +73,7 @@ void MochiCoins_showStore(Any options)
  */
 void MochiCoins_showItem(Any options)
 {
-	static As3DynSite _ds1;
-	if ((!(any_to_bool(options))) || (!as3_streq(any_typeof((dyn_get_site(&_ds1, &MochiCoins_class, options, "item"))), "string"))) {
+	if ((!(any_to_bool(options))) || (!as3_streq(any_typeof((dyn_get_site(&_dx1, &MochiCoins_class, options, "item"))), "string"))) {
 		As3_traceOn ? as3_trace("ERROR: showItem call must pass an Object with an item key") : (void)0;
 		return;
 	}
@@ -87,8 +89,7 @@ void MochiCoins_showItem(Any options)
  */
 void MochiCoins_showVideo(Any options)
 {
-	static As3DynSite _ds1;
-	if ((!(any_to_bool(options))) || (!as3_streq(any_typeof((dyn_get_site(&_ds1, &MochiCoins_class, options, "item"))), "string"))) {
+	if ((!(any_to_bool(options))) || (!as3_streq(any_typeof((dyn_get_site(&_dx2, &MochiCoins_class, options, "item"))), "string"))) {
 		As3_traceOn ? as3_trace("ERROR: showVideo call must pass an Object with an item key") : (void)0;
 		return;
 	}

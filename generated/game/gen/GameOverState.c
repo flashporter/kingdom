@@ -1,6 +1,11 @@
 /* GameOverState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 typedef struct GameOverState_create_env GameOverState_create_env;
 struct GameOverState_create_env {
 	void *up;
@@ -42,8 +47,6 @@ void GameOverState_ctor(GameOverState *self, int32_t nightsSurvived)
 
 void GameOverState_create(GameOverState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	FlxText *t = NULL;
 	Any o = ANY_NULL;
 	const char *boardID = NULL;
@@ -62,8 +65,8 @@ void GameOverState_create(GameOverState *self)
 	FlxText_set_alignment(t, "center");
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)t);
 	AS3_STORE_WB(const char *, AS3_NN(Stage *, FlxG_get_stage())->displayState, "normal");
-	o = any_obj(Dict_of(2, "n", dyn_get_site(&_ds1, &GameOverState_class, as3_undefined_name("MochiWrapper"), "SCOREBOARD_ID"), "f", any_fn4(_env, (void *)GameOverState_fn1, GameOverState_fn1_thunk, 2)));
-	boardID = any_coerce_str(dyn_callv_site(&_ds2, &GameOverState_class, o, "f", 2, (Any[]){any_num(0), any_str("")}));
+	o = any_obj(Dict_of(2, "n", dyn_get_site(&_dx1, &GameOverState_class, as3_undefined_name("MochiWrapper"), "SCOREBOARD_ID"), "f", any_fn4(_env, (void *)GameOverState_fn1, GameOverState_fn1_thunk, 2)));
+	boardID = any_coerce_str(dyn_callv_site(&_dx4, &GameOverState_class, o, "f", 2, (Any[]){any_num(0), any_str("")}));
 	MochiScores_showLeaderboard(any_obj(Dict_of(4, "boardID", any_str(boardID), "score", any_num(self->nights), "onDisplay", any_fn(self, (void *)GameOverState_onLeaderboardDisplay), "onClose", any_fn(self, (void *)GameOverState_onLeaderboardClose))));
 }
 
@@ -104,7 +107,7 @@ static const char *GameOverState_fn1(GameOverState_create_env *_penv, Any _this,
 	if (as3_strlen(AS3_NN(const char *, s)) == 16) {
 		return s;
 	}
-	return any_coerce_str(dyn_callv_in(&GameOverState_class, _this, "f", 2, (Any[]){any_num((i + 1)), any_str(AS3_CAT(s, any_to_str(dyn_index_in(&GameOverState_class, dyn_get_in(&GameOverState_class, _this, "n"), any_num(i)))))}));
+	return any_coerce_str(dyn_callv_site(&_dx2, &GameOverState_class, _this, "f", 2, (Any[]){any_num((i + 1)), any_str(AS3_CAT(s, any_to_str(dyn_index_in(&GameOverState_class, dyn_get_site(&_dx3, &GameOverState_class, _this, "n"), any_num(i)))))}));
 	return NULL;
 	return NULL;
 }

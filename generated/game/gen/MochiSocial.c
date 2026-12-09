@@ -1,6 +1,9 @@
 /* mochi/as3/MochiSocial.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 typedef struct MochiSocial_$static_static_env MochiSocial_$static_static_env;
 struct MochiSocial_$static_static_env {
 	void *up;
@@ -58,21 +61,19 @@ const char *MochiSocial_getVersion(void)
 
 const char *MochiSocial_getAPIURL(void)
 {
-	static As3DynSite _ds1;
 	if (!(any_to_bool(MochiSocial__user_info))) {
 		return NULL;
 	}
-	return any_coerce_str(dyn_get_site(&_ds1, &MochiSocial_class, MochiSocial__user_info, "api_url"));
+	return any_coerce_str(dyn_get_site(&_dx1, &MochiSocial_class, MochiSocial__user_info, "api_url"));
 	return NULL;
 }
 
 const char *MochiSocial_getAPIToken(void)
 {
-	static As3DynSite _ds1;
 	if (!(any_to_bool(MochiSocial__user_info))) {
 		return NULL;
 	}
-	return any_coerce_str(dyn_get_site(&_ds1, &MochiSocial_class, MochiSocial__user_info, "api_token"));
+	return any_coerce_str(dyn_get_site(&_dx2, &MochiSocial_class, MochiSocial__user_info, "api_token"));
 	return NULL;
 }
 

@@ -1,6 +1,9 @@
 /* mochi/as3/MochiEventDispatcher.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const As3Class MochiEventDispatcher_class = {
 	"MochiEventDispatcher", NULL, (void *(*)(void))MochiEventDispatcher_new,
 };
@@ -21,16 +24,14 @@ void MochiEventDispatcher_ctor(MochiEventDispatcher *self)
 
 void MochiEventDispatcher_addEventListener(MochiEventDispatcher *self, const char *event, Any delegate)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	/* Make sure we don't refire events */
 	MochiEventDispatcher_removeEventListener((MochiEventDispatcher *)self, event, delegate);
-	dyn_callv_site(&_ds1, &MochiEventDispatcher_class, dyn_index_in(&MochiEventDispatcher_class, self->eventTable, any_str(event)), "push", 1, (Any[]){delegate});
+	dyn_callv_site(&_dx1, &MochiEventDispatcher_class, dyn_index_in(&MochiEventDispatcher_class, self->eventTable, any_str(event)), "push", 1, (Any[]){delegate});
 }
 
 void MochiEventDispatcher_removeEventListener(MochiEventDispatcher *self, const char *event, Any delegate)
 {
-	static As3DynSite _ds1;
 	Any s = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
@@ -45,7 +46,7 @@ void MochiEventDispatcher_removeEventListener(MochiEventDispatcher *self, const 
 		if (!any_eq(dyn_index_in(&MochiEventDispatcher_class, dyn_index_in(&MochiEventDispatcher_class, self->eventTable, any_str(event)), s), delegate)) {
 			continue;
 		}
-		dyn_callv_site(&_ds1, &MochiEventDispatcher_class, dyn_index_in(&MochiEventDispatcher_class, self->eventTable, any_str(event)), "splice", 2, (Any[]){any_num(any_to_num(s)), any_num(1)});
+		dyn_callv_site(&_dx2, &MochiEventDispatcher_class, dyn_index_in(&MochiEventDispatcher_class, self->eventTable, any_str(event)), "splice", 2, (Any[]){any_num(any_to_num(s)), any_num(1)});
 	}
 }
 

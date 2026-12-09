@@ -1,6 +1,12 @@
 /* JSON.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 As3List *JSON_open;
 
 const As3Class JSON_class = {
@@ -41,7 +47,6 @@ Any JSON_parse(const char *text, Any reviver)
 
 Any JSON_walk(Any holder, const char *key, Any reviver)
 {
-	static As3DynSite _ds1;
 	Any value = ANY_UNDEF;
 	const char *k = NULL;
 	Any v = ANY_UNDEF;
@@ -59,7 +64,7 @@ Any JSON_walk(Any holder, const char *key, Any reviver)
 			}
 		}
 	}
-	return dyn_callv_site(&_ds1, &JSON_class, reviver, "call", 3, (Any[]){holder, any_str(key), value});
+	return dyn_callv_site(&_dx1, &JSON_class, reviver, "call", 3, (Any[]){holder, any_str(key), value});
 	return ANY_UNDEF;
 }
 
@@ -125,15 +130,12 @@ const char *JSON_quote(const char *s)
 
 Any JSON_write(Any value, Any fn, As3List *keys, const char *indent, const char *gap, Any holder, const char *key)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any text = ANY_UNDEF;
-	if (((!any_is_null(value) && as3_streq(any_typeof(value), "object")) && dyn_has_in(AS3_SCOPE_PUBLIC, value, any_str("toJSON"))) && as3_is(any_to_inst(dyn_get_site(&_ds1, &JSON_class, value, "toJSON")), &As3Closure_class)) {
-		value = dyn_callv_site(&_ds2, &JSON_class, value, "toJSON", 1, (Any[]){any_str(key)});
+	if (((!any_is_null(value) && as3_streq(any_typeof(value), "object")) && dyn_has_in(AS3_SCOPE_PUBLIC, value, any_str("toJSON"))) && as3_is(any_to_inst(dyn_get_site(&_dx2, &JSON_class, value, "toJSON")), &As3Closure_class)) {
+		value = dyn_callv_site(&_dx3, &JSON_class, value, "toJSON", 1, (Any[]){any_str(key)});
 	}
 	if (!any_is_null(fn)) {
-		value = dyn_callv_site(&_ds3, &JSON_class, fn, "call", 3, (Any[]){holder, any_str(key), value});
+		value = dyn_callv_site(&_dx4, &JSON_class, fn, "call", 3, (Any[]){holder, any_str(key), value});
 	}
 	if (any_strict_eq(value, any_obj(NULL))) {
 		return any_str("null");
@@ -164,7 +166,6 @@ Any JSON_write(Any value, Any fn, As3List *keys, const char *indent, const char 
 
 Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const char *gap)
 {
-	static As3DynSite _ds1;
 	const char *inner = NULL;
 	As3List *parts = NULL;
 	int32_t i = 0;
@@ -183,7 +184,7 @@ Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const
 	inner = AS3_CAT(gap, indent);
 	parts = List_new();
 	if (as3_is(any_to_inst(value), &As3List_class)) {
-		for (i = 0; i < any_to_num(dyn_get_site(&_ds1, &JSON_class, value, "length")); i++) {
+		for (i = 0; i < any_to_num(dyn_get_site(&_dx5, &JSON_class, value, "length")); i++) {
 			item = (_t1 = dyn_index_in(&JSON_class, value, any_num(i)), _t2 = fn, _t3 = keys, _t4 = indent, _t5 = inner, _t6 = value, JSON_write(_t1, _t2, _t3, _t4, _t5, _t6, as3_num_str(i)));
 			List_push(AS3_NN(As3List *, parts), (any_strict_eq(item, ANY_UNDEF) ? any_str("null") : item));
 		}

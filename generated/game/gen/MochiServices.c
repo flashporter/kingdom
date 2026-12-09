@@ -1,6 +1,93 @@
 /* mochi/as3/MochiServices.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+static As3DynSite _dx65; /* a dynamic access's site */
+static As3DynSite _dx66; /* a dynamic access's site */
+static As3DynSite _dx67; /* a dynamic access's site */
+static As3DynSite _dx68; /* a dynamic access's site */
+static As3DynSite _dx69; /* a dynamic access's site */
+static As3DynSite _dx70; /* a dynamic access's site */
+static As3DynSite _dx71; /* a dynamic access's site */
+static As3DynSite _dx72; /* a dynamic access's site */
+static As3DynSite _dx73; /* a dynamic access's site */
+static As3DynSite _dx74; /* a dynamic access's site */
+static As3DynSite _dx75; /* a dynamic access's site */
+static As3DynSite _dx76; /* a dynamic access's site */
+static As3DynSite _dx77; /* a dynamic access's site */
+static As3DynSite _dx78; /* a dynamic access's site */
+static As3DynSite _dx79; /* a dynamic access's site */
+static As3DynSite _dx80; /* a dynamic access's site */
+static As3DynSite _dx81; /* a dynamic access's site */
+static As3DynSite _dx82; /* a dynamic access's site */
+static As3DynSite _dx83; /* a dynamic access's site */
+static As3DynSite _dx84; /* a dynamic access's site */
+static As3DynSite _dx85; /* a dynamic access's site */
+static As3DynSite _dx86; /* a dynamic access's site */
+
 typedef struct MochiServices_connect_env MochiServices_connect_env;
 struct MochiServices_connect_env {
 	void *up;
@@ -34,7 +121,7 @@ static void MochiServices_fn5(MochiServices_addLinkEvent_env *_penv, Any ev);
 static Any MochiServices_fn5_thunk(void *_penv, int argc, const Any *argv);
 static void MochiServices_fn6(MochiServices_addLinkEvent_env *_penv, Any ev);
 static Any MochiServices_fn6_thunk(void *_penv, int argc, const Any *argv);
-static const Number _table3[416] = {
+static const Number _table4[416] = {
 	150, 21, 0, 7, 1, 0, 0, 0, 0, 98, 116, 110, 0, 7, 2, 0,
 	0, 0, 0, 116, 104, 105, 115, 0, 28, 150, 22, 0, 0, 99, 114, 101,
 	97, 116, 101, 69, 109, 112, 116, 121, 77, 111, 118, 105, 101, 67, 108, 105,
@@ -133,14 +220,13 @@ const char *MochiServices_getVersion(void)
 
 const char *MochiServices_allowDomains(const char *server)
 {
-	static As3DynSite _ds1;
 	const char *hostname = NULL;
 	if (!as3_streq(Security_sandboxType, "application")) {
 		Security_allowDomain(LIST(any_str("*")));
 		Security_allowInsecureDomain(LIST(any_str("*")));
 	}
 	if (as3_str_indexOf(AS3_NN(const char *, server), "http://", 0) != (-1)) {
-		hostname = any_coerce_str(dyn_index_in(&MochiServices_class, dyn_callv_site(&_ds1, &MochiServices_class, List_get(as3_str_split(AS3_NN(const char *, server), "/", 0x7fffffff), 2), "split", 1, (Any[]){any_str(":")}), any_num(0)));
+		hostname = any_coerce_str(dyn_index_in(&MochiServices_class, dyn_callv_site(&_dx1, &MochiServices_class, List_get(as3_str_split(AS3_NN(const char *, server), "/", 0x7fffffff), 2), "split", 1, (Any[]){any_str(":")}), any_num(0)));
 		if (!as3_streq(Security_sandboxType, "application")) {
 			Security_allowDomain(LIST(any_str(hostname)));
 			Security_allowInsecureDomain(LIST(any_str(hostname)));
@@ -234,7 +320,6 @@ void MochiServices_warnID(const char *bid, bool leaderboard)
  */
 void MochiServices_connect(const char *id, Any clip, Any onError)
 {
-	static As3DynSite _ds1;
 	MochiServices_connect_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
 	MochiServices_warnID(id, false);
@@ -244,7 +329,7 @@ void MochiServices_connect(const char *id, Any clip, Any onError)
 		MochiServices_onError = any_fn4(_env, (void *)MochiServices_fn1, MochiServices_fn1_thunk, 1);
 	}
 	if (as3_is(any_to_inst(clip), &DisplayObject_class)) {
-		if (any_is_null(dyn_get_site(&_ds1, &MochiServices_class, clip, "stage"))) {
+		if (any_is_null(dyn_get_site(&_dx2, &MochiServices_class, clip, "stage"))) {
 			As3_traceOn ? as3_trace("MochiServices connect requires the containing clip be attached to the stage") : (void)0;
 		}
 		if (!MochiServices__connected && (MochiServices__clip == NULL)) {
@@ -259,7 +344,6 @@ void MochiServices_connect(const char *id, Any clip, Any onError)
 
 void MochiServices_disconnect(void)
 {
-	static As3DynSite _ds1;
 	if (MochiServices__connected || MochiServices__connecting) {
 		if (MochiServices__clip != NULL) {
 			if (DisplayObject_get_parent((DisplayObject *)MochiServices__clip) != NULL) {
@@ -276,7 +360,7 @@ void MochiServices_disconnect(void)
 			bool _try1_pass = false;
 			as3_try_enter(&_try1);
 			if (setjmp(_try1.jb) == 0) {
-				dyn_callv_site(&_ds1, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "close", 0, NULL);
+				dyn_callv_site(&_dx3, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "close", 0, NULL);
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
@@ -314,8 +398,7 @@ void MochiServices_disconnect(void)
 
 void MochiServices_stayOnTop(void)
 {
-	static As3DynSite _ds1;
-	dyn_callv_site(&_ds1, &MochiServices_class, MochiServices__container, "addEventListener", 5, (Any[]){any_str(Event_ENTER_FRAME), any_fn(NULL, (void *)MochiServices_bringToTop), any_bool(false), any_num(0), any_bool(true)});
+	dyn_callv_site(&_dx4, &MochiServices_class, MochiServices__container, "addEventListener", 5, (Any[]){any_str(Event_ENTER_FRAME), any_fn(NULL, (void *)MochiServices_bringToTop), any_bool(false), any_num(0), any_bool(true)});
 	if (MochiServices__clip != NULL) {
 		AS3_NN(MovieClip *, MochiServices__clip)->visible = true;
 	}
@@ -323,24 +406,19 @@ void MochiServices_stayOnTop(void)
 
 void MochiServices_doClose(void)
 {
-	static As3DynSite _ds1;
-	dyn_callv_site(&_ds1, &MochiServices_class, MochiServices__container, "removeEventListener", 2, (Any[]){any_str(Event_ENTER_FRAME), any_fn(NULL, (void *)MochiServices_bringToTop)});
+	dyn_callv_site(&_dx5, &MochiServices_class, MochiServices__container, "removeEventListener", 2, (Any[]){any_str(Event_ENTER_FRAME), any_fn(NULL, (void *)MochiServices_bringToTop)});
 }
 
 void MochiServices_bringToTop(Event *volatile e)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	if (!any_is_null(MochiServices_get_clip()) && !any_is_null(MochiServices_get_childClip())) {
 		{
 			As3Try _try1;
 			bool _try1_pass = false;
 			as3_try_enter(&_try1);
 			if (setjmp(_try1.jb) == 0) {
-				if (any_to_num(dyn_get_site(&_ds1, &MochiServices_class, MochiServices_get_clip(), "numChildren")) > 1) {
-					dyn_callv_site(&_ds2, &MochiServices_class, MochiServices_get_clip(), "setChildIndex", 2, (Any[]){MochiServices_get_childClip(), any_num((any_to_num(dyn_get_site(&_ds3, &MochiServices_class, MochiServices_get_clip(), "numChildren")) - 1))});
+				if (any_to_num(dyn_get_site(&_dx6, &MochiServices_class, MochiServices_get_clip(), "numChildren")) > 1) {
+					dyn_callv_site(&_dx7, &MochiServices_class, MochiServices_get_clip(), "setChildIndex", 2, (Any[]){MochiServices_get_childClip(), any_num((any_to_num(dyn_get_site(&_dx8, &MochiServices_class, MochiServices_get_clip(), "numChildren")) - 1))});
 				}
 				as3_try_leave();
 			}
@@ -348,7 +426,7 @@ void MochiServices_bringToTop(Event *volatile e)
 				Error *errorObject = ((Error *)any_to_obj(_try1.error));
 				(void)errorObject;
 				As3_traceOn ? as3_trace("Warning: Depth sort error.") : (void)0;
-				dyn_callv_site(&_ds4, &MochiServices_class, MochiServices__container, "removeEventListener", 2, (Any[]){any_str(Event_ENTER_FRAME), any_fn(NULL, (void *)MochiServices_bringToTop)});
+				dyn_callv_site(&_dx9, &MochiServices_class, MochiServices__container, "removeEventListener", 2, (Any[]){any_str(Event_ENTER_FRAME), any_fn(NULL, (void *)MochiServices_bringToTop)});
 			}
 			else
 				_try1_pass = true; /* no catch for this error: on to the next try, after finally */
@@ -386,17 +464,6 @@ void MochiServices_setContainer(Any container, bool doAdd)
 
 MovieClip *MochiServices_loadCommunicator(const char *id, Any clip)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
 	const char *servicesURL = NULL;
 	URLRequest *req = NULL;
 	URLVariables *vars = NULL;
@@ -407,14 +474,14 @@ MovieClip *MochiServices_loadCommunicator(const char *id, Any clip)
 		any_callv(MochiServices_onError, 1, (Any[]){any_str("NotConnected")});
 		return NULL;
 	}
-	if (dyn_bool_site(&_ds1, &MochiServices_class, MochiServices_urlOptions(clip), "servURL")) {
-		MochiServices__servURL = any_coerce_str(dyn_get_site(&_ds2, &MochiServices_class, MochiServices_urlOptions(clip), "servURL"));
+	if (dyn_bool_site(&_dx10, &MochiServices_class, MochiServices_urlOptions(clip), "servURL")) {
+		MochiServices__servURL = any_coerce_str(dyn_get_site(&_dx11, &MochiServices_class, MochiServices_urlOptions(clip), "servURL"));
 	}
 	servicesURL = AS3_CAT(MochiServices__servURL, MochiServices__services);
-	if (dyn_bool_site(&_ds3, &MochiServices_class, MochiServices_urlOptions(clip), "servicesURL")) {
-		servicesURL = any_coerce_str(dyn_get_site(&_ds4, &MochiServices_class, MochiServices_urlOptions(clip), "servicesURL"));
+	if (dyn_bool_site(&_dx12, &MochiServices_class, MochiServices_urlOptions(clip), "servicesURL")) {
+		servicesURL = any_coerce_str(dyn_get_site(&_dx13, &MochiServices_class, MochiServices_urlOptions(clip), "servicesURL"));
 	}
-	MochiServices__listenChannelName = AS3_CAT(MochiServices__listenChannelName, AS3_CAT(as3_num_str(floor(Date_get_time((Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0))))), "_", as3_num_str(floor((Math_random() * 99999)))));
+	MochiServices__listenChannelName = AS3_CAT(MochiServices__listenChannelName, AS3_CAT(as3_num_str(as3_floor(Date_get_time((Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0))))), "_", as3_num_str(as3_floor((Math_random() * 99999)))));
 	MochiServices_allowDomains(servicesURL);
 	MochiServices__clip = MovieClip_new();
 	MochiServices_loadLCBridge(any_obj(MochiServices__clip));
@@ -426,11 +493,11 @@ MovieClip *MochiServices_loadCommunicator(const char *id, Any clip)
 	req = URLRequest_new(servicesURL);
 	vars = URLVariables_new(NULL);
 	/* variables for services.swf */
-	dyn_set_site(&_ds5, &MochiServices_class, any_obj(vars), "listenLC", any_str(MochiServices__listenChannelName));
-	dyn_set_site(&_ds6, &MochiServices_class, any_obj(vars), "mochiad_options", dyn_get_site(&_ds7, &MochiServices_class, dyn_get_site(&_ds8, &MochiServices_class, dyn_get_site(&_ds9, &MochiServices_class, clip, "loaderInfo"), "parameters"), "mochiad_options"));
-	dyn_set_site(&_ds10, &MochiServices_class, any_obj(vars), "api_version", any_str(MochiServices_getVersion()));
+	dyn_set_site(&_dx14, &MochiServices_class, any_obj(vars), "listenLC", any_str(MochiServices__listenChannelName));
+	dyn_set_site(&_dx18, &MochiServices_class, any_obj(vars), "mochiad_options", dyn_get_site(&_dx17, &MochiServices_class, dyn_get_site(&_dx16, &MochiServices_class, dyn_get_site(&_dx15, &MochiServices_class, clip, "loaderInfo"), "parameters"), "mochiad_options"));
+	dyn_set_site(&_dx19, &MochiServices_class, any_obj(vars), "api_version", any_str(MochiServices_getVersion()));
 	if (MochiServices_widget) {
-		dyn_set_site(&_ds11, &MochiServices_class, any_obj(vars), "widget", any_bool(true));
+		dyn_set_site(&_dx20, &MochiServices_class, any_obj(vars), "widget", any_bool(true));
 	}
 	AS3_STORE_WB_ANY(AS3_NN(URLRequest *, req)->data, any_obj(vars));
 	Loader_load((Loader *)MochiServices__loader, req, any_obj(NULL));
@@ -460,7 +527,6 @@ void MochiServices_detach(Event *event)
 
 void MochiServices_loadLCBridge(Any clip)
 {
-	static As3DynSite _ds1;
 	Loader *loader = NULL;
 	const char *mochiLCURL = NULL;
 	URLRequest *req = NULL;
@@ -472,7 +538,7 @@ void MochiServices_loadLCBridge(Any clip)
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(loader), Event_COMPLETE, any_fn(NULL, (void *)MochiServices_loadLCBridgeComplete), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(loader), IOErrorEvent_IO_ERROR, any_fn(NULL, (void *)MochiServices_loadError), false, 0, false);
 	Loader_load((Loader *)loader, req, any_obj(NULL));
-	dyn_callv_site(&_ds1, &MochiServices_class, clip, "addChild", 1, (Any[]){any_obj(loader)});
+	dyn_callv_site(&_dx21, &MochiServices_class, clip, "addChild", 1, (Any[]){any_obj(loader)});
 }
 
 void MochiServices_loadLCBridgeComplete(Event *e)
@@ -485,8 +551,7 @@ void MochiServices_loadLCBridgeComplete(Event *e)
 
 void MochiServices_loadError(Any ev)
 {
-	static As3DynSite _ds1;
-	dyn_set_site(&_ds1, &MochiServices_class, any_obj(MochiServices__clip), "_mochiad_ctr_failed", any_bool(true));
+	dyn_set_site(&_dx22, &MochiServices_class, any_obj(MochiServices__clip), "_mochiad_ctr_failed", any_bool(true));
 	As3_traceOn ? as3_trace("MochiServices could not load.") : (void)0;
 	MochiServices_disconnect();
 	any_callv(MochiServices_onError, 1, (Any[]){any_str("IOError")});
@@ -494,9 +559,8 @@ void MochiServices_loadError(Any ev)
 
 void MochiServices_connectWait(TimerEvent *e)
 {
-	static As3DynSite _ds1;
 	if (!MochiServices__connected) {
-		dyn_set_site(&_ds1, &MochiServices_class, any_obj(MochiServices__clip), "_mochiad_ctr_failed", any_bool(true));
+		dyn_set_site(&_dx23, &MochiServices_class, any_obj(MochiServices__clip), "_mochiad_ctr_failed", any_bool(true));
 		As3_traceOn ? as3_trace("MochiServices could not load. (timeout)") : (void)0;
 		MochiServices_disconnect();
 		any_callv(MochiServices_onError, 1, (Any[]){any_str("IOError")});
@@ -509,25 +573,15 @@ void MochiServices_connectWait(TimerEvent *e)
 
 void MochiServices_listen(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	MochiServices_listen_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
-	dyn_callv_site(&_ds1, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "connect", 1, (Any[]){any_str(MochiServices__listenChannelName)});
-	dyn_set_site(&_ds2, &MochiServices_class, any_obj(MochiServices__clip), "handshake", any_fn4(_env, (void *)MochiServices_fn2, MochiServices_fn2_thunk, 1));
+	dyn_callv_site(&_dx24, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "connect", 1, (Any[]){any_str(MochiServices__listenChannelName)});
+	dyn_set_site(&_dx26, &MochiServices_class, any_obj(MochiServices__clip), "handshake", any_fn4(_env, (void *)MochiServices_fn2, MochiServices_fn2_thunk, 1));
 	As3_traceOn ? as3_trace("Waiting for MochiAds services to connect...") : (void)0;
 }
 
 void MochiServices_initComChannels(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	Any _t1;
 	Any _t2;
 	Any _t3;
@@ -537,38 +591,32 @@ void MochiServices_initComChannels(void)
 		As3_traceOn ? as3_trace("[SERVICES_API] connected!") : (void)0;
 		MochiServices__connecting = false;
 		MochiServices__connected = true;
-		dyn_callv_site(&_ds1, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "send", 3, (Any[]){any_str(MochiServices__sendChannelName), any_str("onReceive"), any_obj(Dict_of(1, "methodName", any_str("handshakeDone")))});
-		dyn_callv_site(&_ds2, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "send", 3, (Any[]){any_str(MochiServices__sendChannelName), any_str("onReceive"), (_t1 = MochiServices__preserved, _t2 = any_str(MochiServices__id), _t3 = any_str(MochiServices_getVersion()), any_obj(Dict_of(5, "methodName", any_str("registerGame"), "preserved", _t1, "id", _t2, "version", _t3, "parentURL", dyn_get_site(&_ds3, &MochiServices_class, dyn_get_site(&_ds4, &MochiServices_class, MochiServices__container, "loaderInfo"), "loaderURL"))))});
-		dyn_set_site(&_ds5, &MochiServices_class, any_obj(MochiServices__clip), "onReceive", any_fn(NULL, (void *)MochiServices_onReceive));
-		dyn_set_site(&_ds6, &MochiServices_class, any_obj(MochiServices__clip), "onEvent", any_fn(NULL, (void *)MochiServices_onEvent));
-		dyn_set_site(&_ds7, &MochiServices_class, any_obj(MochiServices__clip), "onError", any_fn4(_env, (void *)MochiServices_fn3, MochiServices_fn3_thunk, 0));
+		dyn_callv_site(&_dx27, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "send", 3, (Any[]){any_str(MochiServices__sendChannelName), any_str("onReceive"), any_obj(Dict_of(1, "methodName", any_str("handshakeDone")))});
+		dyn_callv_site(&_dx28, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "send", 3, (Any[]){any_str(MochiServices__sendChannelName), any_str("onReceive"), (_t1 = MochiServices__preserved, _t2 = any_str(MochiServices__id), _t3 = any_str(MochiServices_getVersion()), any_obj(Dict_of(5, "methodName", any_str("registerGame"), "preserved", _t1, "id", _t2, "version", _t3, "parentURL", dyn_get_site(&_dx30, &MochiServices_class, dyn_get_site(&_dx29, &MochiServices_class, MochiServices__container, "loaderInfo"), "loaderURL"))))});
+		dyn_set_site(&_dx31, &MochiServices_class, any_obj(MochiServices__clip), "onReceive", any_fn(NULL, (void *)MochiServices_onReceive));
+		dyn_set_site(&_dx32, &MochiServices_class, any_obj(MochiServices__clip), "onEvent", any_fn(NULL, (void *)MochiServices_onEvent));
+		dyn_set_site(&_dx33, &MochiServices_class, any_obj(MochiServices__clip), "onError", any_fn4(_env, (void *)MochiServices_fn3, MochiServices_fn3_thunk, 0));
 		while ((int64_t)(AS3_NN(As3List *, MochiServices__queue)->length) > (int64_t)0) {
-			dyn_callv_site(&_ds8, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "send", 3, (Any[]){any_str(MochiServices__sendChannelName), any_str("onReceive"), List_shift(AS3_NN(As3List *, MochiServices__queue))});
+			dyn_callv_site(&_dx34, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "send", 3, (Any[]){any_str(MochiServices__sendChannelName), any_str("onReceive"), List_shift(AS3_NN(As3List *, MochiServices__queue))});
 		}
 	}
 }
 
 void MochiServices_onReceive(Any volatile pkg)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	const char *volatile cb = NULL;
 	Any volatile cblst = ANY_NULL;
 	Any volatile method = ANY_UNDEF;
 	const char *volatile methodName = NULL;
 	Any volatile obj = ANY_NULL;
-	cb = any_coerce_str(dyn_get_site(&_ds1, &MochiServices_class, pkg, "callbackID"));
+	cb = any_coerce_str(dyn_get_site(&_dx35, &MochiServices_class, pkg, "callbackID"));
 	cblst = dyn_index_in(&MochiServices_class, MochiServices__callbacks, any_str(cb));
 	if (!(any_to_bool(cblst))) {
 		return;
 	}
-	method = dyn_get_site(&_ds2, &MochiServices_class, cblst, "callbackMethod");
+	method = dyn_get_site(&_dx36, &MochiServices_class, cblst, "callbackMethod");
 	methodName = "";
-	obj = dyn_get_site(&_ds3, &MochiServices_class, cblst, "callbackObject");
+	obj = dyn_get_site(&_dx37, &MochiServices_class, cblst, "callbackObject");
 	if (any_to_bool(obj) && as3_streq(any_typeof((method)), "string")) {
 		methodName = any_coerce_str(method);
 		if (!any_is_null(dyn_index_in(&MochiServices_class, obj, method))) {
@@ -583,7 +631,7 @@ void MochiServices_onReceive(Any volatile pkg)
 			bool _try1_pass = false;
 			as3_try_enter(&_try1);
 			if (setjmp(_try1.jb) == 0) {
-				dyn_callv_site(&_ds4, &MochiServices_class, method, "apply", 2, (Any[]){obj, dyn_get_site(&_ds5, &MochiServices_class, pkg, "args")});
+				dyn_callv_site(&_dx38, &MochiServices_class, method, "apply", 2, (Any[]){obj, dyn_get_site(&_dx39, &MochiServices_class, pkg, "args")});
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
@@ -602,7 +650,7 @@ void MochiServices_onReceive(Any volatile pkg)
 			bool _try2_pass = false;
 			as3_try_enter(&_try2);
 			if (setjmp(_try2.jb) == 0) {
-				any_callv(obj, 1, (Any[]){dyn_get_site(&_ds6, &MochiServices_class, pkg, "args")});
+				any_callv(obj, 1, (Any[]){dyn_get_site(&_dx40, &MochiServices_class, pkg, "args")});
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
@@ -621,40 +669,30 @@ void MochiServices_onReceive(Any volatile pkg)
 
 void MochiServices_onEvent(Any pkg)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	const char *target = NULL;
 	const char *event = NULL;
 	int _s1;
 	const char *_t2;
-	target = any_coerce_str(dyn_get_site(&_ds1, &MochiServices_class, pkg, "target"));
-	event = any_coerce_str(dyn_get_site(&_ds2, &MochiServices_class, pkg, "event"));
+	target = any_coerce_str(dyn_get_site(&_dx41, &MochiServices_class, pkg, "target"));
+	event = any_coerce_str(dyn_get_site(&_dx42, &MochiServices_class, pkg, "event"));
 	_t2 = target;
 	_s1 = as3_streq(_t2, "services") ? 0 : as3_streq(_t2, "events") ? 1 : as3_streq(_t2, "coins") ? 2 : as3_streq(_t2, "social") ? 3 : -1;
 	switch (_s1) {
 	case 0:
 		/* MochiServices core events */
-		MochiServices_triggerEvent(any_coerce_str(dyn_get_site(&_ds3, &MochiServices_class, pkg, "event")), dyn_get_site(&_ds4, &MochiServices_class, pkg, "args"));
+		MochiServices_triggerEvent(any_coerce_str(dyn_get_site(&_dx43, &MochiServices_class, pkg, "event")), dyn_get_site(&_dx44, &MochiServices_class, pkg, "args"));
 		break;
 	case 1:
 		/* MochiEvents tunnel */
-		(MochiEvents_inited ? (void)0 : MochiEvents_static_init()), MochiEvents_triggerEvent(any_coerce_str(dyn_get_site(&_ds5, &MochiServices_class, pkg, "event")), dyn_get_site(&_ds6, &MochiServices_class, pkg, "args"));
+		(MochiEvents_inited ? (void)0 : MochiEvents_static_init()), MochiEvents_triggerEvent(any_coerce_str(dyn_get_site(&_dx45, &MochiServices_class, pkg, "event")), dyn_get_site(&_dx46, &MochiServices_class, pkg, "args"));
 		break;
 	case 2:
 		/* MochiSocial tunnel */
-		(MochiCoins_inited ? (void)0 : MochiCoins_static_init()), MochiCoins_triggerEvent(any_coerce_str(dyn_get_site(&_ds7, &MochiServices_class, pkg, "event")), dyn_get_site(&_ds8, &MochiServices_class, pkg, "args"));
+		(MochiCoins_inited ? (void)0 : MochiCoins_static_init()), MochiCoins_triggerEvent(any_coerce_str(dyn_get_site(&_dx47, &MochiServices_class, pkg, "event")), dyn_get_site(&_dx48, &MochiServices_class, pkg, "args"));
 		break;
 	case 3:
 		/* MochiSocial tunnel */
-		(MochiSocial_inited ? (void)0 : MochiSocial_static_init()), MochiSocial_triggerEvent(any_coerce_str(dyn_get_site(&_ds9, &MochiServices_class, pkg, "event")), dyn_get_site(&_ds10, &MochiServices_class, pkg, "args"));
+		(MochiSocial_inited ? (void)0 : MochiSocial_static_init()), MochiSocial_triggerEvent(any_coerce_str(dyn_get_site(&_dx49, &MochiServices_class, pkg, "event")), dyn_get_site(&_dx50, &MochiServices_class, pkg, "args"));
 		break;
 		;
 	}
@@ -662,12 +700,6 @@ void MochiServices_onEvent(Any pkg)
 
 void MochiServices_flush(bool error)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	Any request = ANY_NULL;
 	Any callback = ANY_NULL;
 	if ((MochiServices__clip != NULL) && (MochiServices__queue != NULL)) {
@@ -675,12 +707,12 @@ void MochiServices_flush(bool error)
 			request = List_shift(AS3_NN(As3List *, MochiServices__queue));
 			callback = any_obj(NULL);
 			if (!any_is_null(request)) {
-				if (!any_is_null(dyn_get_site(&_ds1, &MochiServices_class, request, "callbackID"))) {
-					callback = dyn_index_in(&MochiServices_class, MochiServices__callbacks, dyn_get_site(&_ds2, &MochiServices_class, request, "callbackID"));
+				if (!any_is_null(dyn_get_site(&_dx51, &MochiServices_class, request, "callbackID"))) {
+					callback = dyn_index_in(&MochiServices_class, MochiServices__callbacks, dyn_get_site(&_dx52, &MochiServices_class, request, "callbackID"));
 				}
-				dyn_delete(MochiServices__callbacks, dyn_get_site(&_ds3, &MochiServices_class, request, "callbackID"));
+				dyn_delete(MochiServices__callbacks, dyn_get_site(&_dx53, &MochiServices_class, request, "callbackID"));
 				if (error && !any_is_null(callback)) {
-					MochiServices_handleError(dyn_get_site(&_ds4, &MochiServices_class, request, "args"), dyn_get_site(&_ds5, &MochiServices_class, callback, "callbackObject"), dyn_get_site(&_ds6, &MochiServices_class, callback, "callbackMethod"));
+					MochiServices_handleError(dyn_get_site(&_dx54, &MochiServices_class, request, "args"), dyn_get_site(&_dx55, &MochiServices_class, callback, "callbackObject"), dyn_get_site(&_dx56, &MochiServices_class, callback, "callbackMethod"));
 				}
 			}
 		}
@@ -689,28 +721,18 @@ void MochiServices_flush(bool error)
 
 void MochiServices_handleError(Any volatile args, Any volatile callbackObject, Any volatile callbackMethod)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	if (!any_is_null(args)) {
-		if (!any_is_null(dyn_get_site(&_ds1, &MochiServices_class, args, "onError"))) {
-			dyn_callv_site(&_ds2, &MochiServices_class, args, "onError", 1, (Any[]){any_str("NotConnected")});
+		if (!any_is_null(dyn_get_site(&_dx57, &MochiServices_class, args, "onError"))) {
+			dyn_callv_site(&_dx58, &MochiServices_class, args, "onError", 1, (Any[]){any_str("NotConnected")});
 		}
-		if (!any_is_null(dyn_get_site(&_ds3, &MochiServices_class, args, "options")) && !any_is_null(dyn_get_site(&_ds4, &MochiServices_class, dyn_get_site(&_ds5, &MochiServices_class, args, "options"), "onError"))) {
-			dyn_callv_site(&_ds6, &MochiServices_class, dyn_get_site(&_ds7, &MochiServices_class, args, "options"), "onError", 1, (Any[]){any_str("NotConnected")});
+		if (!any_is_null(dyn_get_site(&_dx59, &MochiServices_class, args, "options")) && !any_is_null(dyn_get_site(&_dx61, &MochiServices_class, dyn_get_site(&_dx60, &MochiServices_class, args, "options"), "onError"))) {
+			dyn_callv_site(&_dx63, &MochiServices_class, dyn_get_site(&_dx62, &MochiServices_class, args, "options"), "onError", 1, (Any[]){any_str("NotConnected")});
 		}
 	}
 	if (!any_is_null(callbackMethod)) {
 		args = any_obj(Dict_new());
-		dyn_set_site(&_ds8, &MochiServices_class, args, "error", any_bool(true));
-		dyn_set_site(&_ds9, &MochiServices_class, args, "errorCode", any_str("NotConnected"));
+		dyn_set_site(&_dx64, &MochiServices_class, args, "error", any_bool(true));
+		dyn_set_site(&_dx65, &MochiServices_class, args, "errorCode", any_str("NotConnected"));
 		if (!any_is_null(callbackObject) && any_is_str(callbackMethod)) {
 			{
 				As3Try _try1;
@@ -735,7 +757,7 @@ void MochiServices_handleError(Any volatile args, Any volatile callbackObject, A
 				bool _try2_pass = false;
 				as3_try_enter(&_try2);
 				if (setjmp(_try2.jb) == 0) {
-					dyn_callv_site(&_ds10, &MochiServices_class, callbackMethod, "apply", 1, (Any[]){args});
+					dyn_callv_site(&_dx66, &MochiServices_class, callbackMethod, "apply", 1, (Any[]){args});
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
@@ -753,9 +775,8 @@ void MochiServices_handleError(Any volatile args, Any volatile callbackObject, A
 
 void MochiServices_send(const char *methodName, Any args, Any callbackObject, Any callbackMethod)
 {
-	static As3DynSite _ds1;
 	if (MochiServices__connected) {
-		dyn_callv_site(&_ds1, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "send", 3, (Any[]){any_str(MochiServices__sendChannelName), any_str("onReceive"), any_obj(Dict_of(3, "methodName", any_str(methodName), "args", args, "callbackID", any_num(MochiServices__nextCallbackID)))});
+		dyn_callv_site(&_dx67, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "send", 3, (Any[]){any_str(MochiServices__sendChannelName), any_str("onReceive"), any_obj(Dict_of(3, "methodName", any_str(methodName), "args", args, "callbackID", any_num(MochiServices__nextCallbackID)))});
 	} else if ((MochiServices__clip == NULL) || !MochiServices__connecting) {
 		As3_traceOn ? as3_trace(AS3_CAT("Error: MochiServices not connected.   Please call MochiServices.connect().  Function: ", methodName)) : (void)0;
 		MochiServices_handleError(args, callbackObject, callbackMethod);
@@ -774,15 +795,6 @@ void MochiServices_send(const char *methodName, Any args, Any callbackObject, An
 
 Any MochiServices_urlOptions(Any clip)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	Any opts = ANY_NULL;
 	const char *options = NULL;
 	As3List *pairs = NULL;
@@ -792,15 +804,15 @@ Any MochiServices_urlOptions(Any clip)
 	const char *_t2;
 	const char *_t3;
 	opts = any_obj(Dict_new());
-	if (dyn_bool_site(&_ds1, &MochiServices_class, clip, "stage")) {
-		options = any_coerce_str(dyn_get_site(&_ds2, &MochiServices_class, dyn_get_site(&_ds3, &MochiServices_class, dyn_get_site(&_ds4, &MochiServices_class, dyn_get_site(&_ds5, &MochiServices_class, clip, "stage"), "loaderInfo"), "parameters"), "mochiad_options"));
+	if (dyn_bool_site(&_dx68, &MochiServices_class, clip, "stage")) {
+		options = any_coerce_str(dyn_get_site(&_dx72, &MochiServices_class, dyn_get_site(&_dx71, &MochiServices_class, dyn_get_site(&_dx70, &MochiServices_class, dyn_get_site(&_dx69, &MochiServices_class, clip, "stage"), "loaderInfo"), "parameters"), "mochiad_options"));
 	} else {
-		options = any_coerce_str(dyn_get_site(&_ds6, &MochiServices_class, dyn_get_site(&_ds7, &MochiServices_class, dyn_get_site(&_ds8, &MochiServices_class, clip, "loaderInfo"), "parameters"), "mochiad_options"));
+		options = any_coerce_str(dyn_get_site(&_dx75, &MochiServices_class, dyn_get_site(&_dx74, &MochiServices_class, dyn_get_site(&_dx73, &MochiServices_class, clip, "loaderInfo"), "parameters"), "mochiad_options"));
 	}
 	if (as3_str_truthy(options)) {
 		pairs = as3_str_split(AS3_NN(const char *, options), "&", 0x7fffffff);
 		for (i = 0; i < AS3_NN(As3List *, pairs)->length; i++) {
-			kv = ((As3List *)any_to_obj(dyn_callv_site(&_ds9, &MochiServices_class, List_get(pairs, AS3_INT(i)), "split", 1, (Any[]){any_str("=")})));
+			kv = ((As3List *)any_to_obj(dyn_callv_site(&_dx76, &MochiServices_class, List_get(pairs, AS3_INT(i)), "split", 1, (Any[]){any_str("=")})));
 			_t1 = opts, _t2 = pkgfn_unescape_call(any_coerce_str(List_get(kv, 0))), _t3 = pkgfn_unescape_call(any_coerce_str(List_get(kv, 1))), dyn_index_set_in(&MochiServices_class, _t1, any_str(_t2), any_str(_t3));
 		}
 	}
@@ -867,8 +879,6 @@ void MochiServices_addLinkEvent(const char *url, const char *burl, DisplayObject
 
 MovieClip *MochiServices_clickMovie(const char *url, Any cb)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3List *avm1_bytecode = NULL;
 	int32_t b = 0;
 	As3List *header = NULL;
@@ -887,15 +897,15 @@ MovieClip *MochiServices_clickMovie(const char *url, Any cb)
 	As3List *_l2;
 	uint32_t _i3;
 	As3List *_l3;
-	avm1_bytecode = List_ofNums(_table3, 416);
+	avm1_bytecode = List_ofNums(_table4, 416);
 	header = LIST(any_num(0x68), any_num(0x00), any_num(0x1f), any_num(0x40), any_num(0x00), any_num(0x07), any_num(0xd0), any_num(0x00), any_num(0x00), any_num(0x0c), any_num(0x01), any_num(0x00), any_num(0x43), any_num(0x02), any_num(0xff), any_num(0xff), any_num(0xff), any_num(0x3f), any_num(0x03));
 	footer = LIST(any_num(0x00), any_num(0x40), any_num(0x00), any_num(0x00), any_num(0x00));
 	mc = MovieClip_new();
 	lc = LocalConnection_new();
-	lc_name = AS3_CAT("_click_", as3_num_str(floor((Math_random() * 999999))), "_", as3_num_str(floor(Date_get_time((Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0))))));
+	lc_name = AS3_CAT("_click_", as3_num_str(as3_floor((Math_random() * 999999))), "_", as3_num_str(as3_floor(Date_get_time((Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0))))));
 	lc = LocalConnection_new();
-	dyn_set_site(&_ds1, &MochiServices_class, any_obj(mc), "lc", any_obj(lc));
-	dyn_set_site(&_ds2, &MochiServices_class, any_obj(mc), "click", cb);
+	dyn_set_site(&_dx85, &MochiServices_class, any_obj(mc), "lc", any_obj(lc));
+	dyn_set_site(&_dx86, &MochiServices_class, any_obj(mc), "click", cb);
 	AS3_STORE_WB_ANY(AS3_NN(LocalConnection *, lc)->client, any_obj(mc));
 	LocalConnection_connect((LocalConnection *)lc, lc_name);
 	ba = As3Bytes_new();
@@ -980,7 +990,7 @@ static Any MochiServices_fn1_thunk(void *_penv, int argc, const Any *argv)
 static void MochiServices_fn2(MochiServices_listen_env *_penv, Any args)
 {
 	(void)_penv;
-	MochiServices_set_comChannelName(any_coerce_str(dyn_get_in(&MochiServices_class, args, "newChannel")));
+	MochiServices_set_comChannelName(any_coerce_str(dyn_get_site(&_dx25, &MochiServices_class, args, "newChannel")));
 }
 
 static Any MochiServices_fn2_thunk(void *_penv, int argc, const Any *argv)
@@ -1038,7 +1048,7 @@ static void MochiServices_fn5(MochiServices_addLinkEvent_env *_penv, Any ev)
 		List_push(arguments, _argv[_a]);
 	}
 	MochiServices_netup = false;
-	dyn_callv_in(&MochiServices_class, dyn_get_in(&MochiServices_class, ev, "target"), "removeEventListener", 2, (Any[]){dyn_get_in(&MochiServices_class, ev, "type"), dyn_get_in(&MochiServices_class, any_obj(arguments), "callee")});
+	dyn_callv_site(&_dx78, &MochiServices_class, dyn_get_site(&_dx77, &MochiServices_class, ev, "target"), "removeEventListener", 2, (Any[]){dyn_get_site(&_dx79, &MochiServices_class, ev, "type"), dyn_get_site(&_dx80, &MochiServices_class, any_obj(arguments), "callee")});
 	any_callv(_penv->setURL, 1, (Any[]){any_str(_penv->burl)});
 }
 
@@ -1061,7 +1071,7 @@ static void MochiServices_fn6(MochiServices_addLinkEvent_env *_penv, Any ev)
 	for (int32_t _a = 1; _argv != NULL && _a < _argc; _a++) {
 		List_push(arguments, _argv[_a]);
 	}
-	dyn_callv_in(&MochiServices_class, dyn_get_in(&MochiServices_class, ev, "target"), "removeEventListener", 2, (Any[]){dyn_get_in(&MochiServices_class, ev, "type"), dyn_get_in(&MochiServices_class, any_obj(arguments), "callee")});
+	dyn_callv_site(&_dx82, &MochiServices_class, dyn_get_site(&_dx81, &MochiServices_class, ev, "target"), "removeEventListener", 2, (Any[]){dyn_get_site(&_dx83, &MochiServices_class, ev, "type"), dyn_get_site(&_dx84, &MochiServices_class, any_obj(arguments), "callee")});
 }
 
 static Any MochiServices_fn6_thunk(void *_penv, int argc, const Any *argv)

@@ -1,0 +1,6 @@
+# where a frame's time goes on a real 3DS (60 fps work, 2026-12-10). Copy to the SD as 3ds/kingdom/autotest.txt and
+# play as usual: the real clock, the real buttons; runtime.log gets every 60 frames "game parts", the waits, the GPU's
+# own drawing time and "gpu play CPU" (the GPU player's CPU time by eye and kind; measuring it costs ~1 ms a frame).
+# Delete autotest.txt from the SD afterwards: with it the game always starts with the same random numbers.
+realtime 1
+gpu_prof 1

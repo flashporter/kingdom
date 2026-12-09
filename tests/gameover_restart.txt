@@ -1,0 +1,15 @@
+# game over, then a click: a new PlayState (a player: "after the game over, the game becomes slow", 2026-12-10)
+# title click, ride right, the crown is stolen (PlayState.crownStolen), the click that starts again, then a ride.
+# runtime.log: the frames after 1000 at the speed of the ones before (a new state's canvas refused a surface at its
+# first draw stayed on the CPU: 60 -> 5 fps); at 1300 what keeps an old PlayState alive (stderr: no path when none)
+freeze 1800
+30 btn A down
+32 btn A up
+200 btn RIGHT down
+800 btn RIGHT up
+900 do call FlxG.state.crownStolen
+1000 btn A down
+1002 btn A up
+1100 btn RIGHT down
+1300 do why PlayState FlxG.state
+1700 btn RIGHT up

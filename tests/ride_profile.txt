@@ -1,0 +1,8 @@
+30 btn A down
+32 btn A up
+200 btn RIGHT down
+1000 btn RIGHT up
+1100 btn LEFT down
+1700 btn LEFT up
+gpu_prof 1
+slider 1

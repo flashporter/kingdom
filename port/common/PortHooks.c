@@ -1,7 +1,6 @@
-/* Kingdom's lower screen, as the hand port drew it (kingdom-3ds platform/3ds/gpu.c draw_deep and main.c
-   draw_hud): in PlayState the water goes on below the top screen, deeper, at the top screen's scale, so the
-   two screens read as one picture; over it the coin pouch, big, and what the next coin would go to.
-   Elsewhere (title, game over) the stage as usual.
+/* Kingdom's lower screen: in PlayState the water goes on below the top screen, deeper, at the top
+   screen's scale, so the two screens read as one picture; over it the coin pouch, big, and what the
+   next coin would go to. Elsewhere (title, game over) the stage as usual.
    ADAPTATION: Flash has no second screen. The original water band is 44 rows; below it the water keeps
    the band's last shade (0x66 black over the base colour) and the reflection goes on up through the
    scene, then the sky (its top row, repeated). */

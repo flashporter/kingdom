@@ -1,6 +1,6 @@
 # Night (phase 6, day 1): Weather's colour matrix on the camera picture (ambientTransform.applyFilter).
-# On the 3DS this is GPUCMD_MATRIX (flixel-3ds platform/3ds/gpu.c color_matrix); the PC draws it on the CPU.
-# Inputs: kingdom-3ds/tests/night_click.txt in this engine's form (tests/compare_kingdom.py).
+# On the 3DS this is GPUCMD_MATRIX (platform/3ds/gpu.c color_matrix); the PC draws it on the CPU.
+# Inputs: night_click.txt of the old hand port, in this engine's form.
 # freeze 7800
 seed 0.5
 30 btn A down

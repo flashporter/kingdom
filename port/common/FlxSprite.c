@@ -1,5 +1,4 @@
-/* Kingdom: the hand port's stereoscopic depth (kingdom-3ds platform/common/stereo.c and flash/gpu.c's stereo
-   water), around Flixel's own FlxSprite.draw.
+/* Kingdom: the 3D depth and the water, around Flixel's own FlxSprite.draw.
    ADAPTATION: Flash has no stereo picture; the left eye is the original frame, unchanged.
 
    Depth comes from the game's own parallax: scrollFactor 1 = the gameplay plane, 0.5 = tree lines, 0.15 =
@@ -10,8 +9,8 @@
 #include "flash/gpu.h" /* Gpu_rippleStrip */
 
 
-/* the largest right-eye shift in game pixels: the hand port's 5 at a full 3D slider (Stereo_maxShift is
-   8 there); 0 while the 3D picture is off */
+/* the largest right-eye shift in game pixels: 5 at a full 3D slider (Stereo_maxShift is
+   8); 0 while the 3D picture is off */
 static int KG_shift(void)
 {
 	return Stereo_maxShift > 0 ? (Stereo_maxShift * 5 + 4) / 8 : 0;
@@ -121,7 +120,7 @@ static void KG_drawWater(FlxSprite *self, int shift)
 	FlxBasic__VISIBLECOUNT++;
 }
 
-/* Water's ripple map for the deep water: its 44 rows again and again (ADAPTATION, as the hand port's draw_deep), as far
+/* Water's ripple map for the deep water: its 44 rows again and again (ADAPTATION: the original band), as far
    down as the reflected scene goes (rows); below it the water is one colour and nothing would move. Made again only when
    the game has made a new map (every 0.1 s) */
 static BitmapData *KG_deepMap(const BitmapData *map, int rows)
@@ -204,7 +203,7 @@ static void KG_glints(BitmapData *dst, Water *w, int from, int to, Number y, Num
 
 /* the deep water for the lower screen (port/common/PortHooks.c), made when the water is drawn: what
    Water.draw makes (base colour and its shade, the camera picture upside down at the water's reflectivity, the
-   lights' reflections, the ripples), then PlayState.draw's weather colours, KG_DEEP rows instead of 44. Made at this moment, as the hand port's compose_deep: the camera picture holds the scene
+   lights' reflections, the ripples), then PlayState.draw's weather colours, KG_DEEP rows instead of 44. Made at this moment: the camera picture holds the scene
    without what is drawn after the water (the HUD, the day's text). Water column u = screen column u + x. */
 BitmapData *KG_deep;
 static const int KG_DEEP = 256;
@@ -261,7 +260,7 @@ static void KG_composeDeep(FlxSprite *water)
 	if (f != NULL && w->displacementBitmap != NULL && w->weather != NULL && AS3_INT(w->weather->wind * Water_WIND_RIPPLE_MULTIPLIER) > 0) {
 		int moving = (int)py + 18; /* + the largest move */
 		moving = moving < 4 ? 4 : moving > KG_DEEP ? KG_DEEP : moving;
-		Gpu_rippleStrip(KG_deep, 32, 3); /* many more rows than the band: coarser strips, about as the hand port (32 x 2) */
+		Gpu_rippleStrip(KG_deep, 32, 3); /* many more rows than the band: coarser strips */
 		FilterNative_displacement(KG_deep, KG_deep, Rectangle_new(0, 0, wd, KG_DEEP), Point_new(0, 0), KG_deepMap(w->displacementBitmap, moving),
 			Point_new(0, 0), f->componentX, f->componentY, f->scaleX, f->scaleY, f->mode, f->color, f->alpha);
 	}

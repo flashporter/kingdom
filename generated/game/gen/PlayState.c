@@ -1037,8 +1037,8 @@ void PlayState_crownStolen(PlayState *self)
 	PlayState_trollRetreat((PlayState *)self, 0);
 	Mouse_show((Mouse *)FlxG_mouse, NULL, 1, 0, 0);
 	PlayState_showText((PlayState *)self, "No crown, no king. Game over.");
-	PlayState_showText((PlayState *)self, "Press A to continue.");
-	PlayState_showText((PlayState *)self, "Press A to continue.");
+	PlayState_showText((PlayState *)self, NativeText_lang("PlayState.crownStolen#2", "Click to continue or wait to enter highscore."));
+	PlayState_showText((PlayState *)self, NativeText_lang("PlayState.crownStolen#3", "Click to continue or wait to enter highscore."));
 	FlxG_fade(0, 20, any_fn(self, (void *)PlayState_endGame), false);
 }
 

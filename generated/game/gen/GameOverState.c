@@ -50,6 +50,8 @@ void GameOverState_create(GameOverState *self)
 	FlxText *t = NULL;
 	Any o = ANY_NULL;
 	const char *boardID = NULL;
+	Number _t1;
+	uint32_t _t2;
 	AS3_SELF(self);
 	GameOverState_create_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
@@ -58,7 +60,7 @@ void GameOverState_create(GameOverState *self)
 	FlxText_set_size(t, 16);
 	FlxText_set_alignment(t, "center");
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)t);
-	t = FlxText_new(0, (Number)(((int64_t)FlxG_height - 20)), FlxG_width, "press A to retry", true);
+	t = (_t1 = (Number)(((int64_t)FlxG_height - 20)), _t2 = FlxG_width, FlxText_new(0, _t1, _t2, NativeText_lang("GameOverState.create#3", "click to retry"), true));
 	FlxText_set_alignment(t, "center");
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)t);
 	t = FlxText_new(0, 32, FlxG_width, "'Kingdom' by noio", true);

@@ -296,7 +296,7 @@ static bool KG_relief(FlxSprite *self)
 	return false;
 }
 
-/* as2c-base: 49b06e500338 */
+/* as2c-base: 9649511414b2 */
 void FlxSprite_draw(FlxSprite *self)
 {
 	if (as3_is(self, &Water_class)) {

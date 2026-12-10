@@ -31,11 +31,11 @@ Fog *Fog_new(Weather *weather)
 void Fog_ctor(Fog *self, Weather *weather)
 {
 	int32_t i = 0;
-	AS3_STORE_WB(FlxPoint *, self->_point, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->_point, FlxPoint_new(0, 0));
 	SUPER(FlxGroup_ctor((FlxGroup *)self, AS3_UINT(Fog_MAXFOG)));
-	AS3_STORE_WB(Weather *, self->weather, weather);
+	AS3_STORE_FIELD(Weather *, self, self->weather, weather);
 	for (i = 0; i < Fog_MAXFOG; i++) {
-		AS3_STORE_WB(FlxSprite *, self->_fg, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), Fog_FogImg, true, true, 256, 96, false));
+		AS3_STORE_FIELD(FlxSprite *, self, self->_fg, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), Fog_FogImg, true, true, 256, 96, false));
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_fg)->scrollFactor)->y = 1.2;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_fg)->scrollFactor)->x = (((FlxG_random() < 0.5)) ? 1.5 : 2.5);
 		FlxSprite_set_facing(self->_fg, (((FlxG_random() < 0.5)) ? (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)) : (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
@@ -52,7 +52,7 @@ void Fog_update(Fog *self)
 	uint32_t color = 0;
 	AS3_SELF(self);
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
-		AS3_STORE_WB(FlxSprite *, self->_fg, ((FlxSprite *)List_getObj(self->members, i)));
+		AS3_STORE_FIELD(FlxSprite *, self, self->_fg, ((FlxSprite *)List_getObj(self->members, i)));
 		if (AS3_NN(FlxSprite *, self->_fg)->exists) {
 			FlxObject_getScreenXY((FlxObject *)self->_fg, self->_point, NULL);
 			if (((AS3_NN(FlxPoint *, self->_point)->x + AS3_NN(FlxSprite *, self->_fg)->width) < (-100)) || (AS3_NN(FlxPoint *, self->_point)->x > ((int64_t)FlxG_width + 100))) {
@@ -65,7 +65,7 @@ void Fog_update(Fog *self)
 	if (AS3_NN(Weather *, self->weather)->changed > self->weatherChanged) {
 		/* TODO: Does this run every frame? */
 		if (FlxGroup_countLiving((FlxGroup *)self) < (Fog_MAXFOG * AS3_NN(Weather *, self->weather)->fog)) {
-			AS3_STORE_WB(FlxSprite *, self->_fg, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self, NULL), FlxSprite));
+			AS3_STORE_FIELD(FlxSprite *, self, self->_fg, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self, NULL), FlxSprite));
 			V_FlxObject_reset(self->_fg, 0, 0);
 			if (FlxG_random() < 0.5) {
 				AS3_NN(FlxSprite *, self->_fg)->x = ((AS3_NN(FlxPoint *, AS3_NN(FlxCamera *, FlxG_camera)->scroll)->x * AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_fg)->scrollFactor)->x) - AS3_NN(FlxSprite *, self->_fg)->width);

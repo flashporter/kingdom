@@ -18,7 +18,7 @@ SecurityError *SecurityError_new(const char *message, int32_t id)
 void SecurityError_ctor(SecurityError *self, const char *message, int32_t id)
 {
 	SUPER(Error_ctor((Error *)self, message, id));
-	AS3_STORE_WB(const char *, self->name, "SecurityError");
+	AS3_STORE_FIELD(const char *, self, self->name, "SecurityError");
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

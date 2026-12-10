@@ -19,7 +19,7 @@ ApplicationDomain *ApplicationDomain_new(ApplicationDomain *parentDomain)
 
 void ApplicationDomain_ctor(ApplicationDomain *self, ApplicationDomain *parentDomain)
 {
-	AS3_STORE_WB(ApplicationDomain *, self->parentDomain, parentDomain);
+	AS3_STORE_FIELD(ApplicationDomain *, self, self->parentDomain, parentDomain);
 }
 
 ApplicationDomain *ApplicationDomain_get_currentDomain(void)

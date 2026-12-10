@@ -65,8 +65,8 @@ Player *Player_new(int32_t X, int32_t Y)
 	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
-	AS3_STORE_WB(FlxSprite *, self->selectedBuilding, NULL);
-	AS3_STORE_WB(CoinFloat *, self->floatCoin, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->selectedBuilding, NULL);
+	AS3_STORE_FIELD(CoinFloat *, self, self->floatCoin, NULL);
 	self->lastMoved = 0;
 	self->food = 100;
 	self->hasCrown = true;
@@ -94,7 +94,7 @@ void Player_ctor(Player *self, int32_t X, int32_t Y)
 	AS3_NN(FlxPoint *, self->offset)->y = 32;
 	AS3_NN(FlxPoint *, self->maxVelocity)->x = Player_MAX_SPEED;
 	AS3_NN(FlxPoint *, self->drag)->x = (AS3_NN(FlxPoint *, self->maxVelocity)->x * 5);
-	AS3_STORE_WB(PlayState *, self->playstate, (AS3_AS((void *)FlxG_get_state(), PlayState)));
+	AS3_STORE_FIELD(PlayState *, self, self->playstate, (AS3_AS((void *)FlxG_get_state(), PlayState)));
 	FlxSprite_addAnimation((FlxSprite *)self, "walk_slow", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 10, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "walk_fast", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 15, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "stand", LIST(any_num(8)), 10, true);
@@ -302,9 +302,9 @@ void Player_checkSelectable(Player *self, FlxGroup *group)
 void Player_select(Player *self, FlxSprite *building)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->selectedBuilding, building);
+	AS3_STORE_FIELD(FlxSprite *, self, self->selectedBuilding, building);
 	if (self->floatCoin == NULL) {
-		FlxGroup_add((FlxGroup *)self->playstate, (FlxBasic *)(AS3_STORE_WB(CoinFloat *, self->floatCoin, CoinFloat_new())));
+		FlxGroup_add((FlxGroup *)self->playstate, (FlxBasic *)(AS3_STORE_FIELD(CoinFloat *, self, self->floatCoin, CoinFloat_new())));
 	}
 	AS3_NN(CoinFloat *, self->floatCoin)->visible = true;
 	CoinFloat_float((CoinFloat *)self->floatCoin, self->selectedBuilding);
@@ -314,7 +314,7 @@ void Player_deselect(Player *self, FlxSprite *building)
 {
 	AS3_SELF(self);
 	V_FlxSprite_set_color(self->selectedBuilding, 0xFFFFFFFFu);
-	AS3_STORE_WB(FlxSprite *, self->selectedBuilding, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->selectedBuilding, NULL);
 	AS3_NN(CoinFloat *, self->floatCoin)->visible = false;
 }
 

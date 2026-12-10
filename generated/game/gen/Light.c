@@ -61,12 +61,12 @@ Light *Light_new(Number X, Number Y)
 
 void Light_ctor(Light *self, Number X, Number Y)
 {
-	AS3_STORE_WB(FlxSprite *, self->beam, FlxSprite_new(0, 0, NULL));
-	AS3_STORE_WB(FlxSprite *, self->reflected, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->beam, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->reflected, FlxSprite_new(0, 0, NULL));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, X, Y, NULL));
-	AS3_STORE_WB(PlayState *, self->playstate, AS3_AS((void *)FlxG_get_state(), PlayState));
-	AS3_STORE_WB(FlxSprite *, self->darkness, AS3_NN(PlayState *, self->playstate)->darkness);
-	AS3_STORE_WB(Weather *, self->weather, AS3_NN(PlayState *, self->playstate)->weather);
+	AS3_STORE_FIELD(PlayState *, self, self->playstate, AS3_AS((void *)FlxG_get_state(), PlayState));
+	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, AS3_NN(PlayState *, self->playstate)->darkness);
+	AS3_STORE_FIELD(Weather *, self, self->weather, AS3_NN(PlayState *, self->playstate)->weather);
 }
 
 /* Performs some additional settings that can only be done

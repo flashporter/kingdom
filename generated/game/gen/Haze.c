@@ -57,7 +57,7 @@ Haze *Haze_new(int32_t X, int32_t Y, Weather *weather)
 void Haze_ctor(Haze *self, int32_t X, int32_t Y, Weather *weather)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, X, Y, NULL));
-	AS3_STORE_WB(Weather *, self->weather, weather);
+	AS3_STORE_FIELD(Weather *, self, self->weather, weather);
 	FlxSprite_makeGraphic((FlxSprite *)self, FlxG_width, FlxG_height, AS3_UINT(0x00000000), false, NULL);
 	AS3_NN(FlxPoint *, self->scrollFactor)->x = 0;
 }

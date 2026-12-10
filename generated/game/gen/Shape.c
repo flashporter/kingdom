@@ -91,7 +91,7 @@ int32_t Shape_contentCacheKey(Shape *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void Shape_fields(Shape *self)
 {
-	AS3_STORE_WB(Graphics *, self->_graphics, Graphics_new());
+	AS3_STORE_FIELD(Graphics *, self, self->_graphics, Graphics_new());
 }
 
 bool Shape_inited;

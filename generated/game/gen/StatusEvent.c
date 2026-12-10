@@ -24,8 +24,8 @@ StatusEvent *StatusEvent_new(const char *type, bool bubbles, bool cancelable, co
 void StatusEvent_ctor(StatusEvent *self, const char *type, bool bubbles, bool cancelable, const char *code, const char *level)
 {
 	SUPER(Event_ctor((Event *)self, type, bubbles, cancelable));
-	AS3_STORE_WB(const char *, self->code, code);
-	AS3_STORE_WB(const char *, self->level, level);
+	AS3_STORE_FIELD(const char *, self, self->code, code);
+	AS3_STORE_FIELD(const char *, self, self->level, level);
 }
 
 Event *StatusEvent_clone(StatusEvent *self)

@@ -16,7 +16,7 @@ JSONParser *JSONParser_new(const char *text)
 
 void JSONParser_ctor(JSONParser *self, const char *text)
 {
-	AS3_STORE_WB(const char *, self->text, ((text == NULL) ? "null" : text));
+	AS3_STORE_FIELD(const char *, self, self->text, ((text == NULL) ? "null" : text));
 }
 
 void JSONParser_fail(JSONParser *self)

@@ -481,7 +481,7 @@ void Loader_unload(Loader *self)
 	AS3_SELF(self);
 	Loader_cancel((Loader *)self);
 	DisplayObjectContainer_removeChildren((DisplayObjectContainer *)self, 0, 2147483647);
-	AS3_STORE_WB(DisplayObject *, self->_content, NULL);
+	AS3_STORE_FIELD(DisplayObject *, self, self->_content, NULL);
 	AS3_STORE_WB(DisplayObject *, AS3_NN(LoaderInfo *, self->_info)->content, NULL);
 	/* the old content is not held through contentLoaderInfo (OT-03) */
 	EventDispatcher_dispatchEvent((EventDispatcher *)self->_info, Event_new(Event_UNLOAD, false, false));
@@ -502,7 +502,7 @@ void Loader_close(Loader *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void Loader_fields(Loader *self)
 {
-	AS3_STORE_WB(LoaderInfo *, self->_info, LoaderInfo_new());
+	AS3_STORE_FIELD(LoaderInfo *, self, self->_info, LoaderInfo_new());
 	self->_pending = 0;
 	self->_gen = 0;
 	self->uncaughtErrorEvents = ANY_NULL;

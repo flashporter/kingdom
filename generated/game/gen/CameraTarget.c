@@ -51,16 +51,16 @@ CameraTarget *CameraTarget_new(void)
 
 void CameraTarget_ctor(CameraTarget *self)
 {
-	AS3_STORE_WB(FlxPoint *, self->speed, FlxPoint_new(0.1, 0.1));
-	AS3_STORE_WB(FlxPoint *, self->maxSpeed, FlxPoint_new(20, 20));
-	AS3_STORE_WB(FlxPoint *, self->offset, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->speed, FlxPoint_new(0.1, 0.1));
+	AS3_STORE_FIELD(FlxPoint *, self, self->maxSpeed, FlxPoint_new(20, 20));
+	AS3_STORE_FIELD(FlxPoint *, self, self->offset, FlxPoint_new(0, 0));
 	SUPER(FlxObject_ctor((FlxObject *)self, 0, 0, 1, 1));
 }
 
 void CameraTarget_set_target(CameraTarget *self, FlxSprite *object)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->_target, object);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_target, object);
 }
 
 FlxSprite *CameraTarget_get_target(CameraTarget *self)

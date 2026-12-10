@@ -55,8 +55,8 @@ Minimap *Minimap_new(Number X, Number Y, int32_t w, int32_t h)
 
 void Minimap_ctor(Minimap *self, Number X, Number Y, int32_t w, int32_t h)
 {
-	AS3_STORE_WB(As3List *, self->members, List_new());
-	AS3_STORE_WB(As3List *, self->colors, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->members, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->colors, List_new());
 	SUPER(FlxSprite_ctor((FlxSprite *)self, X, Y, NULL));
 	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxSprite_makeGraphic((FlxSprite *)self, AS3_UINT(w), AS3_UINT(h), 0, true, NULL);

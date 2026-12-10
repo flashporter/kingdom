@@ -67,7 +67,7 @@ void MochiInventory_ctor(MochiInventory *self)
 	self->_outstandingID = 0;
 	self->_syncID = 0;
 	/* 1 Second pooled update interval */
-	AS3_STORE_WB(Timer *, self->_timer, Timer_new(1000, 0));
+	AS3_STORE_FIELD(Timer *, self, self->_timer, Timer_new(1000, 0));
 	V_EventDispatcher_addEventListener(self->_timer, TimerEvent_TIMER, any_fn(self, (void *)MochiInventory_sync), false, 0, false);
 	Timer_start((Timer *)self->_timer);
 	/* Defer property snag until a login occurs */
@@ -157,7 +157,7 @@ void MochiInventory_getConsumableBag(MochiInventory *self, MochiUserData *userDa
 		return;
 	}
 	AS3_STORE_WB_ANY(self->_consumableProperties, any_obj(Dict_new()));
-	AS3_STORE_WB(As3List *, self->_names, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_names, List_new());
 	if (any_to_bool(AS3_NN(MochiUserData *, userData)->data)) {
 		for (_l1 = any_keys(AS3_NN(MochiUserData *, userData)->data), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			key = any_coerce_str(List_get(_l1, _i1));

@@ -38,8 +38,8 @@ void MenuState_create(MenuState *self)
 	FlxText *t = NULL;
 	AS3_SELF(self);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)FlxSprite_new(0, 0, MenuState_TitleImg));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxSprite *, self->noioHighlight, FlxSprite_new(228, 123, MenuState_NoioImg))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxSprite *, self->pezHighlight, FlxSprite_new(258, 123, MenuState_PezImg))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxSprite *, self, self->noioHighlight, FlxSprite_new(228, 123, MenuState_NoioImg))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxSprite *, self, self->pezHighlight, FlxSprite_new(258, 123, MenuState_PezImg))));
 	AS3_NN(FlxSprite *, self->noioHighlight)->width = 30;
 	AS3_NN(FlxSprite *, self->noioHighlight)->visible = false;
 	AS3_NN(FlxSprite *, self->pezHighlight)->visible = false;

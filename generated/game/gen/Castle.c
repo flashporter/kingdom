@@ -72,18 +72,18 @@ Castle *Castle_new(Number X, Number Y)
 
 void Castle_ctor(Castle *self, Number X, Number Y)
 {
-	AS3_STORE_WB(As3List *, self->archer_positions, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->archer_positions, List_new());
 	SUPER(FlxSprite_ctor((FlxSprite *)self, X, Y, NULL));
 	self->baseY = (Y + 1);
 	self->moves = false;
-	AS3_STORE_WB(PlayState *, self->playstate, (AS3_AS((void *)FlxG_get_state(), PlayState)));
-	AS3_STORE_WB(FlxGroup *, self->lights, AS3_NN(PlayState *, self->playstate)->lights);
-	AS3_STORE_WB(FlxGroup *, self->archers, AS3_NN(PlayState *, self->playstate)->archers);
+	AS3_STORE_FIELD(PlayState *, self, self->playstate, (AS3_AS((void *)FlxG_get_state(), PlayState)));
+	AS3_STORE_FIELD(FlxGroup *, self, self->lights, AS3_NN(PlayState *, self->playstate)->lights);
+	AS3_STORE_FIELD(FlxGroup *, self, self->archers, AS3_NN(PlayState *, self->playstate)->archers);
 	AS3_STORE_WB(Castle *, AS3_NN(PlayState *, self->playstate)->castle, self);
 	FlxSprite_loadGraphic((FlxSprite *)self, Castle_CastleImg, true, true, 128, 96, false);
 	FlxSprite_addAnimation((FlxSprite *)self, "stages", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14)), 1, true);
 	Castle_morph((Castle *)self, Castle_POST);
-	AS3_STORE_WB(Light *, self->light, (Light *)Campfire_new((self->x + ((Number)self->width / 2)), (self->y + self->height)));
+	AS3_STORE_FIELD(Light *, self, self->light, (Light *)Campfire_new((self->x + ((Number)self->width / 2)), (self->y + self->height)));
 	FlxGroup_add((FlxGroup *)self->lights, (FlxBasic *)self->light);
 }
 
@@ -93,7 +93,7 @@ void Castle_morph(Castle *self, int32_t stage)
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->archer_positions, ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &Castle_class, dyn_index_in(&Castle_class, any_obj(Castle_ARCHER_POSITIONS), List_get(Castle_ARCHER_POSITION_INDEX, stage)), "slice", 0, NULL))));
+	AS3_STORE_FIELD(As3List *, self, self->archer_positions, ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &Castle_class, dyn_index_in(&Castle_class, any_obj(Castle_ARCHER_POSITIONS), List_get(Castle_ARCHER_POSITION_INDEX, stage)), "slice", 0, NULL))));
 	for (_l1 = AS3_NN(FlxGroup *, self->archers)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;

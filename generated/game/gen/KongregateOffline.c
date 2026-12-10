@@ -60,13 +60,13 @@ bool KongregateOffline_isApiUrl(const char *url)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void KongregateOffline_fields(KongregateOffline *self)
 {
-	AS3_STORE_WB(KongregateOfflinePart *, self->services, KongregateOfflinePart_new());
-	AS3_STORE_WB(KongregateOfflinePart *, self->user, KongregateOfflinePart_new());
-	AS3_STORE_WB(KongregateOfflinePart *, self->scores, KongregateOfflinePart_new());
-	AS3_STORE_WB(KongregateOfflinePart *, self->stats, KongregateOfflinePart_new());
-	AS3_STORE_WB(KongregateOfflinePart *, self->mtx, KongregateOfflinePart_new());
-	AS3_STORE_WB(KongregateOfflinePart *, self->sharedContent, KongregateOfflinePart_new());
-	AS3_STORE_WB(KongregateOfflinePart *, self->images, KongregateOfflinePart_new());
+	AS3_STORE_FIELD(KongregateOfflinePart *, self, self->services, KongregateOfflinePart_new());
+	AS3_STORE_FIELD(KongregateOfflinePart *, self, self->user, KongregateOfflinePart_new());
+	AS3_STORE_FIELD(KongregateOfflinePart *, self, self->scores, KongregateOfflinePart_new());
+	AS3_STORE_FIELD(KongregateOfflinePart *, self, self->stats, KongregateOfflinePart_new());
+	AS3_STORE_FIELD(KongregateOfflinePart *, self, self->mtx, KongregateOfflinePart_new());
+	AS3_STORE_FIELD(KongregateOfflinePart *, self, self->sharedContent, KongregateOfflinePart_new());
+	AS3_STORE_FIELD(KongregateOfflinePart *, self, self->images, KongregateOfflinePart_new());
 }
 
 bool KongregateOffline_inited;

@@ -75,7 +75,7 @@ FlxInputText *FlxInputText_new(Number X, Number Y, uint32_t Width, uint32_t Heig
 void FlxInputText_ctor(FlxInputText *self, Number X, Number Y, uint32_t Width, uint32_t Height, const char *Text, uint32_t Color, const char *Font, uint32_t Size, const char *Justification)
 {
 	self->filterMode = FlxInputText_NO_FILTER;
-	AS3_STORE_WB(RegExp *, self->customFilterPattern, RegExp_new(any_str("[]*"), "g"));
+	AS3_STORE_FIELD(RegExp *, self, self->customFilterPattern, RegExp_new(any_str("[]*"), "g"));
 	/* super(X, Y, Width, Height, Text, Color, Font, Size, Justification, Angle); */
 	SUPER(FlxText_ctor((FlxText *)self, X, Y, Width, Text, true));
 	FlxText_setFormat((FlxText *)self, Font, (Number)(Size), AS3_UINT(0xffffff), NULL, 0);

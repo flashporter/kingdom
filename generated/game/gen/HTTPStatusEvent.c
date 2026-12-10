@@ -39,7 +39,7 @@ Event *HTTPStatusEvent_clone(HTTPStatusEvent *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void HTTPStatusEvent_fields(HTTPStatusEvent *self)
 {
-	AS3_STORE_WB(As3List *, self->responseHeaders, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->responseHeaders, List_new());
 	self->redirected = false;
 }
 

@@ -57,7 +57,7 @@ Sky *Sky_new(Weather *weather)
 void Sky_ctor(Sky *self, Weather *weather)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
-	AS3_STORE_WB(Weather *, self->weather, weather);
+	AS3_STORE_FIELD(Weather *, self, self->weather, weather);
 	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxSprite_makeGraphic((FlxSprite *)self, FlxG_width, FlxG_height, AS3_UINT(0x00000000), true, NULL);
 }

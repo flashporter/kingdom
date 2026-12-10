@@ -70,7 +70,7 @@ void Attention_ctor(Attention *self)
 void Attention_appearAt(Attention *self, Citizen *at)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Citizen *, self->citizen, at);
+	AS3_STORE_FIELD(Citizen *, self, self->citizen, at);
 	self->y = (AS3_NN(Citizen *, at)->y - 4);
 	FlxBasic_revive((FlxBasic *)self);
 	self->lifespan = 1;

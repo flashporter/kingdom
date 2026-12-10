@@ -109,8 +109,8 @@ void Citizen_ctor(Citizen *self, int32_t X, int32_t Y)
 	self->myColor = (_t1 = (FlxG_random() * 360), _t2 = (0.1 + (FlxG_random() * 0.2)), ((Utils_inited ? (void)0 : Utils_static_init()), Utils_HSVtoRGB(_t1, _t2, 0.6)));
 	d = (Math_random() * 20);
 	self->skin = ((Utils_inited ? (void)0 : Utils_static_init()), Utils_HSVtoRGB(d, (0.19 + (((Number)d / 100))), (0.97 - (((Number)d / 33)))));
-	AS3_STORE_WB(PlayState *, self->playstate, AS3_AS((void *)FlxG_get_state(), PlayState));
-	AS3_STORE_WB(Castle *, self->castle, AS3_NN(PlayState *, self->playstate)->castle);
+	AS3_STORE_FIELD(PlayState *, self, self->playstate, AS3_AS((void *)FlxG_get_state(), PlayState));
+	AS3_STORE_FIELD(Castle *, self, self->castle, AS3_NN(PlayState *, self->playstate)->castle);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Citizen_animationFrame));
 	Citizen_morph((Citizen *)self, Citizen_BEGGAR);
 }
@@ -135,7 +135,7 @@ Citizen *Citizen_morph(Citizen *self, int32_t occ)
 	uint32_t _t16;
 	AS3_SELF(self);
 	self->action = Citizen_IDLE;
-	AS3_STORE_WB(As3List *, self->_animations, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_animations, List_new());
 	if ((occ != Citizen_BEGGAR) && (self->coins <= 0)) {
 		self->coins++;
 	}
@@ -287,7 +287,7 @@ void Citizen_checkShootable(Citizen *self, FlxGroup *group)
 			/* the facing right */
 			self->goal = (((AS3_NN(FlxObject *, c)->x > self->x)) ? (self->x + 1) : (self->x - 1));
 			FlxSprite_set_facing((FlxSprite *)self, (((self->goal > self->x)) ? (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)) : (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT))));
-			AS3_STORE_WB(FlxObject *, self->target, c);
+			AS3_STORE_FIELD(FlxObject *, self, self->target, c);
 			self->action = Citizen_SHOOT;
 			self->t = 0;
 			break;

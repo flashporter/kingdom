@@ -77,7 +77,7 @@ void Troll_ctor(Troll *self)
 	AS3_NN(FlxPoint *, self->maxVelocity)->x = 60;
 	AS3_NN(FlxPoint *, self->acceleration)->y = 900;
 	Troll_loadAnims((Troll *)self);
-	AS3_STORE_WB(PlayState *, self->playstate, (AS3_AS((void *)FlxG_get_state(), PlayState)));
+	AS3_STORE_FIELD(PlayState *, self, self->playstate, (AS3_AS((void *)FlxG_get_state(), PlayState)));
 	/* allowCollisions = UP|DOWN; */
 }
 

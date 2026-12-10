@@ -55,7 +55,7 @@ Coin *Coin_new(void)
 	self->_bakedRotation = NAN;
 	self->lifespan = NAN;
 	self->friction = NAN;
-	AS3_STORE_WB(FlxObject *, self->owner, NULL);
+	AS3_STORE_FIELD(FlxObject *, self, self->owner, NULL);
 	self->justThrown = false;
 	self->called = false;
 	Coin_ctor(self);
@@ -88,7 +88,7 @@ Coin *Coin_drop(Coin *self, FlxSprite *from, FlxObject *owner, bool far_)
 		AS3_NN(FlxPoint *, self->velocity)->y = (-180);
 	}
 	self->called = false;
-	AS3_STORE_WB(FlxObject *, self->owner, owner);
+	AS3_STORE_FIELD(FlxObject *, self, self->owner, owner);
 	if ((owner != NULL) && as3_is((void *)owner, &Citizen_class)) {
 		Citizen_pickNewGoal((Citizen *)(AS3_AS((void *)owner, Citizen)), ((self->x + ((Number)self->width / 2)) + AS3_NN(FlxPoint *, self->velocity)->x));
 	}
@@ -112,7 +112,7 @@ void Coin_update(Coin *self)
 	}
 	if ((self->owner != NULL) && (self->lifespan <= (Coin_TOTAL_LIFESPAN - Coin_OWNER_LIFESPAN))) {
 		FlxObject_flicker((FlxObject *)self, 1);
-		AS3_STORE_WB(FlxObject *, self->owner, NULL);
+		AS3_STORE_FIELD(FlxObject *, self, self->owner, NULL);
 	}
 	SUPER(FlxParticle_update((FlxParticle *)self));
 }

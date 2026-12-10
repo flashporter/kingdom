@@ -44,7 +44,7 @@ Base64Encoder *Base64Encoder_new(void)
  */
 void Base64Encoder_ctor(Base64Encoder *self)
 {
-	AS3_STORE_WB(As3List *, self->_work, LIST(any_num(0), any_num(0), any_num(0)));
+	AS3_STORE_FIELD(As3List *, self, self->_work, LIST(any_num(0), any_num(0), any_num(0)));
 	/* super() */ (void)0;
 	Base64Encoder_reset((Base64Encoder *)self);
 }
@@ -66,7 +66,7 @@ const char *Base64Encoder_drain(Base64Encoder *self)
 		buffer = ((As3List *)List_getObj(self->_buffers, (int32_t)(i)));
 		result = AS3_CAT(as3_str_add_any(result, dyn_callv_site(&_dx1, &Base64Encoder_class, as3_fromCharCode_value(), "apply", 2, (Any[]){any_obj(NULL), any_obj(buffer)})));
 	}
-	AS3_STORE_WB(As3List *, self->_buffers, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_buffers, List_new());
 	List_push(AS3_NN(As3List *, self->_buffers), any_obj(List_new()));
 	return result;
 	return NULL;
@@ -214,7 +214,7 @@ const char *Base64Encoder_flush(Base64Encoder *self)
 void Base64Encoder_reset(Base64Encoder *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_buffers, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_buffers, List_new());
 	List_push(AS3_NN(As3List *, self->_buffers), any_obj(List_new()));
 	self->_count = 0;
 	self->_line = 0;

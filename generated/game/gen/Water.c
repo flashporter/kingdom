@@ -60,25 +60,25 @@ Water *Water_new(int32_t x, int32_t y, int32_t width, int32_t height, FlxGroup *
 
 void Water_ctor(Water *self, int32_t x, int32_t y, int32_t width, int32_t height, FlxGroup *lights, Weather *weather, uint32_t baseColor, Number reflectivity)
 {
-	AS3_STORE_WB(Rectangle *, self->rect, Rectangle_alloc(0, 0, 480, 160));
-	AS3_STORE_WB(Point *, self->zeroPoint, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->perlinOffset, Point_alloc(0, 0));
-	AS3_STORE_WB(Matrix *, self->matrix, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
+	AS3_STORE_FIELD(Rectangle *, self, self->rect, Rectangle_alloc(0, 0, 480, 160));
+	AS3_STORE_FIELD(Point *, self, self->zeroPoint, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->perlinOffset, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Matrix *, self, self->matrix, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	/* Set height/width/x/y */
 	self->x = x;
 	self->y = y;
 	self->moves = false;
 	AS3_NN(FlxPoint *, self->scrollFactor)->x = 0;
-	AS3_STORE_WB(ColorTransform *, self->transform, as3_copy((ColorTransform[]){{1, 1, 1, reflectivity, 0, 0, 0, 0}}, sizeof(ColorTransform)));
-	AS3_STORE_WB(Rectangle *, self->rect, Rectangle_alloc(0, 0, width, height));
-	AS3_STORE_WB(BitmapData *, self->displacementBitmap, BitmapData_new(width, height, false, 0));
+	AS3_STORE_FIELD(ColorTransform *, self, self->transform, as3_copy((ColorTransform[]){{1, 1, 1, reflectivity, 0, 0, 0, 0}}, sizeof(ColorTransform)));
+	AS3_STORE_FIELD(Rectangle *, self, self->rect, Rectangle_alloc(0, 0, width, height));
+	AS3_STORE_FIELD(BitmapData *, self, self->displacementBitmap, BitmapData_new(width, height, false, 0));
 	FlxSprite_makeGraphic((FlxSprite *)self, AS3_UINT(width), AS3_UINT(height), baseColor, false, NULL);
-	AS3_STORE_WB(FlxGroup *, self->lights, lights);
-	AS3_STORE_WB(Weather *, self->weather, weather);
+	AS3_STORE_FIELD(FlxGroup *, self, self->lights, lights);
+	AS3_STORE_FIELD(Weather *, self, self->weather, weather);
 	self->baseColor = baseColor;
 	/* This is the filter that makes the reflection ripple */
-	AS3_STORE_WB(DisplacementMapFilter *, self->displacementFilter, DisplacementMapFilter_new(self->displacementBitmap, self->zeroPoint, 1, 2, 256, 256, DisplacementMapFilterMode_COLOR, baseColor, 0.5));
+	AS3_STORE_FIELD(DisplacementMapFilter *, self, self->displacementFilter, DisplacementMapFilter_new(self->displacementBitmap, self->zeroPoint, 1, 2, 256, 256, DisplacementMapFilterMode_COLOR, baseColor, 0.5));
 	/* Reduce the range of perlin transform */
 }
 
@@ -94,7 +94,7 @@ void Water_update(Water *self)
 		rippleScale = AS3_INT((AS3_NN(Weather *, self->weather)->wind * Water_WIND_RIPPLE_MULTIPLIER));
 		xscale = AS3_INT(((Number)rippleScale / 2));
 		yscale = rippleScale;
-		AS3_STORE_WB(ColorTransform *, self->noiseRange, as3_copy((ColorTransform[]){{((Number)xscale / 128), ((Number)yscale / 128), 1, 1, ((((int64_t)128 - xscale) + (((Number)((Number)Water_NOISE_BIAS * xscale) / 128)))), ((((int64_t)128 - yscale) + (((Number)((Number)Water_NOISE_BIAS * yscale) / 128)))), 1, 1}}, sizeof(ColorTransform)));
+		AS3_STORE_FIELD(ColorTransform *, self, self->noiseRange, as3_copy((ColorTransform[]){{((Number)xscale / 128), ((Number)yscale / 128), 1, 1, ((((int64_t)128 - xscale) + (((Number)((Number)Water_NOISE_BIAS * xscale) / 128)))), ((((int64_t)128 - yscale) + (((Number)((Number)Water_NOISE_BIAS * yscale) / 128)))), 1, 1}}, sizeof(ColorTransform)));
 		self->weatherChanged = AS3_NN(Weather *, self->weather)->t;
 	}
 }

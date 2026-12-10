@@ -58,7 +58,7 @@ Wall *Wall_new(Number X, Number Y)
 	self->HURT_COOLDOWN = 1;
 	self->WORK_BUILD_HEIGHT = 10;
 	self->WORK_HEAL_AMOUNT = 4;
-	AS3_STORE_WB(Scaffold *, self->scaffold, NULL);
+	AS3_STORE_FIELD(Scaffold *, self, self->scaffold, NULL);
 	self->building = false;
 	self->heightToBuild = 0;
 	self->baseY = NAN;
@@ -70,8 +70,8 @@ Wall *Wall_new(Number X, Number Y)
 
 void Wall_ctor(Wall *self, Number X, Number Y)
 {
-	AS3_STORE_WB(As3List *, self->HEIGHT, LIST(any_num(11), any_num(38), any_num(46), any_num(54), any_num(59)));
-	AS3_STORE_WB(As3List *, self->HEALTH, LIST(any_num(2), any_num(38), any_num(50), any_num(60), any_num(75)));
+	AS3_STORE_FIELD(As3List *, self, self->HEIGHT, LIST(any_num(11), any_num(38), any_num(46), any_num(54), any_num(59)));
+	AS3_STORE_FIELD(As3List *, self, self->HEALTH, LIST(any_num(2), any_num(38), any_num(50), any_num(60), any_num(75)));
 	self->baseY = Y;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, X, Y, NULL));
 	self->immovable = true;
@@ -86,7 +86,7 @@ void Wall_ctor(Wall *self, Number X, Number Y)
 	self->width = 24;
 	self->health = any_to_num(List_get(self->HEALTH, self->stage));
 	Wall_updateAppearance((Wall *)self);
-	AS3_STORE_WB(PlayState *, self->playstate, AS3_AS((void *)FlxG_get_state(), PlayState));
+	AS3_STORE_FIELD(PlayState *, self, self->playstate, AS3_AS((void *)FlxG_get_state(), PlayState));
 }
 
 void Wall_build(Wall *self)
@@ -109,7 +109,7 @@ void Wall_buildTo(Wall *self, int32_t s, bool instant)
 	if (self->scaffold != NULL) {
 		V_FlxBasic_kill(self->scaffold);
 	}
-	AS3_STORE_WB(Scaffold *, self->scaffold, Scaffold_build((Scaffold *)(AS3_AS((void *)FlxGroup_recycle((FlxGroup *)(AS3_NN(PlayState *, self->playstate)->indicators), &Scaffold_class), Scaffold)), (FlxSprite *)self));
+	AS3_STORE_FIELD(Scaffold *, self, self->scaffold, Scaffold_build((Scaffold *)(AS3_AS((void *)FlxGroup_recycle((FlxGroup *)(AS3_NN(PlayState *, self->playstate)->indicators), &Scaffold_class), Scaffold)), (FlxSprite *)self));
 	AS3_NN(Scaffold *, self->scaffold)->y = (self->y - any_to_num(List_get(self->HEIGHT, self->stage)));
 	FlxObject_set_solid((FlxObject *)self, false);
 	/* Kind of hacky this. */
@@ -131,7 +131,7 @@ void Wall_work(Wall *self, Citizen *citizen)
 			FlxObject_set_solid((FlxObject *)self, true);
 			(Utils_inited ? (void)0 : Utils_static_init()), Utils_explode((FlxSprite *)self->scaffold, AS3_NN(PlayState *, self->playstate)->gibs, 1, 4, true);
 			V_FlxBasic_kill(self->scaffold);
-			AS3_STORE_WB(Scaffold *, self->scaffold, NULL);
+			AS3_STORE_FIELD(Scaffold *, self, self->scaffold, NULL);
 		}
 	} else {
 		if (self->health < any_to_num(List_get(self->HEALTH, self->stage))) {

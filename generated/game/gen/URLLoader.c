@@ -80,7 +80,7 @@ void URLLoader_close(URLLoader *self)
 void URLLoader_fields(URLLoader *self)
 {
 	self->data = ANY_UNDEF;
-	AS3_STORE_WB(const char *, self->dataFormat, "text");
+	AS3_STORE_FIELD(const char *, self, self->dataFormat, "text");
 	self->bytesLoaded = 0;
 	self->bytesTotal = 0;
 	self->_loading = 0;

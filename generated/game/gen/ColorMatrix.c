@@ -50,9 +50,9 @@ ColorMatrix *ColorMatrix_new(Any mat)
 void ColorMatrix_ctor(ColorMatrix *self, Any mat)
 {
 	if (as3_is(any_to_inst(mat), &ColorMatrix_class)) {
-		AS3_STORE_WB(As3List *, self->matrix, ((As3List *)any_to_obj(dyn_callv_site(&_dx2, &ColorMatrix_class, dyn_get_site(&_dx1, &ColorMatrix_class, mat, "matrix"), "concat", 0, NULL))));
+		AS3_STORE_FIELD(As3List *, self, self->matrix, ((As3List *)any_to_obj(dyn_callv_site(&_dx2, &ColorMatrix_class, dyn_get_site(&_dx1, &ColorMatrix_class, mat, "matrix"), "concat", 0, NULL))));
 	} else if (as3_is(any_to_inst(mat), &As3List_class)) {
-		AS3_STORE_WB(As3List *, self->matrix, ((As3List *)any_to_obj(dyn_callv_site(&_dx3, &ColorMatrix_class, mat, "concat", 0, NULL))));
+		AS3_STORE_FIELD(As3List *, self, self->matrix, ((As3List *)any_to_obj(dyn_callv_site(&_dx3, &ColorMatrix_class, mat, "concat", 0, NULL))));
 	} else {
 		ColorMatrix_reset((ColorMatrix *)self);
 	}
@@ -75,7 +75,7 @@ void ColorMatrix_ctor(ColorMatrix *self, Any mat)
 void ColorMatrix_reset(ColorMatrix *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->matrix, List_slice(AS3_NN(As3List *, ColorMatrix_IDENTITY), 0, 0x7fffffff));
+	AS3_STORE_FIELD(As3List *, self, self->matrix, List_slice(AS3_NN(As3List *, ColorMatrix_IDENTITY), 0, 0x7fffffff));
 }
 
 ColorMatrix *ColorMatrix_clone(ColorMatrix *self)
@@ -509,7 +509,7 @@ void ColorMatrix_concat(ColorMatrix *self, As3List *mat)
 		}
 		i += 5;
 	}
-	AS3_STORE_WB(As3List *, self->matrix, temp);
+	AS3_STORE_FIELD(As3List *, self, self->matrix, temp);
 }
 
 void ColorMatrix_rotateRed(ColorMatrix *self, Number degrees)
@@ -876,7 +876,7 @@ void ColorMatrix_initHue(ColorMatrix *self)
 	greenRotation = 39.182655;
 	if (!self->hueInitialized) {
 		self->hueInitialized = true;
-		AS3_STORE_WB(ColorMatrix *, self->preHue, ColorMatrix_new(any_obj(NULL)));
+		AS3_STORE_FIELD(ColorMatrix *, self, self->preHue, ColorMatrix_new(any_obj(NULL)));
 		ColorMatrix_rotateRed((ColorMatrix *)self->preHue, 45);
 		ColorMatrix_rotateGreen((ColorMatrix *)self->preHue, (-greenRotation));
 		lum = LIST(any_num(ColorMatrix_LUMA_R2), any_num(ColorMatrix_LUMA_G2), any_num(ColorMatrix_LUMA_B2), any_num(1.0));
@@ -884,7 +884,7 @@ void ColorMatrix_initHue(ColorMatrix *self)
 		red = ((Number)(any_to_num(List_get(lum, 0))) / (any_to_num(List_get(lum, 2))));
 		green = ((Number)(any_to_num(List_get(lum, 1))) / (any_to_num(List_get(lum, 2))));
 		ColorMatrix_shearBlue((ColorMatrix *)self->preHue, red, green);
-		AS3_STORE_WB(ColorMatrix *, self->postHue, ColorMatrix_new(any_obj(NULL)));
+		AS3_STORE_FIELD(ColorMatrix *, self, self->postHue, ColorMatrix_new(any_obj(NULL)));
 		ColorMatrix_shearBlue((ColorMatrix *)self->postHue, (-red), (-green));
 		ColorMatrix_rotateGreen((ColorMatrix *)self->postHue, greenRotation);
 		ColorMatrix_rotateRed((ColorMatrix *)self->postHue, (-45.0));

@@ -34,7 +34,7 @@ Weather *Weather_new(void)
 
 void Weather_ctor(Weather *self)
 {
-	AS3_STORE_WB(ColorMatrix *, self->ambientTransform, ColorMatrix_new(any_obj(NULL)));
+	AS3_STORE_FIELD(ColorMatrix *, self, self->ambientTransform, ColorMatrix_new(any_obj(NULL)));
 	AS3_STORE_WB_ANY(self->previousState, (*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_SUNNY)));
 	AS3_STORE_WB_ANY(self->targetState, (*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_SUNNY)));
 	Weather_setVariables((Weather *)self, (*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_SUNNY)), any_obj(NULL), 1);

@@ -61,7 +61,7 @@ Firefly *Firefly_new(Number X, Number Y)
 
 void Firefly_ctor(Firefly *self, Number X, Number Y)
 {
-	AS3_STORE_WB(FlxPoint *, self->startPos, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->startPos, FlxPoint_new(0, 0));
 	SUPER(Light_ctor((Light *)self, X, Y));
 	AS3_NN(FlxPoint *, self->startPos)->x = X;
 	AS3_NN(FlxPoint *, self->startPos)->y = Y;

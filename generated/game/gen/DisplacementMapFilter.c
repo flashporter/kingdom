@@ -23,13 +23,13 @@ DisplacementMapFilter *DisplacementMapFilter_new(BitmapData *mapBitmap, Point *m
 void DisplacementMapFilter_ctor(DisplacementMapFilter *self, BitmapData *mapBitmap, Point *mapPoint, uint32_t componentX, uint32_t componentY, Number scaleX, Number scaleY, const char *mode, uint32_t color, Number alpha)
 {
 	SUPER(BitmapFilter_ctor((BitmapFilter *)self));
-	AS3_STORE_WB(BitmapData *, self->mapBitmap, mapBitmap);
-	AS3_STORE_WB(Point *, self->mapPoint, ((mapPoint == NULL) ? Point_alloc(0, 0) : mapPoint));
+	AS3_STORE_FIELD(BitmapData *, self, self->mapBitmap, mapBitmap);
+	AS3_STORE_FIELD(Point *, self, self->mapPoint, ((mapPoint == NULL) ? Point_alloc(0, 0) : mapPoint));
 	self->componentX = componentX;
 	self->componentY = componentY;
 	self->scaleX = scaleX;
 	self->scaleY = scaleY;
-	AS3_STORE_WB(const char *, self->mode, mode);
+	AS3_STORE_FIELD(const char *, self, self->mode, mode);
 	self->color = color;
 	self->alpha = alpha;
 }

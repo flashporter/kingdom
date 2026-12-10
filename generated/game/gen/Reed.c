@@ -60,7 +60,7 @@ void Reed_ctor(Reed *self, int32_t X, int32_t Y)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, X, Y, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Reed_ReedImg, true, false, 32, 32, false);
-	AS3_STORE_WB(Weather *, self->weather, AS3_NN(PlayState *, (AS3_AS((void *)FlxG_get_state(), PlayState)))->weather);
+	AS3_STORE_FIELD(Weather *, self, self->weather, AS3_NN(PlayState *, (AS3_AS((void *)FlxG_get_state(), PlayState)))->weather);
 }
 
 void Reed_update(Reed *self)

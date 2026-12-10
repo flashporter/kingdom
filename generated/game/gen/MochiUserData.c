@@ -37,26 +37,26 @@ MochiUserData *MochiUserData_new(const char *key, Any callback, const char *user
 	MochiUserData *self = as3_alloc_obj(sizeof *self);
 	self->klass = &MochiUserData_class;
 	EventDispatcher_fields((EventDispatcher *)self);
-	AS3_STORE_WB(const char *, self->key, NULL);
+	AS3_STORE_FIELD(const char *, self, self->key, NULL);
 	AS3_STORE_WB_ANY(self->data, any_obj(NULL));
-	AS3_STORE_WB(Event *, self->error, NULL);
-	AS3_STORE_WB(const char *, self->operation, NULL);
+	AS3_STORE_FIELD(Event *, self, self->error, NULL);
+	AS3_STORE_FIELD(const char *, self, self->operation, NULL);
 	AS3_STORE_WB_ANY(self->callback, any_obj(NULL));
-	AS3_STORE_WB(const char *, self->userid, NULL);
+	AS3_STORE_FIELD(const char *, self, self->userid, NULL);
 	self->isError = false;
-	AS3_STORE_WB(const char *, self->errorCode, NULL);
+	AS3_STORE_FIELD(const char *, self, self->errorCode, NULL);
 	MochiUserData_ctor(self, key, callback, userid);
 	return self;
 }
 
 void MochiUserData_ctor(MochiUserData *self, const char *key, Any callback, const char *userid)
 {
-	AS3_STORE_WB(Base64Encoder *, self->enc, Base64Encoder_new());
-	AS3_STORE_WB(Base64Decoder *, self->dec, Base64Decoder_new());
+	AS3_STORE_FIELD(Base64Encoder *, self, self->enc, Base64Encoder_new());
+	AS3_STORE_FIELD(Base64Decoder *, self, self->dec, Base64Decoder_new());
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(const char *, self->key, key);
+	AS3_STORE_FIELD(const char *, self, self->key, key);
 	AS3_STORE_WB_ANY(self->callback, callback);
-	AS3_STORE_WB(const char *, self->userid, userid);
+	AS3_STORE_FIELD(const char *, self, self->userid, userid);
 }
 
 As3Bytes *MochiUserData_serialize(MochiUserData *self, Any obj)
@@ -105,21 +105,21 @@ void MochiUserData_request(MochiUserData *self, const char *volatile _operation,
 	Any _t1;
 	const char *_t3;
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->operation, _operation);
+	AS3_STORE_FIELD(const char *, self, self->operation, _operation);
 	api_url = ((MochiSocial_inited ? (void)0 : MochiSocial_static_init()), MochiSocial_getAPIURL());
 	api_token = ((MochiSocial_inited ? (void)0 : MochiSocial_static_init()), MochiSocial_getAPIToken());
 	if ((api_url == NULL) || (api_token == NULL)) {
 		MochiUserData_errorHandler((MochiUserData *)self, IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, "not logged in", 0));
 		return;
 	}
-	AS3_STORE_WB(URLLoader *, self->_loader, URLLoader_new(NULL));
+	AS3_STORE_FIELD(URLLoader *, self, self->_loader, URLLoader_new(NULL));
 	args = URLVariables_new(NULL);
 	dyn_set_site(&_dx1, &MochiUserData_class, any_obj(args), "op", any_str(_operation));
 	dyn_set_site(&_dx2, &MochiUserData_class, any_obj(args), "key", any_str(self->key));
 	req = URLRequest_new(AS3_CAT(((MochiSocial_inited ? (void)0 : MochiSocial_static_init()), MochiSocial_getAPIURL()), "/", "MochiUserData?", URLVariables_toString((URLVariables *)args)));
-	AS3_STORE_WB(const char *, AS3_NN(URLRequest *, req)->method, URLRequestMethod_POST);
-	AS3_STORE_WB(const char *, AS3_NN(URLRequest *, req)->contentType, "application/x-mochi-userdata");
-	AS3_STORE_WB(As3List *, AS3_NN(URLRequest *, req)->requestHeaders, (_t1 = any_obj(URLRequestHeader_new("x-mochi-services-version", ((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_getVersion()))), LIST(_t1, any_obj(URLRequestHeader_new("x-mochi-api-token", api_token)))));
+	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, req), AS3_NN(URLRequest *, req)->method, URLRequestMethod_POST);
+	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, req), AS3_NN(URLRequest *, req)->contentType, "application/x-mochi-userdata");
+	AS3_STORE_FIELD(As3List *, AS3_NN(URLRequest *, req), AS3_NN(URLRequest *, req)->requestHeaders, (_t1 = any_obj(URLRequestHeader_new("x-mochi-services-version", ((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_getVersion()))), LIST(_t1, any_obj(URLRequestHeader_new("x-mochi-api-token", api_token)))));
 	AS3_STORE_WB_ANY(AS3_NN(URLRequest *, req)->data, any_obj(_data));
 	AS3_STORE_WB(const char *, AS3_NN(URLLoader *, self->_loader)->dataFormat, URLLoaderDataFormat_BINARY);
 	V_EventDispatcher_addEventListener(self->_loader, Event_COMPLETE, any_fn(self, (void *)MochiUserData_completeHandler), false, 0, false);
@@ -184,7 +184,7 @@ void MochiUserData_errorHandler(MochiUserData *self, IOErrorEvent *event)
 {
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->data, any_obj(NULL));
-	AS3_STORE_WB(Event *, self->error, (Event *)event);
+	AS3_STORE_FIELD(Event *, self, self->error, (Event *)event);
 	if (!any_is_null(self->callback)) {
 		MochiUserData_performCallback((MochiUserData *)self);
 	} else {
@@ -231,9 +231,9 @@ void MochiUserData_close(MochiUserData *self)
 		V_EventDispatcher_removeEventListener(self->_loader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)MochiUserData_errorHandler), false);
 		V_EventDispatcher_removeEventListener(self->_loader, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)MochiUserData_securityErrorHandler), false);
 		URLLoader_close((URLLoader *)self->_loader);
-		AS3_STORE_WB(URLLoader *, self->_loader, NULL);
+		AS3_STORE_FIELD(URLLoader *, self, self->_loader, NULL);
 	}
-	AS3_STORE_WB(Event *, self->error, NULL);
+	AS3_STORE_FIELD(Event *, self, self->error, NULL);
 	AS3_STORE_WB_ANY(self->callback, any_obj(NULL));
 }
 
@@ -276,7 +276,7 @@ void MochiUserData_onDataGet(MochiUserData *self, Any obj)
 	AS3_SELF(self);
 	if (dyn_bool_site(&_dx4, &MochiUserData_class, obj, "error")) {
 		self->isError = dyn_bool_site(&_dx5, &MochiUserData_class, obj, "error");
-		AS3_STORE_WB(const char *, self->errorCode, any_coerce_str(dyn_get_site(&_dx6, &MochiUserData_class, obj, "errorCode")));
+		AS3_STORE_FIELD(const char *, self, self->errorCode, any_coerce_str(dyn_get_site(&_dx6, &MochiUserData_class, obj, "errorCode")));
 	} else {
 		arr = MochiUserData_base64decode((MochiUserData *)self, any_coerce_str(dyn_get_site(&_dx7, &MochiUserData_class, obj, "data")));
 		AS3_STORE_WB_ANY(self->data, MochiUserData_deserialize((MochiUserData *)self, arr));
@@ -291,7 +291,7 @@ void MochiUserData_onDataPut(MochiUserData *self, Any obj)
 	AS3_SELF(self);
 	if (dyn_bool_site(&_dx8, &MochiUserData_class, obj, "error")) {
 		self->isError = dyn_bool_site(&_dx9, &MochiUserData_class, obj, "error");
-		AS3_STORE_WB(const char *, self->errorCode, any_coerce_str(dyn_get_site(&_dx10, &MochiUserData_class, obj, "errorCode")));
+		AS3_STORE_FIELD(const char *, self, self->errorCode, any_coerce_str(dyn_get_site(&_dx10, &MochiUserData_class, obj, "errorCode")));
 	}
 	if (!any_is_null(self->callback)) {
 		MochiUserData_performCallback((MochiUserData *)self);
@@ -305,11 +305,11 @@ void MochiUserData_getData(const char *userid, const char *key, Any callback)
 	userData = MochiUserData_new(key, callback, userid);
 	if ((as3_strlen(AS3_NN(const char *, userid)) > MochiUserData_MAX_USER_ID_LENGTH) || (as3_strlen(AS3_NN(const char *, key)) > MochiUserData_MAX_KEY_LENGTH)) {
 		AS3_NN(MochiUserData *, userData)->isError = true;
-		AS3_STORE_WB(const char *, AS3_NN(MochiUserData *, userData)->errorCode, "userid or key is too long");
+		AS3_STORE_FIELD(const char *, AS3_NN(MochiUserData *, userData), AS3_NN(MochiUserData *, userData)->errorCode, "userid or key is too long");
 		pkgfn_setTimeout_call(any_fn(userData, (void *)MochiUserData_performCallback), MochiUserData_ERROR_CALLBACK_TIMEOUT, List_new());
 		return;
 	}
-	AS3_STORE_WB(const char *, AS3_NN(MochiUserData *, userData)->operation, "get");
+	AS3_STORE_FIELD(const char *, AS3_NN(MochiUserData *, userData), AS3_NN(MochiUserData *, userData)->operation, "get");
 	o = any_obj(Dict_of(1, "key", any_str(AS3_CAT(userid, "_", key))));
 	(MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_send("userData_getUserData", o, any_obj(userData), any_str("onDataGet"));
 }
@@ -323,11 +323,11 @@ void MochiUserData_putData(const char *userid, const char *key, Any obj, Any cal
 	userData = MochiUserData_new(key, callback, userid);
 	if ((as3_strlen(AS3_NN(const char *, userid)) > MochiUserData_MAX_USER_ID_LENGTH) || (as3_strlen(AS3_NN(const char *, key)) > MochiUserData_MAX_KEY_LENGTH)) {
 		AS3_NN(MochiUserData *, userData)->isError = true;
-		AS3_STORE_WB(const char *, AS3_NN(MochiUserData *, userData)->errorCode, "userid or key is too long");
+		AS3_STORE_FIELD(const char *, AS3_NN(MochiUserData *, userData), AS3_NN(MochiUserData *, userData)->errorCode, "userid or key is too long");
 		pkgfn_setTimeout_call(any_fn(userData, (void *)MochiUserData_performCallback), MochiUserData_ERROR_CALLBACK_TIMEOUT, List_new());
 		return;
 	}
-	AS3_STORE_WB(const char *, AS3_NN(MochiUserData *, userData)->operation, "put");
+	AS3_STORE_FIELD(const char *, AS3_NN(MochiUserData *, userData), AS3_NN(MochiUserData *, userData)->operation, "put");
 	arr = MochiUserData_serialize((MochiUserData *)userData, obj);
 	o = (_t1 = any_str(AS3_CAT(userid, "_", key)), any_obj(Dict_of(2, "key", _t1, "data", any_str(MochiUserData_base64encode((MochiUserData *)userData, arr)))));
 	(MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_send("userData_putUserData", o, any_obj(userData), any_str("onDataPut"));

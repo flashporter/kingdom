@@ -84,14 +84,14 @@ PlayState *PlayState_new(const char *progress)
 	self->expandedKingdomAdvice = false;
 	self->horseAdvice = false;
 	self->outOfGoldAdvice = false;
-	AS3_STORE_WB(const char *, self->savedProgress, NULL);
-	AS3_STORE_WB(const char *, self->restoreProgress, NULL);
+	AS3_STORE_FIELD(const char *, self, self->savedProgress, NULL);
+	AS3_STORE_FIELD(const char *, self, self->restoreProgress, NULL);
 	self->textTimeout = 0;
 	self->cameraTimeout = 0;
-	AS3_STORE_WB(FlxSound *, self->music, NULL);
-	AS3_STORE_WB(FlxSound *, self->cicada, NULL);
-	AS3_STORE_WB(FlxSound *, self->owls, NULL);
-	AS3_STORE_WB(FlxSound *, self->birds, NULL);
+	AS3_STORE_FIELD(FlxSound *, self, self->music, NULL);
+	AS3_STORE_FIELD(FlxSound *, self, self->cicada, NULL);
+	AS3_STORE_FIELD(FlxSound *, self, self->owls, NULL);
+	AS3_STORE_FIELD(FlxSound *, self, self->birds, NULL);
 	self->cheatNoTrolls = false;
 	self->untouchable = false;
 	PlayState_ctor(self, progress);
@@ -102,13 +102,13 @@ void PlayState_ctor(PlayState *self, const char *progress)
 {
 	self->kingdomLeft = (Number)(((int64_t)1920 - 200));
 	self->kingdomRight = (Number)(((int64_t)1920 + 200));
-	AS3_STORE_WB(As3List *, self->trollsToSpawn, List_new());
-	AS3_STORE_WB(MochiDigits *, self->day, MochiDigits_new(0, 0));
-	AS3_STORE_WB(As3List *, self->textQueue, List_new());
-	AS3_STORE_WB(As3List *, self->PHASES, LIST(any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_FOGGY)), any_num(10), any_obj(NULL), any_fn(self, (void *)PlayState_phaseFirst), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWN)), any_num(25), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_SUNNY)), any_num(30), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_EVENING)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHT)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_phaseBeforeNightOne), any_classref(PlayState_MusicNight2))), any_obj(LIST(any_obj(NULL), any_num(50), any_obj(NULL), any_fn(self, (void *)PlayState_phaseNightOne), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNLIGHTPINK)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYWINDYCLEAR)), any_num(30), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicDay1))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKYELLOW)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_EVENINGORANGE)), any_num(20), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight3))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTGREEN)), any_num(60), any_num(30), any_fn(self, (void *)PlayState_phaseNightTwo), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNGREY)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYBLEAK)), any_num(50), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicDay2))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKWARM)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_EVENINGBLACK)), any_num(20), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTDARK)), any_num(60), any_num(30), any_fn(self, (void *)PlayState_phaseNightThree), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNBLEAK)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYSOFT)), any_num(40), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_EVENINGMONOTONE)), any_num(30), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight5))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTSUPERDARK)), any_num(65), any_num(30), any_fn(self, (void *)PlayState_phaseNightFour), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNLIGHTPINK)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_classref(PlayState_MusicDay3))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYBLEAK)), any_num(55), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_EVENINGFOGGY)), any_num(40), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTFOGGY)), any_num(60), any_num(30), any_fn(self, (void *)PlayState_phaseNightFive), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNBLEAK)), any_num(25), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_classref(PlayState_MusicDay4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYMONOCHROME)), any_num(60), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKPINK)), any_num(15), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTCLEAR)), any_num(70), any_num(30), any_fn(self, (void *)PlayState_phaseNightSix), any_classref(PlayState_MusicNight4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNCLEARORANGE)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYCLEARCOLD)), any_num(40), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicDay3))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKCLEAR)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTSHINE)), any_num(70), any_num(30), any_fn(self, (void *)PlayState_phaseNightSeven), any_classref(PlayState_MusicNight3))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNREDMOON)), any_num(40), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_classref(PlayState_MusicDay5))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYORANGESKY)), any_num(40), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKFOGGY)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTPURPLE)), any_num(80), any_num(30), any_fn(self, (void *)PlayState_phaseNightEight), any_classref(PlayState_MusicNight4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNBRIGHT)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYPASTEL)), any_num(75), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicDay2))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKTAN)), any_num(20), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTREDMOON)), any_num(60), any_num(30), any_fn(self, (void *)PlayState_phaseNightNine), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNBROWN)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYDUSTY)), any_num(40), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKRED)), any_num(20), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight3))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTLONG)), any_num(60), any_num(30), any_fn(self, (void *)PlayState_phaseNightTen), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNEARLY)), any_num(15), any_obj(NULL), any_fn(self, (void *)PlayState_trollRetreat), any_obj(NULL)))));
-	AS3_STORE_WB(As3List *, self->PHASES_CYCLE, LIST(any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNREDMOON)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYPASTEL)), any_num(40), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKTAN)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTLONG)), any_num(30), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight5))), any_obj(LIST(any_obj(NULL), any_num(55), any_obj(NULL), any_fn(self, (void *)PlayState_phaseNightCycle), any_obj(NULL)))));
+	AS3_STORE_FIELD(As3List *, self, self->trollsToSpawn, List_new());
+	AS3_STORE_FIELD(MochiDigits *, self, self->day, MochiDigits_new(0, 0));
+	AS3_STORE_FIELD(As3List *, self, self->textQueue, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->PHASES, LIST(any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_FOGGY)), any_num(10), any_obj(NULL), any_fn(self, (void *)PlayState_phaseFirst), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWN)), any_num(25), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_SUNNY)), any_num(30), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_EVENING)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHT)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_phaseBeforeNightOne), any_classref(PlayState_MusicNight2))), any_obj(LIST(any_obj(NULL), any_num(50), any_obj(NULL), any_fn(self, (void *)PlayState_phaseNightOne), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNLIGHTPINK)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYWINDYCLEAR)), any_num(30), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicDay1))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKYELLOW)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_EVENINGORANGE)), any_num(20), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight3))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTGREEN)), any_num(60), any_num(30), any_fn(self, (void *)PlayState_phaseNightTwo), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNGREY)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYBLEAK)), any_num(50), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicDay2))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKWARM)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_EVENINGBLACK)), any_num(20), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTDARK)), any_num(60), any_num(30), any_fn(self, (void *)PlayState_phaseNightThree), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNBLEAK)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYSOFT)), any_num(40), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_EVENINGMONOTONE)), any_num(30), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight5))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTSUPERDARK)), any_num(65), any_num(30), any_fn(self, (void *)PlayState_phaseNightFour), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNLIGHTPINK)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_classref(PlayState_MusicDay3))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYBLEAK)), any_num(55), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_EVENINGFOGGY)), any_num(40), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTFOGGY)), any_num(60), any_num(30), any_fn(self, (void *)PlayState_phaseNightFive), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNBLEAK)), any_num(25), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_classref(PlayState_MusicDay4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYMONOCHROME)), any_num(60), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKPINK)), any_num(15), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTCLEAR)), any_num(70), any_num(30), any_fn(self, (void *)PlayState_phaseNightSix), any_classref(PlayState_MusicNight4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNCLEARORANGE)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYCLEARCOLD)), any_num(40), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicDay3))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKCLEAR)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTSHINE)), any_num(70), any_num(30), any_fn(self, (void *)PlayState_phaseNightSeven), any_classref(PlayState_MusicNight3))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNREDMOON)), any_num(40), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_classref(PlayState_MusicDay5))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYORANGESKY)), any_num(40), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKFOGGY)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTPURPLE)), any_num(80), any_num(30), any_fn(self, (void *)PlayState_phaseNightEight), any_classref(PlayState_MusicNight4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNBRIGHT)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYPASTEL)), any_num(75), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicDay2))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKTAN)), any_num(20), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight4))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTREDMOON)), any_num(60), any_num(30), any_fn(self, (void *)PlayState_phaseNightNine), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNBROWN)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYDUSTY)), any_num(40), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKRED)), any_num(20), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight3))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTLONG)), any_num(60), any_num(30), any_fn(self, (void *)PlayState_phaseNightTen), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNEARLY)), any_num(15), any_obj(NULL), any_fn(self, (void *)PlayState_trollRetreat), any_obj(NULL)))));
+	AS3_STORE_FIELD(As3List *, self, self->PHASES_CYCLE, LIST(any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAWNREDMOON)), any_num(20), any_obj(NULL), any_fn(self, (void *)PlayState_daybreak), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DAYPASTEL)), any_num(40), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_DUSKTAN)), any_num(20), any_obj(NULL), any_obj(NULL), any_obj(NULL))), any_obj(LIST((*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_NIGHTLONG)), any_num(30), any_obj(NULL), any_obj(NULL), any_classref(PlayState_MusicNight5))), any_obj(LIST(any_obj(NULL), any_num(55), any_obj(NULL), any_fn(self, (void *)PlayState_phaseNightCycle), any_obj(NULL)))));
 	SUPER(FlxState_ctor((FlxState *)self));
-	AS3_STORE_WB(const char *, self->restoreProgress, progress);
+	AS3_STORE_FIELD(const char *, self, self->restoreProgress, progress);
 }
 
 /* === INITIALIZATION ==// */
@@ -116,14 +116,14 @@ void PlayState_create(PlayState *self)
 {
 	AS3_SELF(self);
 	AS3_NN(FlxCamera *, FlxG_camera)->bgColor = 0xFFafb4c2u;
-	AS3_STORE_WB(FlxRect *, AS3_NN(FlxCamera *, FlxG_camera)->bounds, FlxRect_new(0, 0, PlayState_GAME_WIDTH, 196));
+	AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, FlxG_camera), AS3_NN(FlxCamera *, FlxG_camera)->bounds, FlxRect_new(0, 0, PlayState_GAME_WIDTH, 196));
 	AS3_NN(FlxRect *, FlxG_worldBounds)->width = PlayState_GAME_WIDTH;
 	AS3_NN(FlxRect *, FlxG_worldBounds)->height = 300;
 	/*FlxG.framerate = 30;*/
 	PlayState_buildLevel((PlayState *)self, PlayState_LevelCity);
 	Weather_tweenTo((Weather *)self->weather, (*((WeatherPresets_inited ? (void)0 : WeatherPresets_static_init()), &WeatherPresets_FOGGY)), 0);
 	if (PlayState_CHEATS) {
-		FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(Minimap *, self->minimap, Minimap_new(0, (Number)(((int64_t)FlxG_height - 1)), (int32_t)(FlxG_width), 1))));
+		FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(Minimap *, self, self->minimap, Minimap_new(0, (Number)(((int64_t)FlxG_height - 1)), (int32_t)(FlxG_width), 1))));
 		Minimap_add((Minimap *)self->minimap, (FlxBasic *)self->trolls, 0xFF87B587u);
 		Minimap_add((Minimap *)self->minimap, (FlxBasic *)self->trollsNoCollide, 0xFF0000FFu);
 		Minimap_add((Minimap *)self->minimap, (FlxBasic *)self->player, 0xff765DB3u);
@@ -133,11 +133,11 @@ void PlayState_create(PlayState *self)
 	}
 	PlayState_showCoins((PlayState *)self);
 	/* Load up environment sounds */
-	AS3_STORE_WB(FlxSound *, self->cicada, FlxG_play(PlayState_CicadaSound, 0.0, true, true));
-	AS3_STORE_WB(FlxSound *, self->owls, FlxG_play(PlayState_OwlsSound, 0.0, true, true));
-	AS3_STORE_WB(FlxSound *, self->birds, FlxG_play(PlayState_BirdsSound, 0.0, true, true));
+	AS3_STORE_FIELD(FlxSound *, self, self->cicada, FlxG_play(PlayState_CicadaSound, 0.0, true, true));
+	AS3_STORE_FIELD(FlxSound *, self, self->owls, FlxG_play(PlayState_OwlsSound, 0.0, true, true));
+	AS3_STORE_FIELD(FlxSound *, self, self->birds, FlxG_play(PlayState_BirdsSound, 0.0, true, true));
 	/* Camera */
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(CameraTarget *, self->cameraTarget, CameraTarget_new())));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(CameraTarget *, self, self->cameraTarget, CameraTarget_new())));
 	CameraTarget_set_target(self->cameraTarget, self->player);
 	AS3_NN(FlxPoint *, AS3_NN(CameraTarget *, self->cameraTarget)->offset)->y = (-4);
 	CameraTarget_snap((CameraTarget *)self->cameraTarget);
@@ -151,7 +151,7 @@ void PlayState_create(PlayState *self)
 	FlxG_watch(any_obj(self), "phase", NULL);
 	/* Set up weathercontrols */
 	if (PlayState_WEATHERCONTROLS) {
-		AS3_STORE_WB(FlxInputText *, self->weatherInput, FlxInputText_new(10, 10, 400, 32, "", 0, NULL, 16, NULL));
+		AS3_STORE_FIELD(FlxInputText *, self, self->weatherInput, FlxInputText_new(10, 10, 400, 32, "", 0, NULL, 16, NULL));
 		AS3_NN(FlxPoint *, AS3_NN(FlxInputText *, self->weatherInput)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxInputText *, self->weatherInput)->scrollFactor)->y = 0);
 		FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->weatherInput);
 		/* var setWeatherButton:FlxButton = new FlxButton(10,30,"SET", setWeatherFromInput); */
@@ -227,56 +227,56 @@ void PlayState_buildLevel(PlayState *self, const void *levelXML)
 	backdropFarGraphic = any_to_classref(dyn_index_in(&PlayState_class, any_obj(self), any_str(Xml_attr(oel, "backdropFarImg"))));
 	backdropCloseGraphic = any_to_classref(dyn_index_in(&PlayState_class, any_obj(self), any_str(Xml_attr(oel, "backdropCloseImg"))));
 	waterHeight = AS3_INT(as3_str_num(Xml_attr(oel, "waterHeight")));
-	AS3_STORE_WB(FlxSprite *, self->darkness, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), FlxG_width, FlxG_height, 0x88000000u, false, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), FlxG_width, FlxG_height, 0x88000000u, false, NULL));
 	/* Basic setup */
-	AS3_STORE_WB(Weather *, self->weather, Weather_new());
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(Sky *, self->sky, Sky_new(self->weather))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(SunMoon *, self->sunmoon, SunMoon_new(self->weather))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxBackdrop *, self->backdropFar, FlxBackdrop_new(backdropFarGraphic, 0.15, 0.2, 0xFF717565u))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxBackdrop *, self->backdropClose, FlxBackdrop_new(backdropCloseGraphic, 0.3, 0.2, 0xFF555849u))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->backdrop, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(Haze *, self->haze, Haze_new(0, 0, self->weather))));
+	AS3_STORE_FIELD(Weather *, self, self->weather, Weather_new());
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(Sky *, self, self->sky, Sky_new(self->weather))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(SunMoon *, self, self->sunmoon, SunMoon_new(self->weather))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxBackdrop *, self, self->backdropFar, FlxBackdrop_new(backdropFarGraphic, 0.15, 0.2, 0xFF717565u))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxBackdrop *, self, self->backdropClose, FlxBackdrop_new(backdropCloseGraphic, 0.3, 0.2, 0xFF555849u))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->backdrop, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(Haze *, self, self->haze, Haze_new(0, 0, self->weather))));
 	/* Movables */
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->archers, FlxGroup_new(10))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->objects, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->shops, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->bunnies, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->beggars, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxSprite *, self->player, (FlxSprite *)Player_new(100, 68))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->characters, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->trolls, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->trollsNoCollide, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->walls, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->coins, FlxGroup_new(100))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->gibs, FlxGroup_new(200))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->indicators, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->archers, FlxGroup_new(10))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->objects, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->shops, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->bunnies, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->beggars, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxSprite *, self, self->player, (FlxSprite *)Player_new(100, 68))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->characters, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->trolls, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->trollsNoCollide, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->walls, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->coins, FlxGroup_new(100))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->gibs, FlxGroup_new(200))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->indicators, FlxGroup_new(0))));
 	/* Level */
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->level, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxTilemap *, self->floor_, FlxTilemap_new())));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->farmlands, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->props, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->level, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxTilemap *, self, self->floor_, FlxTilemap_new())));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->farmlands, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->props, FlxGroup_new(0))));
 	/* Effects */
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->lights, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->lights, FlxGroup_new(0))));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->darkness)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->darkness)->scrollFactor)->y = 0);
 	AS3_STORE_WB(const char *, AS3_NN(FlxSprite *, self->darkness)->blend, "multiply");
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->darkness);
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxText *, self->text, FlxText_new(10, 138, FlxG_width, "TEXT", true))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxText *, self, self->text, FlxText_new(10, 138, FlxG_width, "TEXT", true))));
 	/* FlxG.log(font) */
 	FlxText_setFormat((FlxText *)self->text, "04b03", 8, 0xFFFFFFFFu, "left", 0xCC333333u);
 	AS3_NN(FlxText *, self->text)->visible = false;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->text)->scrollFactor)->x = 0;
 	FlxSprite_set_alpha((FlxSprite *)self->text, 1.0);
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxText *, self->centerText, FlxText_new(0, (((Number)FlxG_height / 2) - 32), FlxG_width, "TEXT", true))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxText *, self, self->centerText, FlxText_new(0, (((Number)FlxG_height / 2) - 32), FlxG_width, "TEXT", true))));
 	FlxText_setFormat((FlxText *)self->centerText, "04b03", 32, 0xFFFFFFFFu, "center", 0xAA333333u);
 	AS3_NN(FlxText *, self->centerText)->visible = false;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->centerText)->scrollFactor)->x = 0;
 	FlxSprite_set_alpha((FlxSprite *)self->centerText, 1.0);
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(Water *, self->water, Water_new((-4), waterHeight, (int32_t)(uint32_t)(((int64_t)FlxG_width + 8)), 44, self->lights, self->weather, 0xFF686C53u, 0.3))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->arrows, FlxGroup_new(64))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxGroup *, self->fx, FlxGroup_new(0))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(Coinsack *, self->sack, Coinsack_new(270, 2))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(Fog *, self->fog, Fog_new(self->weather))));
-	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_WB(FlxSprite *, self->noise, FlxSprite_new(0, 0, NULL))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(Water *, self, self->water, Water_new((-4), waterHeight, (int32_t)(uint32_t)(((int64_t)FlxG_width + 8)), 44, self->lights, self->weather, 0xFF686C53u, 0.3))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->arrows, FlxGroup_new(64))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->fx, FlxGroup_new(0))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(Coinsack *, self, self->sack, Coinsack_new(270, 2))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(Fog *, self, self->fog, Fog_new(self->weather))));
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxSprite *, self, self->noise, FlxSprite_new(0, 0, NULL))));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->noise)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->noise)->scrollFactor)->y = 0);
 	FlxSprite_makeGraphic((FlxSprite *)self->noise, FlxG_width, FlxG_height, 0xFFFF00FFu, false, NULL);
 	BitmapData_noise((BitmapData *)(FlxSprite_get_pixels(self->noise)), 0, 0, 255, 7, true);
@@ -295,7 +295,7 @@ void PlayState_buildLevel(PlayState *self, const void *levelXML)
 		mapData = List_toString(AS3_NN(As3List *, Xml_child(oel, "ground")));
 		FlxTilemap_loadMap((FlxTilemap *)self->floor_, mapData, PlayState_TilesImg, tileWidth, tileHeight, FlxTilemap_OFF, 0, 1, 1);
 	}
-	AS3_STORE_WB(As3List *, self->grassTiles, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->grassTiles, List_new());
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(FlxTilemap *, self->floor_)->widthInTiles); i++) {
 		t = (int32_t)(FlxTilemap_getTile((FlxTilemap *)self->floor_, AS3_UINT(i), 4));
 		if ((((t >= 7) && (t <= 11))) || (((t >= 17) && (t <= 18)))) {
@@ -398,7 +398,7 @@ void PlayState_update(PlayState *self)
 	/* Collisions */
 	if (as3_str_truthy(self->restoreProgress)) {
 		PlayState_setProgress((PlayState *)self, self->restoreProgress);
-		AS3_STORE_WB(const char *, self->restoreProgress, NULL);
+		AS3_STORE_FIELD(const char *, self, self->restoreProgress, NULL);
 	}
 	FlxG_collide((FlxBasic *)self->level, (FlxBasic *)self->coins, any_obj(NULL));
 	FlxG_collide((FlxBasic *)self->level, (FlxBasic *)self->trolls, any_obj(NULL));
@@ -773,7 +773,7 @@ void PlayState_nextPhase(PlayState *self)
 		if (self->music != NULL) {
 			FlxSound_stop((FlxSound *)self->music);
 		}
-		AS3_STORE_WB(FlxSound *, self->music, FlxG_play(any_to_classref(List_get(currentPhase, 4)), 1.0, false, true));
+		AS3_STORE_FIELD(FlxSound *, self, self->music, FlxG_play(any_to_classref(List_get(currentPhase, 4)), 1.0, false, true));
 		FlxG_log(any_str(AS3_CAT("Playing ", any_to_str(List_get(currentPhase, 4)))));
 	}
 }
@@ -885,7 +885,7 @@ void PlayState_saveProgress(PlayState *self)
 	s = AS3_CAT(s, AS3_CAT("S", as3_num_str(AS3_NN(Shop *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->shops)->members, 0)), Shop)))->supply), as3_num_str(AS3_NN(Shop *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->shops)->members, 1)), Shop)))->supply), " "));
 	s = AS3_CAT(s, AS3_CAT("G", as3_num_str(AS3_NN(Player *, (AS3_AS((void *)self->player, Player)))->coins)));
 	FlxG_log(any_str(s));
-	AS3_STORE_WB(const char *, self->savedProgress, s);
+	AS3_STORE_FIELD(const char *, self, self->savedProgress, s);
 }
 
 void PlayState_setProgress(PlayState *self, const char *s)
@@ -1070,7 +1070,7 @@ void PlayState_showText(PlayState *self, const char *t)
 {
 	AS3_SELF(self);
 	if (t != NULL) {
-		AS3_STORE_WB(As3List *, self->textQueue, List_concat(AS3_NN(As3List *, self->textQueue), any_obj(as3_str_split(AS3_NN(const char *, t), "\n", 0x7fffffff))));
+		AS3_STORE_FIELD(As3List *, self, self->textQueue, List_concat(AS3_NN(As3List *, self->textQueue), any_obj(as3_str_split(AS3_NN(const char *, t), "\n", 0x7fffffff))));
 	}
 	if (((int64_t)(AS3_NN(As3List *, self->textQueue)->length) > (int64_t)0) && (self->textTimeout <= 0)) {
 		FlxText_set_text(self->text, any_coerce_str(List_shift(AS3_NN(As3List *, self->textQueue))));

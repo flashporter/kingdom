@@ -64,9 +64,9 @@ void MochiDigits_setValue(MochiDigits *self, Number digit, uint32_t index_)
 	s = as3_num_toString(digit, 10);
 	self->Fragment = (AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, s), (Number)(index_++))) ^ AS3_INT(self->Encoder));
 	if ((int64_t)index_ < (int64_t)(as3_strlen(AS3_NN(const char *, s)))) {
-		AS3_STORE_WB(MochiDigits *, self->Sibling, MochiDigits_new(digit, index_));
+		AS3_STORE_FIELD(MochiDigits *, self, self->Sibling, MochiDigits_new(digit, index_));
 	} else {
-		AS3_STORE_WB(MochiDigits *, self->Sibling, NULL);
+		AS3_STORE_FIELD(MochiDigits *, self, self->Sibling, NULL);
 	}
 	MochiDigits_reencode((MochiDigits *)self);
 }

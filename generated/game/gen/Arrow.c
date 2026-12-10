@@ -52,7 +52,7 @@ Arrow *Arrow_new(void)
 	self->_bakedRotation = NAN;
 	self->lifespan = NAN;
 	self->friction = NAN;
-	AS3_STORE_WB(Citizen *, self->shooter, NULL);
+	AS3_STORE_FIELD(Citizen *, self, self->shooter, NULL);
 	Arrow_ctor(self);
 	return self;
 }
@@ -81,7 +81,7 @@ void Arrow_shotFrom(Arrow *self, Citizen *from, FlxObject *at)
 	AS3_NN(FlxPoint *, self->velocity)->x = (((FlxSprite_get_facing((FlxSprite *)from) == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? AS3_NN(FlxPoint *, self->maxVelocity)->x : (-(AS3_NN(FlxPoint *, self->maxVelocity)->x))));
 	AS3_NN(FlxPoint *, self->velocity)->y = (_t1 = (-(Math_abs((AS3_NN(FlxObject *, at)->x - AS3_NN(Citizen *, from)->x)))), (_t1 + (FlxG_random() * 40)));
 	self->lifespan = 10;
-	AS3_STORE_WB(Citizen *, self->shooter, from);
+	AS3_STORE_FIELD(Citizen *, self, self->shooter, from);
 }
 
 void Arrow_update(Arrow *self)

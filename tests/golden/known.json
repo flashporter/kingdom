@@ -1,0 +1,6 @@
+{
+  "night": {
+    "max": 45,
+    "why": "night_top.png is of the old hand port's letterboxed top screen (288 x 160 shown 400 x 222 with black bars); since 2026-12-04 the top screen is full (PortHooks_view 800 wide), so the same night scene is larger and moved. Looked at 2026-12-10: same moon, king, wall and water. A new golden needs the user's yes."
+  }
+}

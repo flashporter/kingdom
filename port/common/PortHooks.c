@@ -1,11 +1,12 @@
 /* Kingdom's lower screen: in PlayState the water goes on below the top screen, deeper, at the top
    screen's scale, so the two screens read as one picture; over it the coin pouch, big, and what the
-   next coin would go to. Elsewhere (title, game over) the stage as usual.
+   next coin would go to. On the title, a lower screen of its own (KG_title). Elsewhere (game over) the stage as usual.
    ADAPTATION: Flash has no second screen. The original water band is 44 rows; below it the water keeps
    the band's last shade (0x66 black over the base colour) and the reflection goes on up through the
    scene, then the sky (its top row, repeated). */
 #include "platform/flash/port_hooks.h"
 #include "platform/flash/flash_port.h"
+#include "flash/text.h"
 
 static PlayState *KG_play(void)
 {
@@ -77,9 +78,75 @@ static void KG_hud(BitmapData *dst, PlayState *ps)
 	}
 }
 
+/* a small arrow, 9 pixels, pointing left (-1, 0), right (1, 0) or down (0, 1) */
+static void KG_arrow(BitmapData *dst, int x, int y, int dx, int dy, uint32_t color)
+{
+	for (int i = 0; i < 5; i++) {
+		if (dy != 0) {
+			PortHooks_rect(dst, x + i, y + i, 9 - 2 * i, 1, color);
+		} else {
+			int col = dx > 0 ? x + i : x + 4 - i;
+			PortHooks_rect(dst, col, y + i, 1, 9 - 2 * i, color);
+		}
+	}
+}
+
+/* a console button's name in a round-cornered box */
+static void KG_key(BitmapData *dst, int x, int y, const char *name, uint32_t color)
+{
+	PortHooks_rect(dst, x + 1, y, 13, 15, color);
+	PortHooks_rect(dst, x, y + 1, 15, 13, color);
+	PortHooks_text(dst, x, y + 3, 15, name, 8, 0xFF171717u, "center", NULL);
+}
+
+/* The title's lower screen. ADAPTATION: Flash has no second screen; the title (top screen) asks for a click. Below it,
+   in the title's own night (its last rows are 0x171717): the game's campfire in its light, a coin turning on each side
+   of the start text, and the console's buttons for what the title picture names with the PC's keys. A touch anywhere
+   starts, as the click did (port.json: TOUCH in MenuState). */
+static void KG_title(BitmapData *dst)
+{
+	BitmapData *fire = PortHooks_embedPicture(Campfire_CampfireImg), *coin = PortHooks_embedPicture(Coin_Img);
+	BitmapData *glow = PortHooks_embedPicture("/assets/gfx/light_large.png");
+	const uint32_t night = 0xFF171717u, gold = 0xFFF2C14Eu, stone = 0xFFB7AFA4u, dim = 0xFF7A746Cu;
+	PortHooks_rect(dst, 0, 0, 320, 240, night);
+	for (int i = 0; i < 6; i++) { /* darker toward the bottom, as the ground under the title */
+		PortHooks_rect(dst, 0, 160 + i * 14, 320, 14, (uint32_t)(0x10 + i * 0x08) << 24);
+	}
+	uint32_t ms = (uint32_t)as3_getTimer();
+	/* the fire's light, as the game tints it (Campfire: 0xFC8F53), flickering a little */
+	Number flicker = 0.42 + 0.05 * sin(ms / 180.0) + 0.03 * sin(ms / 67.0);
+	ColorTransform warm = {0.99, 0.56, 0.33, flicker, 0, 0, 0, 0};
+	Matrix gm = {1.1, 0, 0, 0.7, 160 - 128 * 1.1, 92 - 128 * 0.7};
+	BitmapData_draw(dst, glow, &gm, &warm, NULL, NULL, true);
+	/* the campfire, 32 x 64, 8 frames at 10 a second (Campfire.as), three times as large; its stones on row 120 */
+	PortHooks_pictureFrame(dst, fire, 32, 64, (int)(ms / 100 % 8), 160 - 48, -72, 3);
+	/* the start, between two turning coins (10 x 10, 8 frames) */
+	const char *start = PORT_TEXT("start", "TOUCH TO START");
+	PortHooks_text(dst, 0, 132, 320, start, 16, gold, "center", NULL);
+	int tw = (int)TextRender_advanceText("system", 16, start);
+	int frame = (int)(ms / 90 % 8);
+	PortHooks_pictureFrame(dst, coin, 10, 10, frame, 160 - tw / 2 - 34, 131, 2);
+	PortHooks_pictureFrame(dst, coin, 10, 10, (frame + 4) % 8, 160 + tw / 2 + 14, 131, 2);
+	PortHooks_text(dst, 0, 154, 320, PORT_TEXT("start_a", "or press A"), 8, dim, "center", NULL);
+	/* the controls: what the title picture says with the PC's keys */
+	PortHooks_rect(dst, 40, 186, 240, 1, 0xFF2E2B28u);
+	KG_arrow(dst, 52, 201, -1, 0, stone);
+	KG_arrow(dst, 64, 201, 1, 0, stone);
+	PortHooks_text(dst, 78, 201, 80, PORT_TEXT("ride", "ride"), 8, stone, "left", NULL);
+	KG_arrow(dst, 168, 203, 0, 1, stone);
+	PortHooks_text(dst, 180, 201, 20, "/", 8, dim, "left", NULL);
+	KG_key(dst, 190, 198, "A", stone);
+	PortHooks_text(dst, 211, 201, 90, PORT_TEXT("act", "action"), 8, stone, "left", NULL);
+}
+
 /* as2c-base: 93c8e46e27f1 */
 bool PortHooks_drawBottom(BitmapData *dst)
 {
+	if (PORT_STATE(MenuState) != NULL) {
+		PortHooks_view(0, 0, 0, 0);
+		KG_title(dst);
+		return true;
+	}
 	PlayState *ps = KG_play();
 	if (ps == NULL || ps->water == NULL || ps->player == NULL || FlxG_camera == NULL) {
 		PortHooks_view(0, 0, 0, 0);

@@ -366,11 +366,11 @@ void PlayState_buildObjects(PlayState *self, As3List *volatile nodes, FlxGroup *
 			as3_try_enter(&_try2);
 			if (setjmp(_try2.jb) == 0) {
 				classRef = (const void *)as3_getDefinitionByName(objType);
-				obj = ((FlxSprite *)any_to_obj(as3_newv(classRef, 2, (Any[]){any_str(Xml_attr(node, "x")), any_str(Xml_attr(node, "y"))})));
+				obj = AS3_ANY_TO(FlxSprite *, as3_newv(classRef, 2, (Any[]){any_str(Xml_attr(node, "x")), any_str(Xml_attr(node, "y"))}), &FlxSprite_class);
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try2.error), &ReferenceError_class)) {
-				ReferenceError *error = ((ReferenceError *)any_to_obj(_try2.error));
+				ReferenceError *error = AS3_ANY_TO(ReferenceError *, _try2.error, &ReferenceError_class);
 				(void)error;
 				simpleGraphic = any_to_classref(dyn_index_in(&PlayState_class, any_obj(self), any_str(AS3_CAT(objType, "Img"))));
 				/* getDefinitionByName(objType+"Img") as Class; */
@@ -486,24 +486,24 @@ void PlayState_update(PlayState *self)
 	if ((AS3_NN(FlxSprite *, self->player)->x > ((Number)PlayState_GAME_WIDTH / 2)) && !self->reachedVillage) {
 		self->reachedVillage = true;
 		if (AS3_NN(FlxGroup *, self->beggars)->length > 0) {
-			PlayState_panTo((PlayState *)self, ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->beggars)->members, 0)), 5.0, 0);
+			PlayState_panTo((PlayState *)self, AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->beggars)->members, 0), List_getObj(AS3_NN(FlxGroup *, self->beggars)->members, 0), &FlxSprite_class), 5.0, 0);
 			PlayState_showText((PlayState *)self, "Throw some coins [DOWN] near them.");
 		}
 	}
 	if ((self->recruitedCitizen && !self->boughtItem) && !self->buyBowAdvice) {
 		self->buyBowAdvice = true;
 		PlayState_showText((PlayState *)self, "Buy them bows to defend and hunt for you.");
-		PlayState_panTo((PlayState *)self, ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->shops)->members, 1)), 7.5, 0);
+		PlayState_panTo((PlayState *)self, AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->shops)->members, 1), List_getObj(AS3_NN(FlxGroup *, self->shops)->members, 1), &FlxSprite_class), 7.5, 0);
 	}
 	if ((self->buyBowAdvice && !self->buyScytheAdvice) && (CameraTarget_get_target(self->cameraTarget) == self->player)) {
 		self->buyScytheAdvice = true;
 		PlayState_showText((PlayState *)self, "Buy them scythes to build and farm for you.");
-		PlayState_panTo((PlayState *)self, ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->shops)->members, 0)), 7.5, 0);
+		PlayState_panTo((PlayState *)self, AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->shops)->members, 0), List_getObj(AS3_NN(FlxGroup *, self->shops)->members, 0), &FlxSprite_class), 7.5, 0);
 	}
 	if ((((self->boughtItem && !self->expandedKingdomAdvice) && (AS3_NN(FlxGroup *, self->characters)->length >= 4)) && (AS3_NN(Weather *, self->weather)->timeOfDay > 0.3)) && (AS3_NN(Weather *, self->weather)->timeOfDay < 0.6)) {
 		self->expandedKingdomAdvice = true;
 		PlayState_showText((PlayState *)self, "Expand your kingdom by building a wall here.");
-		PlayState_panTo((PlayState *)self, ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->walls)->members, 1)), 5.0, (-12));
+		PlayState_panTo((PlayState *)self, AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->walls)->members, 1), List_getObj(AS3_NN(FlxGroup *, self->walls)->members, 1), &FlxSprite_class), 5.0, (-12));
 	}
 	PlayState_updateEnvironmentSounds((PlayState *)self);
 	if (self->gameover && Mouse_justPressed((Mouse *)FlxG_mouse)) {
@@ -624,9 +624,9 @@ void PlayState_phaseNightOne(PlayState *self)
 	/* Nojump */
 	PlayState_spawnTrolls((PlayState *)self, 2);
 	if (AS3_NN(FlxSprite *, self->player)->x < ((Number)PlayState_GAME_WIDTH / 2)) {
-		PlayState_panTo((PlayState *)self, ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->trolls)->members, 0)), 8.0, 0);
+		PlayState_panTo((PlayState *)self, AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->trolls)->members, 0), List_getObj(AS3_NN(FlxGroup *, self->trolls)->members, 0), &FlxSprite_class), 8.0, 0);
 	} else {
-		PlayState_panTo((PlayState *)self, ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, self->trolls)->members, 1)), 8.0, 0);
+		PlayState_panTo((PlayState *)self, AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, self->trolls)->members, 1), List_getObj(AS3_NN(FlxGroup *, self->trolls)->members, 1), &FlxSprite_class), 8.0, 0);
 	}
 	PlayState_showText((PlayState *)self, "They will noodle your stuff away.");
 }

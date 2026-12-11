@@ -364,7 +364,7 @@ void MochiServices_disconnect(void)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *error = ((Error *)any_to_obj(_try1.error));
+				Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)error;
 			}
 			else
@@ -385,7 +385,7 @@ void MochiServices_disconnect(void)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-				Error *error = ((Error *)any_to_obj(_try2.error));
+				Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 				(void)error;
 			}
 			else
@@ -423,7 +423,7 @@ void MochiServices_bringToTop(Event *volatile e)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *errorObject = ((Error *)any_to_obj(_try1.error));
+				Error *errorObject = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)errorObject;
 				As3_traceOn ? as3_trace("Warning: Depth sort error.") : (void)0;
 				dyn_callv_site(&_dx9, &MochiServices_class, MochiServices__container, "removeEventListener", 2, (Any[]){any_str(Event_ENTER_FRAME), any_fn(NULL, (void *)MochiServices_bringToTop)});
@@ -544,7 +544,7 @@ void MochiServices_loadLCBridge(Any clip)
 void MochiServices_loadLCBridgeComplete(Event *e)
 {
 	Loader *loader = NULL;
-	loader = ((Loader *)any_to_obj(AS3_NN(LoaderInfo *, ((LoaderInfo *)any_cast(AS3_NN(Event *, e)->target, &LoaderInfo_class)))->loader));
+	loader = AS3_ANY_TO(Loader *, AS3_NN(LoaderInfo *, ((LoaderInfo *)any_cast(AS3_NN(Event *, e)->target, &LoaderInfo_class)))->loader, &Loader_class);
 	MochiServices__mochiLocalConnection = ((MovieClip *)as3_cast((void *)(Loader_get_content(loader)), &MovieClip_class));
 	MochiServices_listen();
 }
@@ -635,7 +635,7 @@ void MochiServices_onReceive(Any volatile pkg)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *error = ((Error *)any_to_obj(_try1.error));
+				Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)error;
 				As3_traceOn ? as3_trace(AS3_CAT("Error invoking callback method '", methodName, "': ", Error_toString((Error *)error))) : (void)0;
 			}
@@ -654,7 +654,7 @@ void MochiServices_onReceive(Any volatile pkg)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-				Error *error = ((Error *)any_to_obj(_try2.error));
+				Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 				(void)error;
 				As3_traceOn ? as3_trace(AS3_CAT("Error invoking method on object: ", Error_toString((Error *)error))) : (void)0;
 			}
@@ -743,7 +743,7 @@ void MochiServices_handleError(Any volatile args, Any volatile callbackObject, A
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-					Error *error = ((Error *)any_to_obj(_try1.error));
+					Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 					(void)error;
 				}
 				else
@@ -761,7 +761,7 @@ void MochiServices_handleError(Any volatile args, Any volatile callbackObject, A
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-					Error *error = ((Error *)any_to_obj(_try2.error));
+					Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 					(void)error;
 				}
 				else

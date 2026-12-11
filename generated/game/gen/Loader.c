@@ -288,7 +288,7 @@ BitmapData *Loader_decodePng(As3Bytes *volatile b)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try2.error));
+			Error *e = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 			(void)e;
 			return NULL;
 		}
@@ -433,7 +433,7 @@ int32_t Loader_swfFrames(As3Bytes *volatile b)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try1.error));
+				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)e;
 				return 1;
 			}
@@ -556,7 +556,7 @@ static void Loader_fn2(Loader_finish_env *_penv)
 	for (_l1 = _penv->sounds, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		s = ((SwfSound *)List_getObj(_l1, _i1));
+		s = AS3_ITEM_TO(SwfSound *, List_get(_l1, _i1), List_getObj(_l1, _i1), &SwfSound_class);
 		SwfSound_start((SwfSound *)s);
 	}
 	EventDispatcher_dispatchEvent((EventDispatcher *)(AS3_NN(Loader *, _penv->self_)->_info), Event_new(Event_OPEN, false, false));

@@ -97,7 +97,7 @@ void Castle_morph(Castle *self, int32_t stage)
 	for (_l1 = AS3_NN(FlxGroup *, self->archers)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		archer = ((Citizen *)List_getObj(_l1, _i1));
+		archer = AS3_ITEM_TO(Citizen *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Citizen_class);
 		if (archer != NULL) {
 			Citizen_leaveGuard((Citizen *)archer);
 		}

@@ -277,7 +277,7 @@ void Citizen_checkShootable(Citizen *self, FlxGroup *group)
 	int32_t i = 0;
 	AS3_SELF(self);
 	for (i = 0; i < AS3_NN(FlxGroup *, group)->length; i++) {
-		c = ((FlxObject *)List_getObj(AS3_NN(FlxGroup *, group)->members, i));
+		c = AS3_ITEM_TO(FlxObject *, List_get(AS3_NN(FlxGroup *, group)->members, i), List_getObj(AS3_NN(FlxGroup *, group)->members, i), &FlxObject_class);
 		if ((((c != NULL) && AS3_NN(FlxObject *, c)->alive) && AS3_NN(FlxObject *, c)->exists) && (Math_abs((AS3_NN(FlxObject *, c)->x - self->x)) < 96)) {
 			/* FlxG.log("Shooting "+c+" at "+c.x+','+c.y); */
 			FlxSprite_play((FlxSprite *)self, "shoot", true);
@@ -301,7 +301,7 @@ void Citizen_checkWork(Citizen *self, FlxGroup *group)
 	int32_t i = 0;
 	AS3_SELF(self);
 	for (i = 0; i < AS3_NN(FlxGroup *, group)->length; i++) {
-		c = ((FlxObject *)List_getObj(AS3_NN(FlxGroup *, group)->members, i));
+		c = AS3_ITEM_TO(FlxObject *, List_get(AS3_NN(FlxGroup *, group)->members, i), List_getObj(AS3_NN(FlxGroup *, group)->members, i), &FlxObject_class);
 		if (c != NULL) {
 			if ((self->x > AS3_NN(FlxObject *, c)->x) && ((self->x + self->width) < (AS3_NN(FlxObject *, c)->x + AS3_NN(FlxObject *, c)->width))) {
 				if (V_Workable_needsWork((as3_as_Workable((void *)c)))) {
@@ -324,7 +324,7 @@ void Citizen_checkGuard(Citizen *self)
 	if ((self->action == Citizen_IDLE) && ((int64_t)(AS3_NN(As3List *, AS3_NN(Castle *, self->castle)->archer_positions)->length) > (int64_t)0)) {
 		if (Math_abs((AS3_NN(Castle *, self->castle)->x - self->x)) < 192) {
 			for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, AS3_NN(Castle *, self->castle)->archer_positions)->length); i++) {
-				pos = ((FlxPoint *)List_getObj(AS3_NN(Castle *, self->castle)->archer_positions, i));
+				pos = AS3_ITEM_TO(FlxPoint *, List_get(AS3_NN(Castle *, self->castle)->archer_positions, i), List_getObj(AS3_NN(Castle *, self->castle)->archer_positions, i), &FlxPoint_class);
 				if (Math_abs(((AS3_NN(Castle *, self->castle)->x + AS3_NN(FlxPoint *, pos)->x) - self->x)) < 4) {
 					self->x = (AS3_NN(Castle *, self->castle)->x + AS3_NN(FlxPoint *, pos)->x);
 					self->y = (AS3_NN(Castle *, self->castle)->y + AS3_NN(FlxPoint *, pos)->y);

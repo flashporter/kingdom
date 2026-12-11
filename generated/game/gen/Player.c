@@ -290,7 +290,7 @@ void Player_checkSelectable(Player *self, FlxGroup *group)
 	FlxSprite *b = NULL;
 	AS3_SELF(self);
 	for (i = 0; i < AS3_NN(FlxGroup *, group)->length; i++) {
-		b = ((FlxSprite *)List_getObj(AS3_NN(FlxGroup *, group)->members, i));
+		b = AS3_ITEM_TO(FlxSprite *, List_get(AS3_NN(FlxGroup *, group)->members, i), List_getObj(AS3_NN(FlxGroup *, group)->members, i), &FlxSprite_class);
 		if ((b != NULL) && (Math_abs((((AS3_NN(FlxSprite *, b)->x + ((Number)(AS3_NN(FlxSprite *, b)->width) / 2))) - ((self->x + ((Number)self->width / 2))))) <= Player_SELECT_DISTANCE)) {
 			if (V_Buildable_canBuild((as3_as_Buildable((void *)b)))) {
 				Player_select((Player *)self, b);

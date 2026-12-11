@@ -134,7 +134,7 @@ void MochiUserData_request(MochiUserData *self, const char *volatile _operation,
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try2.error), &SecurityError_class)) {
-			SecurityError *e = ((SecurityError *)any_to_obj(_try2.error));
+			SecurityError *e = AS3_ANY_TO(SecurityError *, _try2.error, &SecurityError_class);
 			(void)e;
 			MochiUserData_errorHandler((MochiUserData *)self, (_t3 = IOErrorEvent_IO_ERROR, IOErrorEvent_new(_t3, false, false, AS3_CAT("security error: ", Error_toString((Error *)e)), 0)));
 		}
@@ -162,7 +162,7 @@ void MochiUserData_completeHandler(MochiUserData *self, Event *volatile event)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			MochiUserData_errorHandler((MochiUserData *)self, (_t2 = IOErrorEvent_IO_ERROR, IOErrorEvent_new(_t2, false, false, AS3_CAT("deserialize error: ", Error_toString((Error *)e)), 0)));
 			return;
@@ -212,7 +212,7 @@ void MochiUserData_performCallback(MochiUserData *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			As3_traceOn ? as3_trace(AS3_CAT("[MochiUserData] exception during callback: ", as3_obj_str(e))) : (void)0;
 		}

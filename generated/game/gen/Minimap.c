@@ -75,7 +75,7 @@ void Minimap_draw(Minimap *self)
 	AS3_SELF(self);
 	FlxSprite_fill((FlxSprite *)self, AS3_UINT(0x55000000));
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
-		Minimap_drawDot((Minimap *)self, ((FlxBasic *)List_getObj(self->members, i)), AS3_UINT(any_to_num(List_get(self->colors, i))));
+		Minimap_drawDot((Minimap *)self, AS3_ITEM_TO(FlxBasic *, List_get(self->members, i), List_getObj(self->members, i), &FlxBasic_class), AS3_UINT(any_to_num(List_get(self->colors, i))));
 	}
 	self->dirty = true;
 	SUPER(FlxSprite_draw((FlxSprite *)self));
@@ -92,7 +92,7 @@ void Minimap_drawDot(Minimap *self, FlxBasic *m, uint32_t color)
 	if (as3_is((void *)m, &FlxGroup_class)) {
 		group = AS3_AS((void *)m, FlxGroup);
 		for (i = 0; i < AS3_NN(FlxGroup *, group)->length; i++) {
-			Minimap_drawDot((Minimap *)self, ((FlxBasic *)List_getObj(AS3_NN(FlxGroup *, group)->members, i)), color);
+			Minimap_drawDot((Minimap *)self, AS3_ITEM_TO(FlxBasic *, List_get(AS3_NN(FlxGroup *, group)->members, i), List_getObj(AS3_NN(FlxGroup *, group)->members, i), &FlxBasic_class), color);
 		}
 	} else if (as3_is((void *)m, &FlxSprite_class)) {
 		if (!(AS3_NN(FlxBasic *, m)->alive) || !(AS3_NN(FlxBasic *, m)->visible)) {

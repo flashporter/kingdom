@@ -52,7 +52,7 @@ void Fog_update(Fog *self)
 	uint32_t color = 0;
 	AS3_SELF(self);
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
-		AS3_STORE_FIELD(FlxSprite *, self, self->_fg, ((FlxSprite *)List_getObj(self->members, i)));
+		AS3_STORE_FIELD(FlxSprite *, self, self->_fg, AS3_ITEM_TO(FlxSprite *, List_get(self->members, i), List_getObj(self->members, i), &FlxSprite_class));
 		if (AS3_NN(FlxSprite *, self->_fg)->exists) {
 			FlxObject_getScreenXY((FlxObject *)self->_fg, self->_point, NULL);
 			if (((AS3_NN(FlxPoint *, self->_point)->x + AS3_NN(FlxSprite *, self->_fg)->width) < (-100)) || (AS3_NN(FlxPoint *, self->_point)->x > ((int64_t)FlxG_width + 100))) {

@@ -26,6 +26,7 @@ static const GameVT Loader_gvt = {
 	.DisplayObject_contentRect = (void *)DisplayObject_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
 	.DisplayObject_renderContent = (void *)DisplayObject_renderContent,
+	.DisplayObject_sigOf = (void *)DisplayObjectContainer_sigOf,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,

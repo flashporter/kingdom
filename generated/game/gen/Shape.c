@@ -5,6 +5,7 @@ static const GameVT Shape_gvt = {
 	.DisplayObject_contentRect = (void *)Shape_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
 	.DisplayObject_renderContent = (void *)Shape_renderContent,
+	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,

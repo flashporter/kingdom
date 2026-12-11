@@ -5,6 +5,7 @@ static As3DynSite _dx1; /* a dynamic access's site */
 static As3DynSite _dx2; /* a dynamic access's site */
 static As3DynSite _dx3; /* a dynamic access's site */
 static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
 
 typedef struct GameOverState_create_env GameOverState_create_env;
 struct GameOverState_create_env {
@@ -68,7 +69,7 @@ void GameOverState_create(GameOverState *self)
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)t);
 	AS3_STORE_WB(const char *, AS3_NN(Stage *, FlxG_get_stage())->displayState, "normal");
 	o = any_obj(Dict_of(2, "n", dyn_get_site(&_dx1, &GameOverState_class, as3_undefined_name("MochiWrapper"), "SCOREBOARD_ID"), "f", any_fn4(_env, (void *)GameOverState_fn1, GameOverState_fn1_thunk, 2)));
-	boardID = any_coerce_str(dyn_callv_site(&_dx4, &GameOverState_class, o, "f", 2, (Any[]){any_num(0), any_str("")}));
+	boardID = any_coerce_str(dyn_callv_site(&_dx5, &GameOverState_class, o, "f", 2, (Any[]){any_num(0), any_str("")}));
 	MochiScores_showLeaderboard(any_obj(Dict_of(4, "boardID", any_str(boardID), "score", any_num(self->nights), "onDisplay", any_fn(self, (void *)GameOverState_onLeaderboardDisplay), "onClose", any_fn(self, (void *)GameOverState_onLeaderboardClose))));
 }
 
@@ -109,7 +110,7 @@ static const char *GameOverState_fn1(GameOverState_create_env *_penv, Any _this,
 	if (as3_strlen(AS3_NN(const char *, s)) == 16) {
 		return s;
 	}
-	return any_coerce_str(dyn_callv_site(&_dx2, &GameOverState_class, _this, "f", 2, (Any[]){any_num((i + 1)), any_str(AS3_CAT(s, any_to_str(dyn_index_in(&GameOverState_class, dyn_get_site(&_dx3, &GameOverState_class, _this, "n"), any_num(i)))))}));
+	return any_coerce_str(dyn_callv_site(&_dx2, &GameOverState_class, _this, "f", 2, (Any[]){any_num((i + 1)), any_str(AS3_CAT(as3_str_add_any(s, dyn_callv_site(&_dx4, &GameOverState_class, dyn_index_in(&GameOverState_class, dyn_get_site(&_dx3, &GameOverState_class, _this, "n"), any_num(i)), "toString", 1, (Any[]){any_num(16)}))))}));
 	return NULL;
 	return NULL;
 }

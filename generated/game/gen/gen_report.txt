@@ -2,7 +2,7 @@ as2c report
 classes written: 225
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 96
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 102
   Accessibility
   AccessibilityProperties
   AsyncErrorEvent
@@ -80,6 +80,12 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StageOrientation
   StageOrientationEvent
   StageQuality
+  SwfCharacter
+  SwfClip
+  SwfLive
+  SwfPlace
+  SwfShape
+  SwfTimeline
   SystemIdleMode
   TextBlock
   TextElement
@@ -120,5 +126,5 @@ texts by id (port/lang): 3 of 3 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 238
-  A ALT ANY B BACKSLASH BACKSPACE C CAPSLOCK COMMA CONTROL D DELETE DOWN E EIGHT END ENTER ESCAPE F FIVE FOUR G GET H HEAD HOME I INSERT Img L LBRACKET LEFT M MINUS N NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO ONE OPTIONS P PAGEDOWN PAGEUP PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT S SCOREBOARD_ID SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB TEXT THREE TWO U UP V W X Z ZERO _mochiad_ctr_failed addChild addEventListener alive alpha ambient ambientAmount api_token api_url api_version apply args artist auto bitmapData blue boardID call callbackID callbackMethod callbackObject callee cancel clear click close code coins color cols concat connect consumable contrast count current darkness data enabled enterFrame error errorCode event f fade float fog get green handshake histogram id id3 inc index init input item key keyDown kill lang last lc left length listenLC loaderInfo loaderURL log m matrix mochiad_options mouseDown mouseMove mouseUp mute n name newChannel numChildren object onClose onDataGet onDataPut onDisplay onError onEvent onReceive op open options os parameters paused phase play privateProperties progress properties push put rain red removeEventListener render resize retreat right round rows saturation save score screen scroll scrollFactor select send servURL services servicesURL setChildIndex slice solid songName sound splice split stage stats status stop string substr t tag target text timeOfDay timeToNextPhase timer toJSON type unload value volume w walk watch widget width wind x y
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 239
+  A ALT ANY B BACKSLASH BACKSPACE C CAPSLOCK COMMA CONTROL D DELETE DOWN E EIGHT END ENTER ESCAPE F FIVE FOUR G GET H HEAD HOME I INSERT Img L LBRACKET LEFT M MINUS N NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO ONE OPTIONS P PAGEDOWN PAGEUP PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT S SCOREBOARD_ID SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB TEXT THREE TWO U UP V W X Z ZERO _mochiad_ctr_failed addChild addEventListener alive alpha ambient ambientAmount api_token api_url api_version apply args artist auto bitmapData blue boardID call callbackID callbackMethod callbackObject callee cancel clear click close code coins color cols concat connect consumable contrast count current darkness data enabled enterFrame error errorCode event f fade float fog get green handshake histogram id id3 inc index init input item key keyDown kill lang last lc left length listenLC loaderInfo loaderURL log m matrix mochiad_options mouseDown mouseMove mouseUp mute n name newChannel numChildren object onClose onDataGet onDataPut onDisplay onError onEvent onReceive op open options os parameters paused phase play privateProperties progress properties push put rain red removeEventListener render resize retreat right round rows saturation save score screen scroll scrollFactor select send servURL services servicesURL setChildIndex slice solid songName sound splice split stage stats status stop string substr t tag target text timeOfDay timeToNextPhase timer toJSON toString type unload value volume w walk watch widget width wind x y

@@ -39,6 +39,8 @@ const As3Class URLLoader_class = {
 
 URLLoader *URLLoader_new(URLRequest *request)
 {
+	if (!URLLoader_inited)
+		URLLoader_static_init();
 	URLLoader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &URLLoader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -94,8 +96,13 @@ void URLLoader_fields(URLLoader *self)
 	self->_loading = 0;
 }
 
+bool URLLoader_inited;
 void URLLoader_static_init(void)
 {
+	if (URLLoader_inited)
+		return;
+	URLLoader_inited = true;
+	EventDispatcher_static_init();
 }
 
 static void URLLoader_fn1(URLLoader_load_env *_penv)

@@ -104,7 +104,7 @@ void MochiInventory_loggedOut(MochiInventory *self, Any args)
 void MochiInventory_loggedIn(MochiInventory *self, Any args)
 {
 	AS3_SELF(self);
-	MochiUserData_get(MochiInventory_CONSUMER_KEY, any_fn(self, (void *)MochiInventory_getConsumableBag));
+	(MochiUserData_inited ? (void)0 : MochiUserData_static_init()), MochiUserData_get(MochiInventory_CONSUMER_KEY, any_fn(self, (void *)MochiInventory_getConsumableBag));
 }
 
 /* --- Callback system ---------- */
@@ -219,7 +219,7 @@ void MochiInventory_sync(MochiInventory *self, Event *e)
 		key = any_coerce_str(List_get(_l1, _i1));
 		_t2 = output, _t3 = key, _t4 = MochiDigits_get_value(((MochiDigits *)any_cast(dyn_index_in(&MochiInventory_class, self->_consumableProperties, any_str(key)), &MochiDigits_class))), dyn_index_set_in(&MochiInventory_class, _t2, any_str(_t3), any_num(_t4));
 	}
-	MochiUserData_put(MochiInventory_CONSUMER_KEY, output, any_fn(self, (void *)MochiInventory_putConsumableBag));
+	(MochiUserData_inited ? (void)0 : MochiUserData_static_init()), MochiUserData_put(MochiInventory_CONSUMER_KEY, output, any_fn(self, (void *)MochiInventory_putConsumableBag));
 	self->_syncPending = true;
 }
 

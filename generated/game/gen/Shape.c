@@ -21,6 +21,7 @@ static const GameVT Shape_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Shape_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Shape_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Shape_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef Shape_gcRefs[] = {
 	{(uint16_t)offsetof(Shape, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Shape, scale9Grid), 0},
 	{(uint16_t)offsetof(Shape, _cacheBd), 0},
-	{(uint16_t)offsetof(Shape, _cacheM), 0},
 	{(uint16_t)offsetof(Shape, _ct), 0},
 	{(uint16_t)offsetof(Shape, _graphics), 0},
 };
@@ -51,7 +51,7 @@ const As3Class Shape_class = {
 	"Shape", &DisplayObject_class, (void *(*)(void))Shape_new,
 	.gvt = &Shape_gvt,
 	.gcRefs = Shape_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 16,
 };
 
 Shape *Shape_new(void)
@@ -86,10 +86,12 @@ As3List *Shape_contentRect(Shape *self)
 	return NULL;
 }
 
-void Shape_renderContent(Shape *self, BitmapData *target, As3List *m, As3List *ct)
+void Shape_renderContent(Shape *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
+	BitmapData *_t1;
+	As3List *_t2;
 	AS3_SELF(self);
-	Graphics_render((Graphics *)self->_graphics, target, m, ct);
+	_t1 = target, _t2 = ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_matrixToArr(m, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gM)))), Graphics_render((Graphics *)self->_graphics, _t1, _t2, ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_ctToArr(ct, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gCT)))));
 }
 
 bool Shape_contentHitTest(Shape *self, Number lx, Number ly)
@@ -106,10 +108,12 @@ bool Shape_pixelContent(Shape *self)
 	return false;
 }
 
-bool Shape_contentRecordable(Shape *self, BitmapData *target, As3List *m, As3List *ct)
+bool Shape_contentRecordable(Shape *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
+	BitmapData *_t1;
+	As3List *_t2;
 	AS3_SELF(self);
-	return ((self->_graphics != NULL) && Graphics_recordableOn((Graphics *)self->_graphics, target, m, ct));
+	return ((self->_graphics != NULL) && (_t1 = target, _t2 = ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_matrixToArr(m, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gM)))), Graphics_recordableOn((Graphics *)self->_graphics, _t1, _t2, ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_ctToArr(ct, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gCT)))))));
 	return false;
 }
 

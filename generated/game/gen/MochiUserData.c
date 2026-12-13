@@ -50,6 +50,8 @@ const As3Class MochiUserData_class = {
 
 MochiUserData *MochiUserData_new(const char *key, Any callback, const char *userid)
 {
+	if (!MochiUserData_inited)
+		MochiUserData_static_init();
 	MochiUserData *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiUserData_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -349,6 +351,11 @@ void MochiUserData_putData(const char *userid, const char *key, Any obj, Any cal
 	(MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_send("userData_putUserData", o, any_obj(userData), any_str("onDataPut"));
 }
 
+bool MochiUserData_inited;
 void MochiUserData_static_init(void)
 {
+	if (MochiUserData_inited)
+		return;
+	MochiUserData_inited = true;
+	EventDispatcher_static_init();
 }

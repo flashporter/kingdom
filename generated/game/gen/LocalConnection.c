@@ -37,6 +37,8 @@ const As3Class LocalConnection_class = {
 
 LocalConnection *LocalConnection_new(void)
 {
+	if (!LocalConnection_inited)
+		LocalConnection_static_init();
 	LocalConnection *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LocalConnection_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -96,8 +98,13 @@ void LocalConnection_fields(LocalConnection *self)
 	self->isPerUser = false;
 }
 
+bool LocalConnection_inited;
 void LocalConnection_static_init(void)
 {
+	if (LocalConnection_inited)
+		return;
+	LocalConnection_inited = true;
+	EventDispatcher_static_init();
 }
 
 static void LocalConnection_fn1(LocalConnection_send_env *_penv)

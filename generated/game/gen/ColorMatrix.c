@@ -17,15 +17,22 @@ Number ColorMatrix_ONETHIRD = NAN;
 As3List *ColorMatrix_IDENTITY;
 Number ColorMatrix_RAD = NAN;
 
+static const As3GcRef ColorMatrix_gcRefs[] = {
+	{(uint16_t)offsetof(ColorMatrix, matrix), 0},
+	{(uint16_t)offsetof(ColorMatrix, preHue), 0},
+	{(uint16_t)offsetof(ColorMatrix, postHue), 0},
+};
 const As3Class ColorMatrix_class = {
 	"ColorMatrix", NULL, NULL,
+	.gcRefs = ColorMatrix_gcRefs,
+	.gcRefCount = 3,
 };
 
 ColorMatrix *ColorMatrix_new(Any mat)
 {
 	if (!ColorMatrix_inited)
 		ColorMatrix_static_init();
-	ColorMatrix *self = as3_alloc_obj(sizeof *self);
+	ColorMatrix *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ColorMatrix_class;
 	ColorMatrix_ctor(self, mat);
 	return self;

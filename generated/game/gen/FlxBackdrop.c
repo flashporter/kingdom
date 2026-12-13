@@ -19,16 +19,45 @@ static const GameVT FlxBackdrop_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef FlxBackdrop_gcRefs[] = {
+	{(uint16_t)offsetof(FlxBackdrop, cameras), 0},
+	{(uint16_t)offsetof(FlxBackdrop, velocity), 0},
+	{(uint16_t)offsetof(FlxBackdrop, acceleration), 0},
+	{(uint16_t)offsetof(FlxBackdrop, drag), 0},
+	{(uint16_t)offsetof(FlxBackdrop, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxBackdrop, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _point), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _rect), 0},
+	{(uint16_t)offsetof(FlxBackdrop, last), 0},
+	{(uint16_t)offsetof(FlxBackdrop, path), 0},
+	{(uint16_t)offsetof(FlxBackdrop, origin), 0},
+	{(uint16_t)offsetof(FlxBackdrop, offset), 0},
+	{(uint16_t)offsetof(FlxBackdrop, scale), 0},
+	{(uint16_t)offsetof(FlxBackdrop, blend), 0},
+	{(uint16_t)offsetof(FlxBackdrop, framePixels), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _animations), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _curAnim), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _callback), 1},
+	{(uint16_t)offsetof(FlxBackdrop, _pixels), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _flashRect), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _flashRect2), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _flashPointZero), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _colorTransform), 0},
+	{(uint16_t)offsetof(FlxBackdrop, _matrix), 0},
+};
 const As3Class FlxBackdrop_class = {
 	"FlxBackdrop", &FlxSprite_class, NULL,
 	.gvt = &FlxBackdrop_gvt,
+	.gcRefs = FlxBackdrop_gcRefs,
+	.gcRefCount = 25,
 };
 
 FlxBackdrop *FlxBackdrop_new(const void *graphicClass, Number XScroll, Number YScroll, uint32_t Color)
 {
 	if (!FlxBackdrop_inited)
 		FlxBackdrop_static_init();
-	FlxBackdrop *self = as3_alloc_obj(sizeof *self);
+	FlxBackdrop *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxBackdrop_class;
 	self->x = NAN;
 	self->y = NAN;

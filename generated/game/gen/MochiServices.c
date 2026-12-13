@@ -178,13 +178,15 @@ MochiEventDispatcher *MochiServices__dispatcher;
 
 const As3Class MochiServices_class = {
 	"MochiServices", NULL, (void *(*)(void))MochiServices_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MochiServices *MochiServices_new(void)
 {
 	if (!MochiServices_inited)
 		MochiServices_static_init();
-	MochiServices *self = as3_alloc_obj(sizeof *self);
+	MochiServices *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiServices_class;
 	MochiServices_ctor(self);
 	return self;

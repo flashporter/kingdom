@@ -12,14 +12,21 @@ static const GameVT KongregateOfflinePart_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef KongregateOfflinePart_gcRefs[] = {
+	{(uint16_t)offsetof(KongregateOfflinePart, _dyn), 0},
+	{(uint16_t)offsetof(KongregateOfflinePart, _listeners), 1},
+	{(uint16_t)offsetof(KongregateOfflinePart, _dispatchTarget), 1},
+};
 const As3Class KongregateOfflinePart_class = {
 	"KongregateOfflinePart", &EventDispatcher_class, (void *(*)(void))KongregateOfflinePart_new,
 	.gvt = &KongregateOfflinePart_gvt,
+	.gcRefs = KongregateOfflinePart_gcRefs,
+	.gcRefCount = 3,
 };
 
 KongregateOfflinePart *KongregateOfflinePart_new(void)
 {
-	KongregateOfflinePart *self = as3_alloc_obj(sizeof *self);
+	KongregateOfflinePart *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &KongregateOfflinePart_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	KongregateOfflinePart_fields((KongregateOfflinePart *)self);

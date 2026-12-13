@@ -19,16 +19,47 @@ static const GameVT Minimap_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Minimap_gcRefs[] = {
+	{(uint16_t)offsetof(Minimap, cameras), 0},
+	{(uint16_t)offsetof(Minimap, velocity), 0},
+	{(uint16_t)offsetof(Minimap, acceleration), 0},
+	{(uint16_t)offsetof(Minimap, drag), 0},
+	{(uint16_t)offsetof(Minimap, maxVelocity), 0},
+	{(uint16_t)offsetof(Minimap, scrollFactor), 0},
+	{(uint16_t)offsetof(Minimap, _point), 0},
+	{(uint16_t)offsetof(Minimap, _rect), 0},
+	{(uint16_t)offsetof(Minimap, last), 0},
+	{(uint16_t)offsetof(Minimap, path), 0},
+	{(uint16_t)offsetof(Minimap, origin), 0},
+	{(uint16_t)offsetof(Minimap, offset), 0},
+	{(uint16_t)offsetof(Minimap, scale), 0},
+	{(uint16_t)offsetof(Minimap, blend), 0},
+	{(uint16_t)offsetof(Minimap, framePixels), 0},
+	{(uint16_t)offsetof(Minimap, _animations), 0},
+	{(uint16_t)offsetof(Minimap, _curAnim), 0},
+	{(uint16_t)offsetof(Minimap, _callback), 1},
+	{(uint16_t)offsetof(Minimap, _pixels), 0},
+	{(uint16_t)offsetof(Minimap, _flashPoint), 0},
+	{(uint16_t)offsetof(Minimap, _flashRect), 0},
+	{(uint16_t)offsetof(Minimap, _flashRect2), 0},
+	{(uint16_t)offsetof(Minimap, _flashPointZero), 0},
+	{(uint16_t)offsetof(Minimap, _colorTransform), 0},
+	{(uint16_t)offsetof(Minimap, _matrix), 0},
+	{(uint16_t)offsetof(Minimap, members), 0},
+	{(uint16_t)offsetof(Minimap, colors), 0},
+};
 const As3Class Minimap_class = {
 	"Minimap", &FlxSprite_class, NULL,
 	.gvt = &Minimap_gvt,
+	.gcRefs = Minimap_gcRefs,
+	.gcRefCount = 27,
 };
 
 Minimap *Minimap_new(Number X, Number Y, int32_t w, int32_t h)
 {
 	if (!Minimap_inited)
 		Minimap_static_init();
-	Minimap *self = as3_alloc_obj(sizeof *self);
+	Minimap *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Minimap_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -6,14 +6,23 @@ const char *StatusEvent_STATUS = "status";
 static const GameVT StatusEvent_gvt = {
 	.Event_clone = (void *)StatusEvent_clone,
 };
+static const As3GcRef StatusEvent_gcRefs[] = {
+	{(uint16_t)offsetof(StatusEvent, type), 0},
+	{(uint16_t)offsetof(StatusEvent, target), 1},
+	{(uint16_t)offsetof(StatusEvent, currentTarget), 1},
+	{(uint16_t)offsetof(StatusEvent, code), 0},
+	{(uint16_t)offsetof(StatusEvent, level), 0},
+};
 const As3Class StatusEvent_class = {
 	"StatusEvent", &Event_class, NULL,
 	.gvt = &StatusEvent_gvt,
+	.gcRefs = StatusEvent_gcRefs,
+	.gcRefCount = 5,
 };
 
 StatusEvent *StatusEvent_new(const char *type, bool bubbles, bool cancelable, const char *code, const char *level)
 {
-	StatusEvent *self = as3_alloc_obj(sizeof *self);
+	StatusEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StatusEvent_class;
 	Event_fields((Event *)self);
 	StatusEvent_fields((StatusEvent *)self);

@@ -1,13 +1,20 @@
 /* SyntaxError.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef SyntaxError_gcRefs[] = {
+	{(uint16_t)offsetof(SyntaxError, _dyn), 0},
+	{(uint16_t)offsetof(SyntaxError, message), 0},
+	{(uint16_t)offsetof(SyntaxError, name), 0},
+};
 const As3Class SyntaxError_class = {
 	"SyntaxError", &Error_class, NULL,
+	.gcRefs = SyntaxError_gcRefs,
+	.gcRefCount = 3,
 };
 
 SyntaxError *SyntaxError_new(const char *message, int32_t id)
 {
-	SyntaxError *self = as3_alloc_obj(sizeof *self);
+	SyntaxError *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SyntaxError_class;
 	Error_fields((Error *)self);
 	SyntaxError_fields((SyntaxError *)self);

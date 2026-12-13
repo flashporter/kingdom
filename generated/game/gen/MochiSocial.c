@@ -37,13 +37,15 @@ Any MochiSocial__user_info = {.tag = ANY_T_NULL};
 
 const As3Class MochiSocial_class = {
 	"MochiSocial", NULL, (void *(*)(void))MochiSocial_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MochiSocial *MochiSocial_new(void)
 {
 	if (!MochiSocial_inited)
 		MochiSocial_static_init();
-	MochiSocial *self = as3_alloc_obj(sizeof *self);
+	MochiSocial *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiSocial_class;
 	MochiSocial_ctor(self);
 	return self;

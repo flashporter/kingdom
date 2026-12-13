@@ -16,16 +16,34 @@ static const GameVT CameraTarget_gvt = {
 	.FlxObject_reset = (void *)FlxObject_reset,
 	.FlxObject_hurt = (void *)FlxObject_hurt,
 };
+static const As3GcRef CameraTarget_gcRefs[] = {
+	{(uint16_t)offsetof(CameraTarget, cameras), 0},
+	{(uint16_t)offsetof(CameraTarget, velocity), 0},
+	{(uint16_t)offsetof(CameraTarget, acceleration), 0},
+	{(uint16_t)offsetof(CameraTarget, drag), 0},
+	{(uint16_t)offsetof(CameraTarget, maxVelocity), 0},
+	{(uint16_t)offsetof(CameraTarget, scrollFactor), 0},
+	{(uint16_t)offsetof(CameraTarget, _point), 0},
+	{(uint16_t)offsetof(CameraTarget, _rect), 0},
+	{(uint16_t)offsetof(CameraTarget, last), 0},
+	{(uint16_t)offsetof(CameraTarget, path), 0},
+	{(uint16_t)offsetof(CameraTarget, speed), 0},
+	{(uint16_t)offsetof(CameraTarget, maxSpeed), 0},
+	{(uint16_t)offsetof(CameraTarget, offset), 0},
+	{(uint16_t)offsetof(CameraTarget, _target), 0},
+};
 const As3Class CameraTarget_class = {
 	"CameraTarget", &FlxObject_class, (void *(*)(void))CameraTarget_new,
 	.gvt = &CameraTarget_gvt,
+	.gcRefs = CameraTarget_gcRefs,
+	.gcRefCount = 14,
 };
 
 CameraTarget *CameraTarget_new(void)
 {
 	if (!CameraTarget_inited)
 		CameraTarget_static_init();
-	CameraTarget *self = as3_alloc_obj(sizeof *self);
+	CameraTarget *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CameraTarget_class;
 	self->x = NAN;
 	self->y = NAN;

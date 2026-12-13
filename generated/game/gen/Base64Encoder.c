@@ -16,15 +16,21 @@ uint32_t Base64Encoder_MAX_BUFFER_SIZE = 32767;
 Number Base64Encoder_ESCAPE_CHAR_CODE = 61;
 As3List *Base64Encoder_ALPHABET_CHAR_CODES;
 
+static const As3GcRef Base64Encoder_gcRefs[] = {
+	{(uint16_t)offsetof(Base64Encoder, _buffers), 0},
+	{(uint16_t)offsetof(Base64Encoder, _work), 0},
+};
 const As3Class Base64Encoder_class = {
 	"Base64Encoder", NULL, (void *(*)(void))Base64Encoder_new,
+	.gcRefs = Base64Encoder_gcRefs,
+	.gcRefCount = 2,
 };
 
 Base64Encoder *Base64Encoder_new(void)
 {
 	if (!Base64Encoder_inited)
 		Base64Encoder_static_init();
-	Base64Encoder *self = as3_alloc_obj(sizeof *self);
+	Base64Encoder *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Base64Encoder_class;
 	self->insertNewLines = true;
 	Base64Encoder_ctor(self);

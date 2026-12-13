@@ -5,14 +5,19 @@ static const GameVT ColorMatrixFilter_gvt = {
 	.BitmapFilter_clone = (void *)ColorMatrixFilter_clone,
 	.BitmapFilter_applyTo = (void *)ColorMatrixFilter_applyTo,
 };
+static const As3GcRef ColorMatrixFilter_gcRefs[] = {
+	{(uint16_t)offsetof(ColorMatrixFilter, _matrix), 0},
+};
 const As3Class ColorMatrixFilter_class = {
 	"ColorMatrixFilter", &BitmapFilter_class, NULL,
 	.gvt = &ColorMatrixFilter_gvt,
+	.gcRefs = ColorMatrixFilter_gcRefs,
+	.gcRefCount = 1,
 };
 
 ColorMatrixFilter *ColorMatrixFilter_new(As3List *matrix)
 {
-	ColorMatrixFilter *self = as3_alloc_obj(sizeof *self);
+	ColorMatrixFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ColorMatrixFilter_class;
 	BitmapFilter_fields((BitmapFilter *)self);
 	ColorMatrixFilter_fields((ColorMatrixFilter *)self);

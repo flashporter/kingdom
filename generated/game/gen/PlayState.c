@@ -49,16 +49,74 @@ static const GameVT PlayState_gvt = {
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 	.FlxState_create = (void *)PlayState_create,
 };
+static const As3GcRef PlayState_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState, cameras), 0},
+	{(uint16_t)offsetof(PlayState, members), 0},
+	{(uint16_t)offsetof(PlayState, _sortIndex), 0},
+	{(uint16_t)offsetof(PlayState, sky), 0},
+	{(uint16_t)offsetof(PlayState, sunmoon), 0},
+	{(uint16_t)offsetof(PlayState, backdropFar), 0},
+	{(uint16_t)offsetof(PlayState, backdropClose), 0},
+	{(uint16_t)offsetof(PlayState, backdrop), 0},
+	{(uint16_t)offsetof(PlayState, haze), 0},
+	{(uint16_t)offsetof(PlayState, player), 0},
+	{(uint16_t)offsetof(PlayState, bunnies), 0},
+	{(uint16_t)offsetof(PlayState, farmland), 0},
+	{(uint16_t)offsetof(PlayState, coins), 0},
+	{(uint16_t)offsetof(PlayState, beggars), 0},
+	{(uint16_t)offsetof(PlayState, characters), 0},
+	{(uint16_t)offsetof(PlayState, trolls), 0},
+	{(uint16_t)offsetof(PlayState, trollsNoCollide), 0},
+	{(uint16_t)offsetof(PlayState, gibs), 0},
+	{(uint16_t)offsetof(PlayState, indicators), 0},
+	{(uint16_t)offsetof(PlayState, walls), 0},
+	{(uint16_t)offsetof(PlayState, level), 0},
+	{(uint16_t)offsetof(PlayState, archers), 0},
+	{(uint16_t)offsetof(PlayState, objects), 0},
+	{(uint16_t)offsetof(PlayState, shops), 0},
+	{(uint16_t)offsetof(PlayState, floor_), 0},
+	{(uint16_t)offsetof(PlayState, farmlands), 0},
+	{(uint16_t)offsetof(PlayState, props), 0},
+	{(uint16_t)offsetof(PlayState, lights), 0},
+	{(uint16_t)offsetof(PlayState, darkness), 0},
+	{(uint16_t)offsetof(PlayState, water), 0},
+	{(uint16_t)offsetof(PlayState, arrows), 0},
+	{(uint16_t)offsetof(PlayState, fx), 0},
+	{(uint16_t)offsetof(PlayState, fog), 0},
+	{(uint16_t)offsetof(PlayState, text), 0},
+	{(uint16_t)offsetof(PlayState, centerText), 0},
+	{(uint16_t)offsetof(PlayState, sack), 0},
+	{(uint16_t)offsetof(PlayState, noise), 0},
+	{(uint16_t)offsetof(PlayState, weather), 0},
+	{(uint16_t)offsetof(PlayState, castle), 0},
+	{(uint16_t)offsetof(PlayState, minimap), 0},
+	{(uint16_t)offsetof(PlayState, weatherInput), 0},
+	{(uint16_t)offsetof(PlayState, trollsToSpawn), 0},
+	{(uint16_t)offsetof(PlayState, day), 0},
+	{(uint16_t)offsetof(PlayState, grassTiles), 0},
+	{(uint16_t)offsetof(PlayState, savedProgress), 0},
+	{(uint16_t)offsetof(PlayState, restoreProgress), 0},
+	{(uint16_t)offsetof(PlayState, textQueue), 0},
+	{(uint16_t)offsetof(PlayState, cameraTarget), 0},
+	{(uint16_t)offsetof(PlayState, music), 0},
+	{(uint16_t)offsetof(PlayState, cicada), 0},
+	{(uint16_t)offsetof(PlayState, owls), 0},
+	{(uint16_t)offsetof(PlayState, birds), 0},
+	{(uint16_t)offsetof(PlayState, PHASES), 0},
+	{(uint16_t)offsetof(PlayState, PHASES_CYCLE), 0},
+};
 const As3Class PlayState_class = {
 	"PlayState", &FlxState_class, NULL,
 	.gvt = &PlayState_gvt,
+	.gcRefs = PlayState_gcRefs,
+	.gcRefCount = 54,
 };
 
 PlayState *PlayState_new(const char *progress)
 {
 	if (!PlayState_inited)
 		PlayState_static_init();
-	PlayState *self = as3_alloc_obj(sizeof *self);
+	PlayState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_class;
 	self->length = NAN;
 	self->groundHeight = 132;

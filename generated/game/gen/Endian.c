@@ -6,11 +6,13 @@ const char *Endian_LITTLE_ENDIAN = "littleEndian";
 
 const As3Class Endian_class = {
 	"Endian", NULL, (void *(*)(void))Endian_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Endian *Endian_new(void)
 {
-	Endian *self = as3_alloc_obj(sizeof *self);
+	Endian *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Endian_class;
 	Endian_fields((Endian *)self);
 	Endian_ctor(self);

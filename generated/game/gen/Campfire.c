@@ -22,16 +22,50 @@ static const GameVT Campfire_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Campfire_gcRefs[] = {
+	{(uint16_t)offsetof(Campfire, cameras), 0},
+	{(uint16_t)offsetof(Campfire, velocity), 0},
+	{(uint16_t)offsetof(Campfire, acceleration), 0},
+	{(uint16_t)offsetof(Campfire, drag), 0},
+	{(uint16_t)offsetof(Campfire, maxVelocity), 0},
+	{(uint16_t)offsetof(Campfire, scrollFactor), 0},
+	{(uint16_t)offsetof(Campfire, _point), 0},
+	{(uint16_t)offsetof(Campfire, _rect), 0},
+	{(uint16_t)offsetof(Campfire, last), 0},
+	{(uint16_t)offsetof(Campfire, path), 0},
+	{(uint16_t)offsetof(Campfire, origin), 0},
+	{(uint16_t)offsetof(Campfire, offset), 0},
+	{(uint16_t)offsetof(Campfire, scale), 0},
+	{(uint16_t)offsetof(Campfire, blend), 0},
+	{(uint16_t)offsetof(Campfire, framePixels), 0},
+	{(uint16_t)offsetof(Campfire, _animations), 0},
+	{(uint16_t)offsetof(Campfire, _curAnim), 0},
+	{(uint16_t)offsetof(Campfire, _callback), 1},
+	{(uint16_t)offsetof(Campfire, _pixels), 0},
+	{(uint16_t)offsetof(Campfire, _flashPoint), 0},
+	{(uint16_t)offsetof(Campfire, _flashRect), 0},
+	{(uint16_t)offsetof(Campfire, _flashRect2), 0},
+	{(uint16_t)offsetof(Campfire, _flashPointZero), 0},
+	{(uint16_t)offsetof(Campfire, _colorTransform), 0},
+	{(uint16_t)offsetof(Campfire, _matrix), 0},
+	{(uint16_t)offsetof(Campfire, beam), 0},
+	{(uint16_t)offsetof(Campfire, reflected), 0},
+	{(uint16_t)offsetof(Campfire, darkness), 0},
+	{(uint16_t)offsetof(Campfire, playstate), 0},
+	{(uint16_t)offsetof(Campfire, weather), 0},
+};
 const As3Class Campfire_class = {
 	"Campfire", &Light_class, NULL,
 	.gvt = &Campfire_gvt,
+	.gcRefs = Campfire_gcRefs,
+	.gcRefCount = 30,
 };
 
 Campfire *Campfire_new(Number X, Number Y)
 {
 	if (!Campfire_inited)
 		Campfire_static_init();
-	Campfire *self = as3_alloc_obj(sizeof *self);
+	Campfire *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Campfire_class;
 	self->x = NAN;
 	self->y = NAN;

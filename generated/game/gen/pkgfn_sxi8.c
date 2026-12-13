@@ -3,11 +3,13 @@
 
 const As3Class pkgfn_sxi8_class = {
 	"pkgfn_sxi8", NULL, (void *(*)(void))pkgfn_sxi8_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 pkgfn_sxi8 *pkgfn_sxi8_new(void)
 {
-	pkgfn_sxi8 *self = as3_alloc_obj(sizeof *self);
+	pkgfn_sxi8 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &pkgfn_sxi8_class;
 	pkgfn_sxi8_ctor(self);
 	return self;

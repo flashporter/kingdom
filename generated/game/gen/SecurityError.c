@@ -1,13 +1,20 @@
 /* SecurityError.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef SecurityError_gcRefs[] = {
+	{(uint16_t)offsetof(SecurityError, _dyn), 0},
+	{(uint16_t)offsetof(SecurityError, message), 0},
+	{(uint16_t)offsetof(SecurityError, name), 0},
+};
 const As3Class SecurityError_class = {
 	"SecurityError", &Error_class, NULL,
+	.gcRefs = SecurityError_gcRefs,
+	.gcRefCount = 3,
 };
 
 SecurityError *SecurityError_new(const char *message, int32_t id)
 {
-	SecurityError *self = as3_alloc_obj(sizeof *self);
+	SecurityError *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SecurityError_class;
 	Error_fields((Error *)self);
 	SecurityError_fields((SecurityError *)self);

@@ -24,16 +24,51 @@ static const GameVT Firefly_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Firefly_gcRefs[] = {
+	{(uint16_t)offsetof(Firefly, cameras), 0},
+	{(uint16_t)offsetof(Firefly, velocity), 0},
+	{(uint16_t)offsetof(Firefly, acceleration), 0},
+	{(uint16_t)offsetof(Firefly, drag), 0},
+	{(uint16_t)offsetof(Firefly, maxVelocity), 0},
+	{(uint16_t)offsetof(Firefly, scrollFactor), 0},
+	{(uint16_t)offsetof(Firefly, _point), 0},
+	{(uint16_t)offsetof(Firefly, _rect), 0},
+	{(uint16_t)offsetof(Firefly, last), 0},
+	{(uint16_t)offsetof(Firefly, path), 0},
+	{(uint16_t)offsetof(Firefly, origin), 0},
+	{(uint16_t)offsetof(Firefly, offset), 0},
+	{(uint16_t)offsetof(Firefly, scale), 0},
+	{(uint16_t)offsetof(Firefly, blend), 0},
+	{(uint16_t)offsetof(Firefly, framePixels), 0},
+	{(uint16_t)offsetof(Firefly, _animations), 0},
+	{(uint16_t)offsetof(Firefly, _curAnim), 0},
+	{(uint16_t)offsetof(Firefly, _callback), 1},
+	{(uint16_t)offsetof(Firefly, _pixels), 0},
+	{(uint16_t)offsetof(Firefly, _flashPoint), 0},
+	{(uint16_t)offsetof(Firefly, _flashRect), 0},
+	{(uint16_t)offsetof(Firefly, _flashRect2), 0},
+	{(uint16_t)offsetof(Firefly, _flashPointZero), 0},
+	{(uint16_t)offsetof(Firefly, _colorTransform), 0},
+	{(uint16_t)offsetof(Firefly, _matrix), 0},
+	{(uint16_t)offsetof(Firefly, beam), 0},
+	{(uint16_t)offsetof(Firefly, reflected), 0},
+	{(uint16_t)offsetof(Firefly, darkness), 0},
+	{(uint16_t)offsetof(Firefly, playstate), 0},
+	{(uint16_t)offsetof(Firefly, weather), 0},
+	{(uint16_t)offsetof(Firefly, startPos), 0},
+};
 const As3Class Firefly_class = {
 	"Firefly", &Light_class, NULL,
 	.gvt = &Firefly_gvt,
+	.gcRefs = Firefly_gcRefs,
+	.gcRefCount = 31,
 };
 
 Firefly *Firefly_new(Number X, Number Y)
 {
 	if (!Firefly_inited)
 		Firefly_static_init();
-	Firefly *self = as3_alloc_obj(sizeof *self);
+	Firefly *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Firefly_class;
 	self->x = NAN;
 	self->y = NAN;

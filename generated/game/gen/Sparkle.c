@@ -20,16 +20,45 @@ static const GameVT Sparkle_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Sparkle_gcRefs[] = {
+	{(uint16_t)offsetof(Sparkle, cameras), 0},
+	{(uint16_t)offsetof(Sparkle, velocity), 0},
+	{(uint16_t)offsetof(Sparkle, acceleration), 0},
+	{(uint16_t)offsetof(Sparkle, drag), 0},
+	{(uint16_t)offsetof(Sparkle, maxVelocity), 0},
+	{(uint16_t)offsetof(Sparkle, scrollFactor), 0},
+	{(uint16_t)offsetof(Sparkle, _point), 0},
+	{(uint16_t)offsetof(Sparkle, _rect), 0},
+	{(uint16_t)offsetof(Sparkle, last), 0},
+	{(uint16_t)offsetof(Sparkle, path), 0},
+	{(uint16_t)offsetof(Sparkle, origin), 0},
+	{(uint16_t)offsetof(Sparkle, offset), 0},
+	{(uint16_t)offsetof(Sparkle, scale), 0},
+	{(uint16_t)offsetof(Sparkle, blend), 0},
+	{(uint16_t)offsetof(Sparkle, framePixels), 0},
+	{(uint16_t)offsetof(Sparkle, _animations), 0},
+	{(uint16_t)offsetof(Sparkle, _curAnim), 0},
+	{(uint16_t)offsetof(Sparkle, _callback), 1},
+	{(uint16_t)offsetof(Sparkle, _pixels), 0},
+	{(uint16_t)offsetof(Sparkle, _flashPoint), 0},
+	{(uint16_t)offsetof(Sparkle, _flashRect), 0},
+	{(uint16_t)offsetof(Sparkle, _flashRect2), 0},
+	{(uint16_t)offsetof(Sparkle, _flashPointZero), 0},
+	{(uint16_t)offsetof(Sparkle, _colorTransform), 0},
+	{(uint16_t)offsetof(Sparkle, _matrix), 0},
+};
 const As3Class Sparkle_class = {
 	"Sparkle", &FlxParticle_class, (void *(*)(void))Sparkle_new,
 	.gvt = &Sparkle_gvt,
+	.gcRefs = Sparkle_gcRefs,
+	.gcRefCount = 25,
 };
 
 Sparkle *Sparkle_new(void)
 {
 	if (!Sparkle_inited)
 		Sparkle_static_init();
-	Sparkle *self = as3_alloc_obj(sizeof *self);
+	Sparkle *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sparkle_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -65,11 +65,13 @@ const char *MochiScores_boardID;
 
 const As3Class MochiScores_class = {
 	"MochiScores", NULL, (void *(*)(void))MochiScores_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MochiScores *MochiScores_new(void)
 {
-	MochiScores *self = as3_alloc_obj(sizeof *self);
+	MochiScores *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiScores_class;
 	MochiScores_ctor(self);
 	return self;

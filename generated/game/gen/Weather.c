@@ -1,13 +1,20 @@
 /* Weather.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef Weather_gcRefs[] = {
+	{(uint16_t)offsetof(Weather, ambientTransform), 0},
+	{(uint16_t)offsetof(Weather, previousState), 1},
+	{(uint16_t)offsetof(Weather, targetState), 1},
+};
 const As3Class Weather_class = {
 	"Weather", NULL, (void *(*)(void))Weather_new,
+	.gcRefs = Weather_gcRefs,
+	.gcRefCount = 3,
 };
 
 Weather *Weather_new(void)
 {
-	Weather *self = as3_alloc_obj(sizeof *self);
+	Weather *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Weather_class;
 	self->sky = 0xFF8C8CA6u;
 	self->horizon = 0xFFCF7968u;

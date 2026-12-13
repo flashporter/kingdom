@@ -26,13 +26,15 @@ MochiEventDispatcher *MochiCoins__dispatcher;
 
 const As3Class MochiCoins_class = {
 	"MochiCoins", NULL, (void *(*)(void))MochiCoins_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MochiCoins *MochiCoins_new(void)
 {
 	if (!MochiCoins_inited)
 		MochiCoins_static_init();
-	MochiCoins *self = as3_alloc_obj(sizeof *self);
+	MochiCoins *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiCoins_class;
 	MochiCoins_ctor(self);
 	return self;

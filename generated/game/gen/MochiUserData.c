@@ -27,14 +27,30 @@ static const GameVT MochiUserData_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef MochiUserData_gcRefs[] = {
+	{(uint16_t)offsetof(MochiUserData, _listeners), 1},
+	{(uint16_t)offsetof(MochiUserData, _dispatchTarget), 1},
+	{(uint16_t)offsetof(MochiUserData, _loader), 0},
+	{(uint16_t)offsetof(MochiUserData, key), 0},
+	{(uint16_t)offsetof(MochiUserData, data), 1},
+	{(uint16_t)offsetof(MochiUserData, error), 0},
+	{(uint16_t)offsetof(MochiUserData, operation), 0},
+	{(uint16_t)offsetof(MochiUserData, callback), 1},
+	{(uint16_t)offsetof(MochiUserData, userid), 0},
+	{(uint16_t)offsetof(MochiUserData, errorCode), 0},
+	{(uint16_t)offsetof(MochiUserData, enc), 0},
+	{(uint16_t)offsetof(MochiUserData, dec), 0},
+};
 const As3Class MochiUserData_class = {
 	"MochiUserData", &EventDispatcher_class, NULL,
 	.gvt = &MochiUserData_gvt,
+	.gcRefs = MochiUserData_gcRefs,
+	.gcRefCount = 12,
 };
 
 MochiUserData *MochiUserData_new(const char *key, Any callback, const char *userid)
 {
-	MochiUserData *self = as3_alloc_obj(sizeof *self);
+	MochiUserData *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiUserData_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_FIELD(const char *, self, self->key, NULL);

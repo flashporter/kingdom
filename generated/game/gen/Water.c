@@ -22,16 +22,55 @@ static const GameVT Water_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Water_gcRefs[] = {
+	{(uint16_t)offsetof(Water, cameras), 0},
+	{(uint16_t)offsetof(Water, velocity), 0},
+	{(uint16_t)offsetof(Water, acceleration), 0},
+	{(uint16_t)offsetof(Water, drag), 0},
+	{(uint16_t)offsetof(Water, maxVelocity), 0},
+	{(uint16_t)offsetof(Water, scrollFactor), 0},
+	{(uint16_t)offsetof(Water, _point), 0},
+	{(uint16_t)offsetof(Water, _rect), 0},
+	{(uint16_t)offsetof(Water, last), 0},
+	{(uint16_t)offsetof(Water, path), 0},
+	{(uint16_t)offsetof(Water, origin), 0},
+	{(uint16_t)offsetof(Water, offset), 0},
+	{(uint16_t)offsetof(Water, scale), 0},
+	{(uint16_t)offsetof(Water, blend), 0},
+	{(uint16_t)offsetof(Water, framePixels), 0},
+	{(uint16_t)offsetof(Water, _animations), 0},
+	{(uint16_t)offsetof(Water, _curAnim), 0},
+	{(uint16_t)offsetof(Water, _callback), 1},
+	{(uint16_t)offsetof(Water, _pixels), 0},
+	{(uint16_t)offsetof(Water, _flashPoint), 0},
+	{(uint16_t)offsetof(Water, _flashRect), 0},
+	{(uint16_t)offsetof(Water, _flashRect2), 0},
+	{(uint16_t)offsetof(Water, _flashPointZero), 0},
+	{(uint16_t)offsetof(Water, _colorTransform), 0},
+	{(uint16_t)offsetof(Water, _matrix), 0},
+	{(uint16_t)offsetof(Water, rect), 0},
+	{(uint16_t)offsetof(Water, zeroPoint), 0},
+	{(uint16_t)offsetof(Water, perlinOffset), 0},
+	{(uint16_t)offsetof(Water, matrix), 0},
+	{(uint16_t)offsetof(Water, transform), 0},
+	{(uint16_t)offsetof(Water, noiseRange), 0},
+	{(uint16_t)offsetof(Water, displacementFilter), 0},
+	{(uint16_t)offsetof(Water, displacementBitmap), 0},
+	{(uint16_t)offsetof(Water, lights), 0},
+	{(uint16_t)offsetof(Water, weather), 0},
+};
 const As3Class Water_class = {
 	"Water", &FlxSprite_class, NULL,
 	.gvt = &Water_gvt,
+	.gcRefs = Water_gcRefs,
+	.gcRefCount = 35,
 };
 
 Water *Water_new(int32_t x, int32_t y, int32_t width, int32_t height, FlxGroup *lights, Weather *weather, uint32_t baseColor, Number reflectivity)
 {
 	if (!Water_inited)
 		Water_static_init();
-	Water *self = as3_alloc_obj(sizeof *self);
+	Water *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Water_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -35,6 +35,8 @@ static const GameVT Loader_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -47,16 +49,42 @@ static const GameVT Loader_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Loader_gcRefs[] = {
+	{(uint16_t)offsetof(Loader, _listeners), 1},
+	{(uint16_t)offsetof(Loader, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Loader, name), 0},
+	{(uint16_t)offsetof(Loader, _mask), 0},
+	{(uint16_t)offsetof(Loader, _maskOwner), 0},
+	{(uint16_t)offsetof(Loader, _parent), 0},
+	{(uint16_t)offsetof(Loader, loadedBy), 0},
+	{(uint16_t)offsetof(Loader, blendMode), 0},
+	{(uint16_t)offsetof(Loader, filters), 0},
+	{(uint16_t)offsetof(Loader, scrollRect), 0},
+	{(uint16_t)offsetof(Loader, opaqueBackground), 1},
+	{(uint16_t)offsetof(Loader, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Loader, scale9Grid), 0},
+	{(uint16_t)offsetof(Loader, _cacheBd), 0},
+	{(uint16_t)offsetof(Loader, _cacheM), 0},
+	{(uint16_t)offsetof(Loader, _ct), 0},
+	{(uint16_t)offsetof(Loader, focusRect), 1},
+	{(uint16_t)offsetof(Loader, contextMenu), 1},
+	{(uint16_t)offsetof(Loader, _children), 0},
+	{(uint16_t)offsetof(Loader, _info), 0},
+	{(uint16_t)offsetof(Loader, _content), 0},
+	{(uint16_t)offsetof(Loader, uncaughtErrorEvents), 1},
+};
 const As3Class Loader_class = {
 	"Loader", &DisplayObjectContainer_class, (void *(*)(void))Loader_new,
 	.gvt = &Loader_gvt,
+	.gcRefs = Loader_gcRefs,
+	.gcRefCount = 22,
 };
 
 Loader *Loader_new(void)
 {
 	if (!Loader_inited)
 		Loader_static_init();
-	Loader *self = as3_alloc_obj(sizeof *self);
+	Loader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Loader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

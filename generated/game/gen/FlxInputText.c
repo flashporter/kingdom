@@ -25,16 +25,47 @@ static const GameVT FlxInputText_gvt = {
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 };
+static const As3GcRef FlxInputText_gcRefs[] = {
+	{(uint16_t)offsetof(FlxInputText, cameras), 0},
+	{(uint16_t)offsetof(FlxInputText, velocity), 0},
+	{(uint16_t)offsetof(FlxInputText, acceleration), 0},
+	{(uint16_t)offsetof(FlxInputText, drag), 0},
+	{(uint16_t)offsetof(FlxInputText, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxInputText, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxInputText, _point), 0},
+	{(uint16_t)offsetof(FlxInputText, _rect), 0},
+	{(uint16_t)offsetof(FlxInputText, last), 0},
+	{(uint16_t)offsetof(FlxInputText, path), 0},
+	{(uint16_t)offsetof(FlxInputText, origin), 0},
+	{(uint16_t)offsetof(FlxInputText, offset), 0},
+	{(uint16_t)offsetof(FlxInputText, scale), 0},
+	{(uint16_t)offsetof(FlxInputText, blend), 0},
+	{(uint16_t)offsetof(FlxInputText, framePixels), 0},
+	{(uint16_t)offsetof(FlxInputText, _animations), 0},
+	{(uint16_t)offsetof(FlxInputText, _curAnim), 0},
+	{(uint16_t)offsetof(FlxInputText, _callback), 1},
+	{(uint16_t)offsetof(FlxInputText, _pixels), 0},
+	{(uint16_t)offsetof(FlxInputText, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxInputText, _flashRect), 0},
+	{(uint16_t)offsetof(FlxInputText, _flashRect2), 0},
+	{(uint16_t)offsetof(FlxInputText, _flashPointZero), 0},
+	{(uint16_t)offsetof(FlxInputText, _colorTransform), 0},
+	{(uint16_t)offsetof(FlxInputText, _matrix), 0},
+	{(uint16_t)offsetof(FlxInputText, _textField), 0},
+	{(uint16_t)offsetof(FlxInputText, customFilterPattern), 0},
+};
 const As3Class FlxInputText_class = {
 	"FlxInputText", &FlxText_class, NULL,
 	.gvt = &FlxInputText_gvt,
+	.gcRefs = FlxInputText_gcRefs,
+	.gcRefCount = 27,
 };
 
 FlxInputText *FlxInputText_new(Number X, Number Y, uint32_t Width, uint32_t Height, const char *Text, uint32_t Color, const char *Font, uint32_t Size, const char *Justification)
 {
 	if (!FlxInputText_inited)
 		FlxInputText_static_init();
-	FlxInputText *self = as3_alloc_obj(sizeof *self);
+	FlxInputText *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxInputText_class;
 	self->x = NAN;
 	self->y = NAN;

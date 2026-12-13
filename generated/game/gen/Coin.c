@@ -23,16 +23,46 @@ static const GameVT Coin_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Coin_gcRefs[] = {
+	{(uint16_t)offsetof(Coin, cameras), 0},
+	{(uint16_t)offsetof(Coin, velocity), 0},
+	{(uint16_t)offsetof(Coin, acceleration), 0},
+	{(uint16_t)offsetof(Coin, drag), 0},
+	{(uint16_t)offsetof(Coin, maxVelocity), 0},
+	{(uint16_t)offsetof(Coin, scrollFactor), 0},
+	{(uint16_t)offsetof(Coin, _point), 0},
+	{(uint16_t)offsetof(Coin, _rect), 0},
+	{(uint16_t)offsetof(Coin, last), 0},
+	{(uint16_t)offsetof(Coin, path), 0},
+	{(uint16_t)offsetof(Coin, origin), 0},
+	{(uint16_t)offsetof(Coin, offset), 0},
+	{(uint16_t)offsetof(Coin, scale), 0},
+	{(uint16_t)offsetof(Coin, blend), 0},
+	{(uint16_t)offsetof(Coin, framePixels), 0},
+	{(uint16_t)offsetof(Coin, _animations), 0},
+	{(uint16_t)offsetof(Coin, _curAnim), 0},
+	{(uint16_t)offsetof(Coin, _callback), 1},
+	{(uint16_t)offsetof(Coin, _pixels), 0},
+	{(uint16_t)offsetof(Coin, _flashPoint), 0},
+	{(uint16_t)offsetof(Coin, _flashRect), 0},
+	{(uint16_t)offsetof(Coin, _flashRect2), 0},
+	{(uint16_t)offsetof(Coin, _flashPointZero), 0},
+	{(uint16_t)offsetof(Coin, _colorTransform), 0},
+	{(uint16_t)offsetof(Coin, _matrix), 0},
+	{(uint16_t)offsetof(Coin, owner), 0},
+};
 const As3Class Coin_class = {
 	"Coin", &FlxParticle_class, (void *(*)(void))Coin_new,
 	.gvt = &Coin_gvt,
+	.gcRefs = Coin_gcRefs,
+	.gcRefCount = 26,
 };
 
 Coin *Coin_new(void)
 {
 	if (!Coin_inited)
 		Coin_static_init();
-	Coin *self = as3_alloc_obj(sizeof *self);
+	Coin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Coin_class;
 	self->x = NAN;
 	self->y = NAN;

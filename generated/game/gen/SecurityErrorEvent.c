@@ -6,14 +6,22 @@ const char *SecurityErrorEvent_SECURITY_ERROR = "securityError";
 static const GameVT SecurityErrorEvent_gvt = {
 	.Event_clone = (void *)SecurityErrorEvent_clone,
 };
+static const As3GcRef SecurityErrorEvent_gcRefs[] = {
+	{(uint16_t)offsetof(SecurityErrorEvent, type), 0},
+	{(uint16_t)offsetof(SecurityErrorEvent, target), 1},
+	{(uint16_t)offsetof(SecurityErrorEvent, currentTarget), 1},
+	{(uint16_t)offsetof(SecurityErrorEvent, text), 0},
+};
 const As3Class SecurityErrorEvent_class = {
 	"SecurityErrorEvent", &ErrorEvent_class, NULL,
 	.gvt = &SecurityErrorEvent_gvt,
+	.gcRefs = SecurityErrorEvent_gcRefs,
+	.gcRefCount = 4,
 };
 
 SecurityErrorEvent *SecurityErrorEvent_new(const char *type, bool bubbles, bool cancelable, const char *text, int32_t id)
 {
-	SecurityErrorEvent *self = as3_alloc_obj(sizeof *self);
+	SecurityErrorEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SecurityErrorEvent_class;
 	Event_fields((Event *)self);
 	TextEvent_fields((TextEvent *)self);

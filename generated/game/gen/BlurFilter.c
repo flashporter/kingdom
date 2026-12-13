@@ -8,11 +8,13 @@ static const GameVT BlurFilter_gvt = {
 const As3Class BlurFilter_class = {
 	"BlurFilter", &BitmapFilter_class, NULL,
 	.gvt = &BlurFilter_gvt,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 BlurFilter *BlurFilter_new(Number blurX, Number blurY, int32_t quality)
 {
-	BlurFilter *self = as3_alloc_obj(sizeof *self);
+	BlurFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BlurFilter_class;
 	BitmapFilter_fields((BitmapFilter *)self);
 	BlurFilter_fields((BlurFilter *)self);

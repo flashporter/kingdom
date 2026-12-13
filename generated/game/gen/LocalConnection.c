@@ -23,14 +23,21 @@ static const GameVT LocalConnection_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef LocalConnection_gcRefs[] = {
+	{(uint16_t)offsetof(LocalConnection, _listeners), 1},
+	{(uint16_t)offsetof(LocalConnection, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LocalConnection, client), 1},
+};
 const As3Class LocalConnection_class = {
 	"LocalConnection", &EventDispatcher_class, (void *(*)(void))LocalConnection_new,
 	.gvt = &LocalConnection_gvt,
+	.gcRefs = LocalConnection_gcRefs,
+	.gcRefCount = 3,
 };
 
 LocalConnection *LocalConnection_new(void)
 {
-	LocalConnection *self = as3_alloc_obj(sizeof *self);
+	LocalConnection *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LocalConnection_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	LocalConnection_fields((LocalConnection *)self);

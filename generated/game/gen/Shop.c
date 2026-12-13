@@ -25,16 +25,45 @@ static const GameVT Shop_gvt = {
 	.Buildable_canBuild = (void *)Shop_canBuild,
 	.Buildable_build = (void *)Shop_build,
 };
+static const As3GcRef Shop_gcRefs[] = {
+	{(uint16_t)offsetof(Shop, cameras), 0},
+	{(uint16_t)offsetof(Shop, velocity), 0},
+	{(uint16_t)offsetof(Shop, acceleration), 0},
+	{(uint16_t)offsetof(Shop, drag), 0},
+	{(uint16_t)offsetof(Shop, maxVelocity), 0},
+	{(uint16_t)offsetof(Shop, scrollFactor), 0},
+	{(uint16_t)offsetof(Shop, _point), 0},
+	{(uint16_t)offsetof(Shop, _rect), 0},
+	{(uint16_t)offsetof(Shop, last), 0},
+	{(uint16_t)offsetof(Shop, path), 0},
+	{(uint16_t)offsetof(Shop, origin), 0},
+	{(uint16_t)offsetof(Shop, offset), 0},
+	{(uint16_t)offsetof(Shop, scale), 0},
+	{(uint16_t)offsetof(Shop, blend), 0},
+	{(uint16_t)offsetof(Shop, framePixels), 0},
+	{(uint16_t)offsetof(Shop, _animations), 0},
+	{(uint16_t)offsetof(Shop, _curAnim), 0},
+	{(uint16_t)offsetof(Shop, _callback), 1},
+	{(uint16_t)offsetof(Shop, _pixels), 0},
+	{(uint16_t)offsetof(Shop, _flashPoint), 0},
+	{(uint16_t)offsetof(Shop, _flashRect), 0},
+	{(uint16_t)offsetof(Shop, _flashRect2), 0},
+	{(uint16_t)offsetof(Shop, _flashPointZero), 0},
+	{(uint16_t)offsetof(Shop, _colorTransform), 0},
+	{(uint16_t)offsetof(Shop, _matrix), 0},
+};
 const As3Class Shop_class = {
 	"Shop", &FlxSprite_class, NULL,
 	.gvt = &Shop_gvt,
+	.gcRefs = Shop_gcRefs,
+	.gcRefCount = 25,
 };
 
 Shop *Shop_new(int32_t X, int32_t Y)
 {
 	if (!Shop_inited)
 		Shop_static_init();
-	Shop *self = as3_alloc_obj(sizeof *self);
+	Shop *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Shop_class;
 	self->x = NAN;
 	self->y = NAN;

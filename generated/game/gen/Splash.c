@@ -20,16 +20,45 @@ static const GameVT Splash_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Splash_gcRefs[] = {
+	{(uint16_t)offsetof(Splash, cameras), 0},
+	{(uint16_t)offsetof(Splash, velocity), 0},
+	{(uint16_t)offsetof(Splash, acceleration), 0},
+	{(uint16_t)offsetof(Splash, drag), 0},
+	{(uint16_t)offsetof(Splash, maxVelocity), 0},
+	{(uint16_t)offsetof(Splash, scrollFactor), 0},
+	{(uint16_t)offsetof(Splash, _point), 0},
+	{(uint16_t)offsetof(Splash, _rect), 0},
+	{(uint16_t)offsetof(Splash, last), 0},
+	{(uint16_t)offsetof(Splash, path), 0},
+	{(uint16_t)offsetof(Splash, origin), 0},
+	{(uint16_t)offsetof(Splash, offset), 0},
+	{(uint16_t)offsetof(Splash, scale), 0},
+	{(uint16_t)offsetof(Splash, blend), 0},
+	{(uint16_t)offsetof(Splash, framePixels), 0},
+	{(uint16_t)offsetof(Splash, _animations), 0},
+	{(uint16_t)offsetof(Splash, _curAnim), 0},
+	{(uint16_t)offsetof(Splash, _callback), 1},
+	{(uint16_t)offsetof(Splash, _pixels), 0},
+	{(uint16_t)offsetof(Splash, _flashPoint), 0},
+	{(uint16_t)offsetof(Splash, _flashRect), 0},
+	{(uint16_t)offsetof(Splash, _flashRect2), 0},
+	{(uint16_t)offsetof(Splash, _flashPointZero), 0},
+	{(uint16_t)offsetof(Splash, _colorTransform), 0},
+	{(uint16_t)offsetof(Splash, _matrix), 0},
+};
 const As3Class Splash_class = {
 	"Splash", &FlxParticle_class, (void *(*)(void))Splash_new,
 	.gvt = &Splash_gvt,
+	.gcRefs = Splash_gcRefs,
+	.gcRefCount = 25,
 };
 
 Splash *Splash_new(void)
 {
 	if (!Splash_inited)
 		Splash_static_init();
-	Splash *self = as3_alloc_obj(sizeof *self);
+	Splash *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Splash_class;
 	self->x = NAN;
 	self->y = NAN;

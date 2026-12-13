@@ -20,16 +20,45 @@ static const GameVT Bunny_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Bunny_gcRefs[] = {
+	{(uint16_t)offsetof(Bunny, cameras), 0},
+	{(uint16_t)offsetof(Bunny, velocity), 0},
+	{(uint16_t)offsetof(Bunny, acceleration), 0},
+	{(uint16_t)offsetof(Bunny, drag), 0},
+	{(uint16_t)offsetof(Bunny, maxVelocity), 0},
+	{(uint16_t)offsetof(Bunny, scrollFactor), 0},
+	{(uint16_t)offsetof(Bunny, _point), 0},
+	{(uint16_t)offsetof(Bunny, _rect), 0},
+	{(uint16_t)offsetof(Bunny, last), 0},
+	{(uint16_t)offsetof(Bunny, path), 0},
+	{(uint16_t)offsetof(Bunny, origin), 0},
+	{(uint16_t)offsetof(Bunny, offset), 0},
+	{(uint16_t)offsetof(Bunny, scale), 0},
+	{(uint16_t)offsetof(Bunny, blend), 0},
+	{(uint16_t)offsetof(Bunny, framePixels), 0},
+	{(uint16_t)offsetof(Bunny, _animations), 0},
+	{(uint16_t)offsetof(Bunny, _curAnim), 0},
+	{(uint16_t)offsetof(Bunny, _callback), 1},
+	{(uint16_t)offsetof(Bunny, _pixels), 0},
+	{(uint16_t)offsetof(Bunny, _flashPoint), 0},
+	{(uint16_t)offsetof(Bunny, _flashRect), 0},
+	{(uint16_t)offsetof(Bunny, _flashRect2), 0},
+	{(uint16_t)offsetof(Bunny, _flashPointZero), 0},
+	{(uint16_t)offsetof(Bunny, _colorTransform), 0},
+	{(uint16_t)offsetof(Bunny, _matrix), 0},
+};
 const As3Class Bunny_class = {
 	"Bunny", &FlxSprite_class, NULL,
 	.gvt = &Bunny_gvt,
+	.gcRefs = Bunny_gcRefs,
+	.gcRefCount = 25,
 };
 
 Bunny *Bunny_new(int32_t X, int32_t Y)
 {
 	if (!Bunny_inited)
 		Bunny_static_init();
-	Bunny *self = as3_alloc_obj(sizeof *self);
+	Bunny *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bunny_class;
 	self->x = NAN;
 	self->y = NAN;

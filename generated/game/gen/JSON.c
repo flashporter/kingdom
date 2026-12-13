@@ -11,13 +11,15 @@ As3List *JSON_open;
 
 const As3Class JSON_class = {
 	"JSON", NULL, (void *(*)(void))JSON_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 JSON *JSON_new(void)
 {
 	if (!JSON_inited)
 		JSON_static_init();
-	JSON *self = as3_alloc_obj(sizeof *self);
+	JSON *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JSON_class;
 	JSON_fields((JSON *)self);
 	JSON_ctor(self);

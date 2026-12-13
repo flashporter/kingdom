@@ -25,14 +25,21 @@ static const GameVT GameOverState_gvt = {
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 	.FlxState_create = (void *)GameOverState_create,
 };
+static const As3GcRef GameOverState_gcRefs[] = {
+	{(uint16_t)offsetof(GameOverState, cameras), 0},
+	{(uint16_t)offsetof(GameOverState, members), 0},
+	{(uint16_t)offsetof(GameOverState, _sortIndex), 0},
+};
 const As3Class GameOverState_class = {
 	"GameOverState", &FlxState_class, NULL,
 	.gvt = &GameOverState_gvt,
+	.gcRefs = GameOverState_gcRefs,
+	.gcRefCount = 3,
 };
 
 GameOverState *GameOverState_new(int32_t nightsSurvived)
 {
-	GameOverState *self = as3_alloc_obj(sizeof *self);
+	GameOverState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GameOverState_class;
 	self->length = NAN;
 	self->nights = 0;

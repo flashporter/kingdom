@@ -3,11 +3,13 @@
 
 const As3Class pkgfn_encodeURIComponent_class = {
 	"pkgfn_encodeURIComponent", NULL, (void *(*)(void))pkgfn_encodeURIComponent_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 pkgfn_encodeURIComponent *pkgfn_encodeURIComponent_new(void)
 {
-	pkgfn_encodeURIComponent *self = as3_alloc_obj(sizeof *self);
+	pkgfn_encodeURIComponent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &pkgfn_encodeURIComponent_class;
 	pkgfn_encodeURIComponent_ctor(self);
 	return self;

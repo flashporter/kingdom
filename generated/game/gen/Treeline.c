@@ -20,16 +20,45 @@ static const GameVT Treeline_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Treeline_gcRefs[] = {
+	{(uint16_t)offsetof(Treeline, cameras), 0},
+	{(uint16_t)offsetof(Treeline, velocity), 0},
+	{(uint16_t)offsetof(Treeline, acceleration), 0},
+	{(uint16_t)offsetof(Treeline, drag), 0},
+	{(uint16_t)offsetof(Treeline, maxVelocity), 0},
+	{(uint16_t)offsetof(Treeline, scrollFactor), 0},
+	{(uint16_t)offsetof(Treeline, _point), 0},
+	{(uint16_t)offsetof(Treeline, _rect), 0},
+	{(uint16_t)offsetof(Treeline, last), 0},
+	{(uint16_t)offsetof(Treeline, path), 0},
+	{(uint16_t)offsetof(Treeline, origin), 0},
+	{(uint16_t)offsetof(Treeline, offset), 0},
+	{(uint16_t)offsetof(Treeline, scale), 0},
+	{(uint16_t)offsetof(Treeline, blend), 0},
+	{(uint16_t)offsetof(Treeline, framePixels), 0},
+	{(uint16_t)offsetof(Treeline, _animations), 0},
+	{(uint16_t)offsetof(Treeline, _curAnim), 0},
+	{(uint16_t)offsetof(Treeline, _callback), 1},
+	{(uint16_t)offsetof(Treeline, _pixels), 0},
+	{(uint16_t)offsetof(Treeline, _flashPoint), 0},
+	{(uint16_t)offsetof(Treeline, _flashRect), 0},
+	{(uint16_t)offsetof(Treeline, _flashRect2), 0},
+	{(uint16_t)offsetof(Treeline, _flashPointZero), 0},
+	{(uint16_t)offsetof(Treeline, _colorTransform), 0},
+	{(uint16_t)offsetof(Treeline, _matrix), 0},
+};
 const As3Class Treeline_class = {
 	"Treeline", &FlxSprite_class, NULL,
 	.gvt = &Treeline_gvt,
+	.gcRefs = Treeline_gcRefs,
+	.gcRefCount = 25,
 };
 
 Treeline *Treeline_new(int32_t X, int32_t Y)
 {
 	if (!Treeline_inited)
 		Treeline_static_init();
-	Treeline *self = as3_alloc_obj(sizeof *self);
+	Treeline *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Treeline_class;
 	self->x = NAN;
 	self->y = NAN;

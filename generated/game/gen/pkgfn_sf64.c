@@ -3,11 +3,13 @@
 
 const As3Class pkgfn_sf64_class = {
 	"pkgfn_sf64", NULL, (void *(*)(void))pkgfn_sf64_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 pkgfn_sf64 *pkgfn_sf64_new(void)
 {
-	pkgfn_sf64 *self = as3_alloc_obj(sizeof *self);
+	pkgfn_sf64 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &pkgfn_sf64_class;
 	pkgfn_sf64_ctor(self);
 	return self;

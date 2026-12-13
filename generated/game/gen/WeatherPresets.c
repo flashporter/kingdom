@@ -49,13 +49,15 @@ Any WeatherPresets_DUSKRED = {.tag = ANY_T_NULL};
 
 const As3Class WeatherPresets_class = {
 	"WeatherPresets", NULL, (void *(*)(void))WeatherPresets_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 WeatherPresets *WeatherPresets_new(void)
 {
 	if (!WeatherPresets_inited)
 		WeatherPresets_static_init();
-	WeatherPresets *self = as3_alloc_obj(sizeof *self);
+	WeatherPresets *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &WeatherPresets_class;
 	WeatherPresets_ctor(self);
 	return self;

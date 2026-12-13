@@ -10,14 +10,21 @@ const char *ProgressEvent_STANDARD_OUTPUT_DATA = "standardOutputData";
 static const GameVT ProgressEvent_gvt = {
 	.Event_clone = (void *)ProgressEvent_clone,
 };
+static const As3GcRef ProgressEvent_gcRefs[] = {
+	{(uint16_t)offsetof(ProgressEvent, type), 0},
+	{(uint16_t)offsetof(ProgressEvent, target), 1},
+	{(uint16_t)offsetof(ProgressEvent, currentTarget), 1},
+};
 const As3Class ProgressEvent_class = {
 	"ProgressEvent", &Event_class, NULL,
 	.gvt = &ProgressEvent_gvt,
+	.gcRefs = ProgressEvent_gcRefs,
+	.gcRefCount = 3,
 };
 
 ProgressEvent *ProgressEvent_new(const char *type, bool bubbles, bool cancelable, Number bytesLoaded, Number bytesTotal)
 {
-	ProgressEvent *self = as3_alloc_obj(sizeof *self);
+	ProgressEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ProgressEvent_class;
 	Event_fields((Event *)self);
 	ProgressEvent_fields((ProgressEvent *)self);

@@ -7,14 +7,23 @@ const char *HTTPStatusEvent_HTTP_RESPONSE_STATUS = "httpResponseStatus";
 static const GameVT HTTPStatusEvent_gvt = {
 	.Event_clone = (void *)HTTPStatusEvent_clone,
 };
+static const As3GcRef HTTPStatusEvent_gcRefs[] = {
+	{(uint16_t)offsetof(HTTPStatusEvent, type), 0},
+	{(uint16_t)offsetof(HTTPStatusEvent, target), 1},
+	{(uint16_t)offsetof(HTTPStatusEvent, currentTarget), 1},
+	{(uint16_t)offsetof(HTTPStatusEvent, responseURL), 0},
+	{(uint16_t)offsetof(HTTPStatusEvent, responseHeaders), 0},
+};
 const As3Class HTTPStatusEvent_class = {
 	"HTTPStatusEvent", &Event_class, NULL,
 	.gvt = &HTTPStatusEvent_gvt,
+	.gcRefs = HTTPStatusEvent_gcRefs,
+	.gcRefCount = 5,
 };
 
 HTTPStatusEvent *HTTPStatusEvent_new(const char *type, bool bubbles, bool cancelable, int32_t status, bool redirected)
 {
-	HTTPStatusEvent *self = as3_alloc_obj(sizeof *self);
+	HTTPStatusEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HTTPStatusEvent_class;
 	Event_fields((Event *)self);
 	HTTPStatusEvent_fields((HTTPStatusEvent *)self);

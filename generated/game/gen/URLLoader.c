@@ -24,14 +24,22 @@ static const GameVT URLLoader_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef URLLoader_gcRefs[] = {
+	{(uint16_t)offsetof(URLLoader, _listeners), 1},
+	{(uint16_t)offsetof(URLLoader, _dispatchTarget), 1},
+	{(uint16_t)offsetof(URLLoader, data), 1},
+	{(uint16_t)offsetof(URLLoader, dataFormat), 0},
+};
 const As3Class URLLoader_class = {
 	"URLLoader", &EventDispatcher_class, NULL,
 	.gvt = &URLLoader_gvt,
+	.gcRefs = URLLoader_gcRefs,
+	.gcRefCount = 4,
 };
 
 URLLoader *URLLoader_new(URLRequest *request)
 {
-	URLLoader *self = as3_alloc_obj(sizeof *self);
+	URLLoader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &URLLoader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	URLLoader_fields((URLLoader *)self);

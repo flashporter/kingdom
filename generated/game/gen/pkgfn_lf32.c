@@ -3,11 +3,13 @@
 
 const As3Class pkgfn_lf32_class = {
 	"pkgfn_lf32", NULL, (void *(*)(void))pkgfn_lf32_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 pkgfn_lf32 *pkgfn_lf32_new(void)
 {
-	pkgfn_lf32 *self = as3_alloc_obj(sizeof *self);
+	pkgfn_lf32 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &pkgfn_lf32_class;
 	pkgfn_lf32_ctor(self);
 	return self;

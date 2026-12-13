@@ -3,11 +3,13 @@
 
 const As3Class pkgfn_domain_class = {
 	"pkgfn_domain", NULL, (void *(*)(void))pkgfn_domain_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 pkgfn_domain *pkgfn_domain_new(void)
 {
-	pkgfn_domain *self = as3_alloc_obj(sizeof *self);
+	pkgfn_domain *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &pkgfn_domain_class;
 	pkgfn_domain_ctor(self);
 	return self;

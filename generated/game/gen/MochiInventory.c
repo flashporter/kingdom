@@ -38,15 +38,24 @@ const char *MochiInventory_VALUE_ERROR = "InvValueError";
 const char *MochiInventory_NOT_READY = "InvNotReady";
 MochiEventDispatcher *MochiInventory__dispatcher;
 
+static const As3GcRef MochiInventory_gcRefs[] = {
+	{(uint16_t)offsetof(MochiInventory, _dyn), 0},
+	{(uint16_t)offsetof(MochiInventory, _timer), 0},
+	{(uint16_t)offsetof(MochiInventory, _consumableProperties), 1},
+	{(uint16_t)offsetof(MochiInventory, _names), 0},
+	{(uint16_t)offsetof(MochiInventory, _storeSync), 1},
+};
 const As3Class MochiInventory_class = {
 	"MochiInventory", NULL, (void *(*)(void))MochiInventory_new,
+	.gcRefs = MochiInventory_gcRefs,
+	.gcRefCount = 5,
 };
 
 MochiInventory *MochiInventory_new(void)
 {
 	if (!MochiInventory_inited)
 		MochiInventory_static_init();
-	MochiInventory *self = as3_alloc_obj(sizeof *self);
+	MochiInventory *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiInventory_class;
 	AS3_STORE_WB_ANY(self->_consumableProperties, ANY_NULL);
 	self->_outstandingID = NAN;

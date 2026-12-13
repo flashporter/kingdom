@@ -25,13 +25,15 @@ MochiEventDispatcher *MochiEvents__dispatcher;
 
 const As3Class MochiEvents_class = {
 	"MochiEvents", NULL, (void *(*)(void))MochiEvents_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MochiEvents *MochiEvents_new(void)
 {
 	if (!MochiEvents_inited)
 		MochiEvents_static_init();
-	MochiEvents *self = as3_alloc_obj(sizeof *self);
+	MochiEvents *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiEvents_class;
 	MochiEvents_ctor(self);
 	return self;

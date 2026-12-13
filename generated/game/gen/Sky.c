@@ -19,16 +19,46 @@ static const GameVT Sky_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Sky_gcRefs[] = {
+	{(uint16_t)offsetof(Sky, cameras), 0},
+	{(uint16_t)offsetof(Sky, velocity), 0},
+	{(uint16_t)offsetof(Sky, acceleration), 0},
+	{(uint16_t)offsetof(Sky, drag), 0},
+	{(uint16_t)offsetof(Sky, maxVelocity), 0},
+	{(uint16_t)offsetof(Sky, scrollFactor), 0},
+	{(uint16_t)offsetof(Sky, _point), 0},
+	{(uint16_t)offsetof(Sky, _rect), 0},
+	{(uint16_t)offsetof(Sky, last), 0},
+	{(uint16_t)offsetof(Sky, path), 0},
+	{(uint16_t)offsetof(Sky, origin), 0},
+	{(uint16_t)offsetof(Sky, offset), 0},
+	{(uint16_t)offsetof(Sky, scale), 0},
+	{(uint16_t)offsetof(Sky, blend), 0},
+	{(uint16_t)offsetof(Sky, framePixels), 0},
+	{(uint16_t)offsetof(Sky, _animations), 0},
+	{(uint16_t)offsetof(Sky, _curAnim), 0},
+	{(uint16_t)offsetof(Sky, _callback), 1},
+	{(uint16_t)offsetof(Sky, _pixels), 0},
+	{(uint16_t)offsetof(Sky, _flashPoint), 0},
+	{(uint16_t)offsetof(Sky, _flashRect), 0},
+	{(uint16_t)offsetof(Sky, _flashRect2), 0},
+	{(uint16_t)offsetof(Sky, _flashPointZero), 0},
+	{(uint16_t)offsetof(Sky, _colorTransform), 0},
+	{(uint16_t)offsetof(Sky, _matrix), 0},
+	{(uint16_t)offsetof(Sky, weather), 0},
+};
 const As3Class Sky_class = {
 	"Sky", &FlxSprite_class, NULL,
 	.gvt = &Sky_gvt,
+	.gcRefs = Sky_gcRefs,
+	.gcRefCount = 26,
 };
 
 Sky *Sky_new(Weather *weather)
 {
 	if (!Sky_inited)
 		Sky_static_init();
-	Sky *self = as3_alloc_obj(sizeof *self);
+	Sky *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sky_class;
 	self->x = NAN;
 	self->y = NAN;

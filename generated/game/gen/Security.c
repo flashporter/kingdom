@@ -11,11 +11,13 @@ const char *Security_sandboxType = "localTrusted";
 
 const As3Class Security_class = {
 	"Security", NULL, (void *(*)(void))Security_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Security *Security_new(void)
 {
-	Security *self = as3_alloc_obj(sizeof *self);
+	Security *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Security_class;
 	Security_fields((Security *)self);
 	Security_ctor(self);

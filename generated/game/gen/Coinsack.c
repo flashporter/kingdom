@@ -23,16 +23,45 @@ static const GameVT Coinsack_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Coinsack_gcRefs[] = {
+	{(uint16_t)offsetof(Coinsack, cameras), 0},
+	{(uint16_t)offsetof(Coinsack, velocity), 0},
+	{(uint16_t)offsetof(Coinsack, acceleration), 0},
+	{(uint16_t)offsetof(Coinsack, drag), 0},
+	{(uint16_t)offsetof(Coinsack, maxVelocity), 0},
+	{(uint16_t)offsetof(Coinsack, scrollFactor), 0},
+	{(uint16_t)offsetof(Coinsack, _point), 0},
+	{(uint16_t)offsetof(Coinsack, _rect), 0},
+	{(uint16_t)offsetof(Coinsack, last), 0},
+	{(uint16_t)offsetof(Coinsack, path), 0},
+	{(uint16_t)offsetof(Coinsack, origin), 0},
+	{(uint16_t)offsetof(Coinsack, offset), 0},
+	{(uint16_t)offsetof(Coinsack, scale), 0},
+	{(uint16_t)offsetof(Coinsack, blend), 0},
+	{(uint16_t)offsetof(Coinsack, framePixels), 0},
+	{(uint16_t)offsetof(Coinsack, _animations), 0},
+	{(uint16_t)offsetof(Coinsack, _curAnim), 0},
+	{(uint16_t)offsetof(Coinsack, _callback), 1},
+	{(uint16_t)offsetof(Coinsack, _pixels), 0},
+	{(uint16_t)offsetof(Coinsack, _flashPoint), 0},
+	{(uint16_t)offsetof(Coinsack, _flashRect), 0},
+	{(uint16_t)offsetof(Coinsack, _flashRect2), 0},
+	{(uint16_t)offsetof(Coinsack, _flashPointZero), 0},
+	{(uint16_t)offsetof(Coinsack, _colorTransform), 0},
+	{(uint16_t)offsetof(Coinsack, _matrix), 0},
+};
 const As3Class Coinsack_class = {
 	"Coinsack", &FlxSprite_class, NULL,
 	.gvt = &Coinsack_gvt,
+	.gcRefs = Coinsack_gcRefs,
+	.gcRefCount = 25,
 };
 
 Coinsack *Coinsack_new(Number X, Number Y)
 {
 	if (!Coinsack_inited)
 		Coinsack_static_init();
-	Coinsack *self = as3_alloc_obj(sizeof *self);
+	Coinsack *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Coinsack_class;
 	self->x = NAN;
 	self->y = NAN;

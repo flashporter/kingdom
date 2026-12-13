@@ -19,16 +19,46 @@ static const GameVT Haze_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Haze_gcRefs[] = {
+	{(uint16_t)offsetof(Haze, cameras), 0},
+	{(uint16_t)offsetof(Haze, velocity), 0},
+	{(uint16_t)offsetof(Haze, acceleration), 0},
+	{(uint16_t)offsetof(Haze, drag), 0},
+	{(uint16_t)offsetof(Haze, maxVelocity), 0},
+	{(uint16_t)offsetof(Haze, scrollFactor), 0},
+	{(uint16_t)offsetof(Haze, _point), 0},
+	{(uint16_t)offsetof(Haze, _rect), 0},
+	{(uint16_t)offsetof(Haze, last), 0},
+	{(uint16_t)offsetof(Haze, path), 0},
+	{(uint16_t)offsetof(Haze, origin), 0},
+	{(uint16_t)offsetof(Haze, offset), 0},
+	{(uint16_t)offsetof(Haze, scale), 0},
+	{(uint16_t)offsetof(Haze, blend), 0},
+	{(uint16_t)offsetof(Haze, framePixels), 0},
+	{(uint16_t)offsetof(Haze, _animations), 0},
+	{(uint16_t)offsetof(Haze, _curAnim), 0},
+	{(uint16_t)offsetof(Haze, _callback), 1},
+	{(uint16_t)offsetof(Haze, _pixels), 0},
+	{(uint16_t)offsetof(Haze, _flashPoint), 0},
+	{(uint16_t)offsetof(Haze, _flashRect), 0},
+	{(uint16_t)offsetof(Haze, _flashRect2), 0},
+	{(uint16_t)offsetof(Haze, _flashPointZero), 0},
+	{(uint16_t)offsetof(Haze, _colorTransform), 0},
+	{(uint16_t)offsetof(Haze, _matrix), 0},
+	{(uint16_t)offsetof(Haze, weather), 0},
+};
 const As3Class Haze_class = {
 	"Haze", &FlxSprite_class, NULL,
 	.gvt = &Haze_gvt,
+	.gcRefs = Haze_gcRefs,
+	.gcRefCount = 26,
 };
 
 Haze *Haze_new(int32_t X, int32_t Y, Weather *weather)
 {
 	if (!Haze_inited)
 		Haze_static_init();
-	Haze *self = as3_alloc_obj(sizeof *self);
+	Haze *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Haze_class;
 	self->x = NAN;
 	self->y = NAN;

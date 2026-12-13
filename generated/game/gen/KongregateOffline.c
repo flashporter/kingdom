@@ -14,6 +14,8 @@ static const GameVT KongregateOffline_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,57 @@ static const GameVT KongregateOffline_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef KongregateOffline_gcRefs[] = {
+	{(uint16_t)offsetof(KongregateOffline, _dyn), 0},
+	{(uint16_t)offsetof(KongregateOffline, _listeners), 1},
+	{(uint16_t)offsetof(KongregateOffline, _dispatchTarget), 1},
+	{(uint16_t)offsetof(KongregateOffline, name), 0},
+	{(uint16_t)offsetof(KongregateOffline, _mask), 0},
+	{(uint16_t)offsetof(KongregateOffline, _maskOwner), 0},
+	{(uint16_t)offsetof(KongregateOffline, _parent), 0},
+	{(uint16_t)offsetof(KongregateOffline, loadedBy), 0},
+	{(uint16_t)offsetof(KongregateOffline, blendMode), 0},
+	{(uint16_t)offsetof(KongregateOffline, filters), 0},
+	{(uint16_t)offsetof(KongregateOffline, scrollRect), 0},
+	{(uint16_t)offsetof(KongregateOffline, opaqueBackground), 1},
+	{(uint16_t)offsetof(KongregateOffline, accessibilityProperties), 1},
+	{(uint16_t)offsetof(KongregateOffline, scale9Grid), 0},
+	{(uint16_t)offsetof(KongregateOffline, _cacheBd), 0},
+	{(uint16_t)offsetof(KongregateOffline, _cacheM), 0},
+	{(uint16_t)offsetof(KongregateOffline, _ct), 0},
+	{(uint16_t)offsetof(KongregateOffline, focusRect), 1},
+	{(uint16_t)offsetof(KongregateOffline, contextMenu), 1},
+	{(uint16_t)offsetof(KongregateOffline, _children), 0},
+	{(uint16_t)offsetof(KongregateOffline, hitArea), 0},
+	{(uint16_t)offsetof(KongregateOffline, soundTransform), 1},
+	{(uint16_t)offsetof(KongregateOffline, _graphics), 0},
+	{(uint16_t)offsetof(KongregateOffline, _swfShow), 1},
+	{(uint16_t)offsetof(KongregateOffline, _swfDraw), 1},
+	{(uint16_t)offsetof(KongregateOffline, _labelNames), 0},
+	{(uint16_t)offsetof(KongregateOffline, _labelFrames), 0},
+	{(uint16_t)offsetof(KongregateOffline, _scripts), 1},
+	{(uint16_t)offsetof(KongregateOffline, currentScene), 1},
+	{(uint16_t)offsetof(KongregateOffline, scenes), 0},
+	{(uint16_t)offsetof(KongregateOffline, services), 0},
+	{(uint16_t)offsetof(KongregateOffline, user), 0},
+	{(uint16_t)offsetof(KongregateOffline, scores), 0},
+	{(uint16_t)offsetof(KongregateOffline, stats), 0},
+	{(uint16_t)offsetof(KongregateOffline, mtx), 0},
+	{(uint16_t)offsetof(KongregateOffline, sharedContent), 0},
+	{(uint16_t)offsetof(KongregateOffline, images), 0},
+};
 const As3Class KongregateOffline_class = {
 	"KongregateOffline", &MovieClip_class, (void *(*)(void))KongregateOffline_new,
 	.gvt = &KongregateOffline_gvt,
+	.gcRefs = KongregateOffline_gcRefs,
+	.gcRefCount = 37,
 };
 
 KongregateOffline *KongregateOffline_new(void)
 {
 	if (!KongregateOffline_inited)
 		KongregateOffline_static_init();
-	KongregateOffline *self = as3_alloc_obj(sizeof *self);
+	KongregateOffline *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &KongregateOffline_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

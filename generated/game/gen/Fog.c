@@ -13,14 +13,24 @@ static const GameVT Fog_gvt = {
 	.FlxBasic_drawDebug = (void *)FlxBasic_drawDebug,
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 };
+static const As3GcRef Fog_gcRefs[] = {
+	{(uint16_t)offsetof(Fog, cameras), 0},
+	{(uint16_t)offsetof(Fog, members), 0},
+	{(uint16_t)offsetof(Fog, _sortIndex), 0},
+	{(uint16_t)offsetof(Fog, weather), 0},
+	{(uint16_t)offsetof(Fog, _fg), 0},
+	{(uint16_t)offsetof(Fog, _point), 0},
+};
 const As3Class Fog_class = {
 	"Fog", &FlxGroup_class, NULL,
 	.gvt = &Fog_gvt,
+	.gcRefs = Fog_gcRefs,
+	.gcRefCount = 6,
 };
 
 Fog *Fog_new(Weather *weather)
 {
-	Fog *self = as3_alloc_obj(sizeof *self);
+	Fog *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Fog_class;
 	self->length = NAN;
 	self->weatherChanged = (-1);

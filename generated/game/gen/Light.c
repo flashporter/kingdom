@@ -25,16 +25,50 @@ static const GameVT Light_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Light_gcRefs[] = {
+	{(uint16_t)offsetof(Light, cameras), 0},
+	{(uint16_t)offsetof(Light, velocity), 0},
+	{(uint16_t)offsetof(Light, acceleration), 0},
+	{(uint16_t)offsetof(Light, drag), 0},
+	{(uint16_t)offsetof(Light, maxVelocity), 0},
+	{(uint16_t)offsetof(Light, scrollFactor), 0},
+	{(uint16_t)offsetof(Light, _point), 0},
+	{(uint16_t)offsetof(Light, _rect), 0},
+	{(uint16_t)offsetof(Light, last), 0},
+	{(uint16_t)offsetof(Light, path), 0},
+	{(uint16_t)offsetof(Light, origin), 0},
+	{(uint16_t)offsetof(Light, offset), 0},
+	{(uint16_t)offsetof(Light, scale), 0},
+	{(uint16_t)offsetof(Light, blend), 0},
+	{(uint16_t)offsetof(Light, framePixels), 0},
+	{(uint16_t)offsetof(Light, _animations), 0},
+	{(uint16_t)offsetof(Light, _curAnim), 0},
+	{(uint16_t)offsetof(Light, _callback), 1},
+	{(uint16_t)offsetof(Light, _pixels), 0},
+	{(uint16_t)offsetof(Light, _flashPoint), 0},
+	{(uint16_t)offsetof(Light, _flashRect), 0},
+	{(uint16_t)offsetof(Light, _flashRect2), 0},
+	{(uint16_t)offsetof(Light, _flashPointZero), 0},
+	{(uint16_t)offsetof(Light, _colorTransform), 0},
+	{(uint16_t)offsetof(Light, _matrix), 0},
+	{(uint16_t)offsetof(Light, beam), 0},
+	{(uint16_t)offsetof(Light, reflected), 0},
+	{(uint16_t)offsetof(Light, darkness), 0},
+	{(uint16_t)offsetof(Light, playstate), 0},
+	{(uint16_t)offsetof(Light, weather), 0},
+};
 const As3Class Light_class = {
 	"Light", &FlxSprite_class, NULL,
 	.gvt = &Light_gvt,
+	.gcRefs = Light_gcRefs,
+	.gcRefCount = 30,
 };
 
 Light *Light_new(Number X, Number Y)
 {
 	if (!Light_inited)
 		Light_static_init();
-	Light *self = as3_alloc_obj(sizeof *self);
+	Light *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Light_class;
 	self->x = NAN;
 	self->y = NAN;

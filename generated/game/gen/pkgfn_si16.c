@@ -3,11 +3,13 @@
 
 const As3Class pkgfn_si16_class = {
 	"pkgfn_si16", NULL, (void *(*)(void))pkgfn_si16_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 pkgfn_si16 *pkgfn_si16_new(void)
 {
-	pkgfn_si16 *self = as3_alloc_obj(sizeof *self);
+	pkgfn_si16 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &pkgfn_si16_class;
 	pkgfn_si16_ctor(self);
 	return self;

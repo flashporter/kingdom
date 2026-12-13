@@ -8,11 +8,13 @@ uint32_t BitmapDataChannel_ALPHA = 8;
 
 const As3Class BitmapDataChannel_class = {
 	"BitmapDataChannel", NULL, (void *(*)(void))BitmapDataChannel_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 BitmapDataChannel *BitmapDataChannel_new(void)
 {
-	BitmapDataChannel *self = as3_alloc_obj(sizeof *self);
+	BitmapDataChannel *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BitmapDataChannel_class;
 	BitmapDataChannel_fields((BitmapDataChannel *)self);
 	BitmapDataChannel_ctor(self);

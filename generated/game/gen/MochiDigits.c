@@ -1,13 +1,18 @@
 /* mochi/as3/MochiDigits.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef MochiDigits_gcRefs[] = {
+	{(uint16_t)offsetof(MochiDigits, Sibling), 0},
+};
 const As3Class MochiDigits_class = {
 	"MochiDigits", NULL, NULL,
+	.gcRefs = MochiDigits_gcRefs,
+	.gcRefCount = 1,
 };
 
 MochiDigits *MochiDigits_new(Number digit, uint32_t index_)
 {
-	MochiDigits *self = as3_alloc_obj(sizeof *self);
+	MochiDigits *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiDigits_class;
 	self->Fragment = NAN;
 	self->Encoder = NAN;

@@ -1,13 +1,18 @@
 /* flash/net/URLVariables.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef URLVariables_gcRefs[] = {
+	{(uint16_t)offsetof(URLVariables, _dyn), 0},
+};
 const As3Class URLVariables_class = {
 	"URLVariables", NULL, NULL,
+	.gcRefs = URLVariables_gcRefs,
+	.gcRefCount = 1,
 };
 
 URLVariables *URLVariables_new(const char *source)
 {
-	URLVariables *self = as3_alloc_obj(sizeof *self);
+	URLVariables *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &URLVariables_class;
 	URLVariables_fields((URLVariables *)self);
 	URLVariables_ctor(self, source);

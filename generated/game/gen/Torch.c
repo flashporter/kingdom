@@ -22,16 +22,50 @@ static const GameVT Torch_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Torch_gcRefs[] = {
+	{(uint16_t)offsetof(Torch, cameras), 0},
+	{(uint16_t)offsetof(Torch, velocity), 0},
+	{(uint16_t)offsetof(Torch, acceleration), 0},
+	{(uint16_t)offsetof(Torch, drag), 0},
+	{(uint16_t)offsetof(Torch, maxVelocity), 0},
+	{(uint16_t)offsetof(Torch, scrollFactor), 0},
+	{(uint16_t)offsetof(Torch, _point), 0},
+	{(uint16_t)offsetof(Torch, _rect), 0},
+	{(uint16_t)offsetof(Torch, last), 0},
+	{(uint16_t)offsetof(Torch, path), 0},
+	{(uint16_t)offsetof(Torch, origin), 0},
+	{(uint16_t)offsetof(Torch, offset), 0},
+	{(uint16_t)offsetof(Torch, scale), 0},
+	{(uint16_t)offsetof(Torch, blend), 0},
+	{(uint16_t)offsetof(Torch, framePixels), 0},
+	{(uint16_t)offsetof(Torch, _animations), 0},
+	{(uint16_t)offsetof(Torch, _curAnim), 0},
+	{(uint16_t)offsetof(Torch, _callback), 1},
+	{(uint16_t)offsetof(Torch, _pixels), 0},
+	{(uint16_t)offsetof(Torch, _flashPoint), 0},
+	{(uint16_t)offsetof(Torch, _flashRect), 0},
+	{(uint16_t)offsetof(Torch, _flashRect2), 0},
+	{(uint16_t)offsetof(Torch, _flashPointZero), 0},
+	{(uint16_t)offsetof(Torch, _colorTransform), 0},
+	{(uint16_t)offsetof(Torch, _matrix), 0},
+	{(uint16_t)offsetof(Torch, beam), 0},
+	{(uint16_t)offsetof(Torch, reflected), 0},
+	{(uint16_t)offsetof(Torch, darkness), 0},
+	{(uint16_t)offsetof(Torch, playstate), 0},
+	{(uint16_t)offsetof(Torch, weather), 0},
+};
 const As3Class Torch_class = {
 	"Torch", &Light_class, NULL,
 	.gvt = &Torch_gvt,
+	.gcRefs = Torch_gcRefs,
+	.gcRefCount = 30,
 };
 
 Torch *Torch_new(Number X, Number Y)
 {
 	if (!Torch_inited)
 		Torch_static_init();
-	Torch *self = as3_alloc_obj(sizeof *self);
+	Torch *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Torch_class;
 	self->x = NAN;
 	self->y = NAN;

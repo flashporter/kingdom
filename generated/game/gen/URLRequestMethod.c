@@ -10,11 +10,13 @@ const char *URLRequestMethod_OPTIONS = "OPTIONS";
 
 const As3Class URLRequestMethod_class = {
 	"URLRequestMethod", NULL, (void *(*)(void))URLRequestMethod_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 URLRequestMethod *URLRequestMethod_new(void)
 {
-	URLRequestMethod *self = as3_alloc_obj(sizeof *self);
+	URLRequestMethod *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &URLRequestMethod_class;
 	URLRequestMethod_fields((URLRequestMethod *)self);
 	URLRequestMethod_ctor(self);

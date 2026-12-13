@@ -5,14 +5,21 @@ static const GameVT DisplacementMapFilter_gvt = {
 	.BitmapFilter_clone = (void *)DisplacementMapFilter_clone,
 	.BitmapFilter_applyTo = (void *)DisplacementMapFilter_applyTo,
 };
+static const As3GcRef DisplacementMapFilter_gcRefs[] = {
+	{(uint16_t)offsetof(DisplacementMapFilter, mapBitmap), 0},
+	{(uint16_t)offsetof(DisplacementMapFilter, mapPoint), 0},
+	{(uint16_t)offsetof(DisplacementMapFilter, mode), 0},
+};
 const As3Class DisplacementMapFilter_class = {
 	"DisplacementMapFilter", &BitmapFilter_class, NULL,
 	.gvt = &DisplacementMapFilter_gvt,
+	.gcRefs = DisplacementMapFilter_gcRefs,
+	.gcRefCount = 3,
 };
 
 DisplacementMapFilter *DisplacementMapFilter_new(BitmapData *mapBitmap, Point *mapPoint, uint32_t componentX, uint32_t componentY, Number scaleX, Number scaleY, const char *mode, uint32_t color, Number alpha)
 {
-	DisplacementMapFilter *self = as3_alloc_obj(sizeof *self);
+	DisplacementMapFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DisplacementMapFilter_class;
 	BitmapFilter_fields((BitmapFilter *)self);
 	DisplacementMapFilter_fields((DisplacementMapFilter *)self);

@@ -3,11 +3,13 @@
 
 const As3Class SwfSound_class = {
 	"SwfSound", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 SwfSound *SwfSound_new(int32_t id, int32_t loops)
 {
-	SwfSound *self = as3_alloc_obj(sizeof *self);
+	SwfSound *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SwfSound_class;
 	SwfSound_fields((SwfSound *)self);
 	SwfSound_ctor(self, id, loops);

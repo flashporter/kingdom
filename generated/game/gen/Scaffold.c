@@ -20,16 +20,45 @@ static const GameVT Scaffold_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Scaffold_gcRefs[] = {
+	{(uint16_t)offsetof(Scaffold, cameras), 0},
+	{(uint16_t)offsetof(Scaffold, velocity), 0},
+	{(uint16_t)offsetof(Scaffold, acceleration), 0},
+	{(uint16_t)offsetof(Scaffold, drag), 0},
+	{(uint16_t)offsetof(Scaffold, maxVelocity), 0},
+	{(uint16_t)offsetof(Scaffold, scrollFactor), 0},
+	{(uint16_t)offsetof(Scaffold, _point), 0},
+	{(uint16_t)offsetof(Scaffold, _rect), 0},
+	{(uint16_t)offsetof(Scaffold, last), 0},
+	{(uint16_t)offsetof(Scaffold, path), 0},
+	{(uint16_t)offsetof(Scaffold, origin), 0},
+	{(uint16_t)offsetof(Scaffold, offset), 0},
+	{(uint16_t)offsetof(Scaffold, scale), 0},
+	{(uint16_t)offsetof(Scaffold, blend), 0},
+	{(uint16_t)offsetof(Scaffold, framePixels), 0},
+	{(uint16_t)offsetof(Scaffold, _animations), 0},
+	{(uint16_t)offsetof(Scaffold, _curAnim), 0},
+	{(uint16_t)offsetof(Scaffold, _callback), 1},
+	{(uint16_t)offsetof(Scaffold, _pixels), 0},
+	{(uint16_t)offsetof(Scaffold, _flashPoint), 0},
+	{(uint16_t)offsetof(Scaffold, _flashRect), 0},
+	{(uint16_t)offsetof(Scaffold, _flashRect2), 0},
+	{(uint16_t)offsetof(Scaffold, _flashPointZero), 0},
+	{(uint16_t)offsetof(Scaffold, _colorTransform), 0},
+	{(uint16_t)offsetof(Scaffold, _matrix), 0},
+};
 const As3Class Scaffold_class = {
 	"Scaffold", &FlxSprite_class, (void *(*)(void))Scaffold_new,
 	.gvt = &Scaffold_gvt,
+	.gcRefs = Scaffold_gcRefs,
+	.gcRefCount = 25,
 };
 
 Scaffold *Scaffold_new(void)
 {
 	if (!Scaffold_inited)
 		Scaffold_static_init();
-	Scaffold *self = as3_alloc_obj(sizeof *self);
+	Scaffold *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Scaffold_class;
 	self->x = NAN;
 	self->y = NAN;

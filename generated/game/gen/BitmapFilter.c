@@ -8,11 +8,13 @@ static const GameVT BitmapFilter_gvt = {
 const As3Class BitmapFilter_class = {
 	"BitmapFilter", NULL, (void *(*)(void))BitmapFilter_new,
 	.gvt = &BitmapFilter_gvt,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 BitmapFilter *BitmapFilter_new(void)
 {
-	BitmapFilter *self = as3_alloc_obj(sizeof *self);
+	BitmapFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BitmapFilter_class;
 	BitmapFilter_fields((BitmapFilter *)self);
 	BitmapFilter_ctor(self);

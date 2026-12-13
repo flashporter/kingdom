@@ -23,15 +23,21 @@ static const Number _table2[256] = {
 Number Base64Decoder_ESCAPE_CHAR_CODE = 61;
 As3List *Base64Decoder_inverse;
 
+static const As3GcRef Base64Decoder_gcRefs[] = {
+	{(uint16_t)offsetof(Base64Decoder, data), 0},
+	{(uint16_t)offsetof(Base64Decoder, work), 0},
+};
 const As3Class Base64Decoder_class = {
 	"Base64Decoder", NULL, (void *(*)(void))Base64Decoder_new,
+	.gcRefs = Base64Decoder_gcRefs,
+	.gcRefCount = 2,
 };
 
 Base64Decoder *Base64Decoder_new(void)
 {
 	if (!Base64Decoder_inited)
 		Base64Decoder_static_init();
-	Base64Decoder *self = as3_alloc_obj(sizeof *self);
+	Base64Decoder *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Base64Decoder_class;
 	self->count = 0;
 	self->filled = 0;

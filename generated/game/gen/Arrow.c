@@ -20,16 +20,46 @@ static const GameVT Arrow_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Arrow_gcRefs[] = {
+	{(uint16_t)offsetof(Arrow, cameras), 0},
+	{(uint16_t)offsetof(Arrow, velocity), 0},
+	{(uint16_t)offsetof(Arrow, acceleration), 0},
+	{(uint16_t)offsetof(Arrow, drag), 0},
+	{(uint16_t)offsetof(Arrow, maxVelocity), 0},
+	{(uint16_t)offsetof(Arrow, scrollFactor), 0},
+	{(uint16_t)offsetof(Arrow, _point), 0},
+	{(uint16_t)offsetof(Arrow, _rect), 0},
+	{(uint16_t)offsetof(Arrow, last), 0},
+	{(uint16_t)offsetof(Arrow, path), 0},
+	{(uint16_t)offsetof(Arrow, origin), 0},
+	{(uint16_t)offsetof(Arrow, offset), 0},
+	{(uint16_t)offsetof(Arrow, scale), 0},
+	{(uint16_t)offsetof(Arrow, blend), 0},
+	{(uint16_t)offsetof(Arrow, framePixels), 0},
+	{(uint16_t)offsetof(Arrow, _animations), 0},
+	{(uint16_t)offsetof(Arrow, _curAnim), 0},
+	{(uint16_t)offsetof(Arrow, _callback), 1},
+	{(uint16_t)offsetof(Arrow, _pixels), 0},
+	{(uint16_t)offsetof(Arrow, _flashPoint), 0},
+	{(uint16_t)offsetof(Arrow, _flashRect), 0},
+	{(uint16_t)offsetof(Arrow, _flashRect2), 0},
+	{(uint16_t)offsetof(Arrow, _flashPointZero), 0},
+	{(uint16_t)offsetof(Arrow, _colorTransform), 0},
+	{(uint16_t)offsetof(Arrow, _matrix), 0},
+	{(uint16_t)offsetof(Arrow, shooter), 0},
+};
 const As3Class Arrow_class = {
 	"Arrow", &FlxParticle_class, (void *(*)(void))Arrow_new,
 	.gvt = &Arrow_gvt,
+	.gcRefs = Arrow_gcRefs,
+	.gcRefCount = 26,
 };
 
 Arrow *Arrow_new(void)
 {
 	if (!Arrow_inited)
 		Arrow_static_init();
-	Arrow *self = as3_alloc_obj(sizeof *self);
+	Arrow *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Arrow_class;
 	self->x = NAN;
 	self->y = NAN;

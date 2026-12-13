@@ -25,16 +25,49 @@ static const GameVT Wall_gvt = {
 	.Workable_needsWork = (void *)Wall_needsWork,
 	.Workable_work = (void *)Wall_work,
 };
+static const As3GcRef Wall_gcRefs[] = {
+	{(uint16_t)offsetof(Wall, cameras), 0},
+	{(uint16_t)offsetof(Wall, velocity), 0},
+	{(uint16_t)offsetof(Wall, acceleration), 0},
+	{(uint16_t)offsetof(Wall, drag), 0},
+	{(uint16_t)offsetof(Wall, maxVelocity), 0},
+	{(uint16_t)offsetof(Wall, scrollFactor), 0},
+	{(uint16_t)offsetof(Wall, _point), 0},
+	{(uint16_t)offsetof(Wall, _rect), 0},
+	{(uint16_t)offsetof(Wall, last), 0},
+	{(uint16_t)offsetof(Wall, path), 0},
+	{(uint16_t)offsetof(Wall, origin), 0},
+	{(uint16_t)offsetof(Wall, offset), 0},
+	{(uint16_t)offsetof(Wall, scale), 0},
+	{(uint16_t)offsetof(Wall, blend), 0},
+	{(uint16_t)offsetof(Wall, framePixels), 0},
+	{(uint16_t)offsetof(Wall, _animations), 0},
+	{(uint16_t)offsetof(Wall, _curAnim), 0},
+	{(uint16_t)offsetof(Wall, _callback), 1},
+	{(uint16_t)offsetof(Wall, _pixels), 0},
+	{(uint16_t)offsetof(Wall, _flashPoint), 0},
+	{(uint16_t)offsetof(Wall, _flashRect), 0},
+	{(uint16_t)offsetof(Wall, _flashRect2), 0},
+	{(uint16_t)offsetof(Wall, _flashPointZero), 0},
+	{(uint16_t)offsetof(Wall, _colorTransform), 0},
+	{(uint16_t)offsetof(Wall, _matrix), 0},
+	{(uint16_t)offsetof(Wall, HEIGHT), 0},
+	{(uint16_t)offsetof(Wall, HEALTH), 0},
+	{(uint16_t)offsetof(Wall, playstate), 0},
+	{(uint16_t)offsetof(Wall, scaffold), 0},
+};
 const As3Class Wall_class = {
 	"Wall", &FlxSprite_class, NULL,
 	.gvt = &Wall_gvt,
+	.gcRefs = Wall_gcRefs,
+	.gcRefCount = 29,
 };
 
 Wall *Wall_new(Number X, Number Y)
 {
 	if (!Wall_inited)
 		Wall_static_init();
-	Wall *self = as3_alloc_obj(sizeof *self);
+	Wall *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Wall_class;
 	self->x = NAN;
 	self->y = NAN;

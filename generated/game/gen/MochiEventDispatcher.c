@@ -4,13 +4,18 @@
 static As3DynSite _dx1; /* a dynamic access's site */
 static As3DynSite _dx2; /* a dynamic access's site */
 
+static const As3GcRef MochiEventDispatcher_gcRefs[] = {
+	{(uint16_t)offsetof(MochiEventDispatcher, eventTable), 1},
+};
 const As3Class MochiEventDispatcher_class = {
 	"MochiEventDispatcher", NULL, (void *(*)(void))MochiEventDispatcher_new,
+	.gcRefs = MochiEventDispatcher_gcRefs,
+	.gcRefCount = 1,
 };
 
 MochiEventDispatcher *MochiEventDispatcher_new(void)
 {
-	MochiEventDispatcher *self = as3_alloc_obj(sizeof *self);
+	MochiEventDispatcher *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiEventDispatcher_class;
 	AS3_STORE_WB_ANY(self->eventTable, ANY_NULL);
 	MochiEventDispatcher_ctor(self);

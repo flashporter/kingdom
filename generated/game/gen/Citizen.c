@@ -54,16 +54,48 @@ static const GameVT Citizen_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Citizen_gcRefs[] = {
+	{(uint16_t)offsetof(Citizen, cameras), 0},
+	{(uint16_t)offsetof(Citizen, velocity), 0},
+	{(uint16_t)offsetof(Citizen, acceleration), 0},
+	{(uint16_t)offsetof(Citizen, drag), 0},
+	{(uint16_t)offsetof(Citizen, maxVelocity), 0},
+	{(uint16_t)offsetof(Citizen, scrollFactor), 0},
+	{(uint16_t)offsetof(Citizen, _point), 0},
+	{(uint16_t)offsetof(Citizen, _rect), 0},
+	{(uint16_t)offsetof(Citizen, last), 0},
+	{(uint16_t)offsetof(Citizen, path), 0},
+	{(uint16_t)offsetof(Citizen, origin), 0},
+	{(uint16_t)offsetof(Citizen, offset), 0},
+	{(uint16_t)offsetof(Citizen, scale), 0},
+	{(uint16_t)offsetof(Citizen, blend), 0},
+	{(uint16_t)offsetof(Citizen, framePixels), 0},
+	{(uint16_t)offsetof(Citizen, _animations), 0},
+	{(uint16_t)offsetof(Citizen, _curAnim), 0},
+	{(uint16_t)offsetof(Citizen, _callback), 1},
+	{(uint16_t)offsetof(Citizen, _pixels), 0},
+	{(uint16_t)offsetof(Citizen, _flashPoint), 0},
+	{(uint16_t)offsetof(Citizen, _flashRect), 0},
+	{(uint16_t)offsetof(Citizen, _flashRect2), 0},
+	{(uint16_t)offsetof(Citizen, _flashPointZero), 0},
+	{(uint16_t)offsetof(Citizen, _colorTransform), 0},
+	{(uint16_t)offsetof(Citizen, _matrix), 0},
+	{(uint16_t)offsetof(Citizen, target), 0},
+	{(uint16_t)offsetof(Citizen, playstate), 0},
+	{(uint16_t)offsetof(Citizen, castle), 0},
+};
 const As3Class Citizen_class = {
 	"Citizen", &FlxSprite_class, NULL,
 	.gvt = &Citizen_gvt,
+	.gcRefs = Citizen_gcRefs,
+	.gcRefCount = 28,
 };
 
 Citizen *Citizen_new(int32_t X, int32_t Y)
 {
 	if (!Citizen_inited)
 		Citizen_static_init();
-	Citizen *self = as3_alloc_obj(sizeof *self);
+	Citizen *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Citizen_class;
 	self->x = NAN;
 	self->y = NAN;

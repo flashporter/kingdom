@@ -21,16 +21,46 @@ static const GameVT Troll_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Troll_gcRefs[] = {
+	{(uint16_t)offsetof(Troll, cameras), 0},
+	{(uint16_t)offsetof(Troll, velocity), 0},
+	{(uint16_t)offsetof(Troll, acceleration), 0},
+	{(uint16_t)offsetof(Troll, drag), 0},
+	{(uint16_t)offsetof(Troll, maxVelocity), 0},
+	{(uint16_t)offsetof(Troll, scrollFactor), 0},
+	{(uint16_t)offsetof(Troll, _point), 0},
+	{(uint16_t)offsetof(Troll, _rect), 0},
+	{(uint16_t)offsetof(Troll, last), 0},
+	{(uint16_t)offsetof(Troll, path), 0},
+	{(uint16_t)offsetof(Troll, origin), 0},
+	{(uint16_t)offsetof(Troll, offset), 0},
+	{(uint16_t)offsetof(Troll, scale), 0},
+	{(uint16_t)offsetof(Troll, blend), 0},
+	{(uint16_t)offsetof(Troll, framePixels), 0},
+	{(uint16_t)offsetof(Troll, _animations), 0},
+	{(uint16_t)offsetof(Troll, _curAnim), 0},
+	{(uint16_t)offsetof(Troll, _callback), 1},
+	{(uint16_t)offsetof(Troll, _pixels), 0},
+	{(uint16_t)offsetof(Troll, _flashPoint), 0},
+	{(uint16_t)offsetof(Troll, _flashRect), 0},
+	{(uint16_t)offsetof(Troll, _flashRect2), 0},
+	{(uint16_t)offsetof(Troll, _flashPointZero), 0},
+	{(uint16_t)offsetof(Troll, _colorTransform), 0},
+	{(uint16_t)offsetof(Troll, _matrix), 0},
+	{(uint16_t)offsetof(Troll, playstate), 0},
+};
 const As3Class Troll_class = {
 	"Troll", &FlxSprite_class, (void *(*)(void))Troll_new,
 	.gvt = &Troll_gvt,
+	.gcRefs = Troll_gcRefs,
+	.gcRefCount = 26,
 };
 
 Troll *Troll_new(void)
 {
 	if (!Troll_inited)
 		Troll_static_init();
-	Troll *self = as3_alloc_obj(sizeof *self);
+	Troll *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Troll_class;
 	self->x = NAN;
 	self->y = NAN;

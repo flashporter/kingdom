@@ -1,13 +1,18 @@
 /* JSONParser.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef JSONParser_gcRefs[] = {
+	{(uint16_t)offsetof(JSONParser, text), 0},
+};
 const As3Class JSONParser_class = {
 	"JSONParser", NULL, NULL,
+	.gcRefs = JSONParser_gcRefs,
+	.gcRefCount = 1,
 };
 
 JSONParser *JSONParser_new(const char *text)
 {
-	JSONParser *self = as3_alloc_obj(sizeof *self);
+	JSONParser *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JSONParser_class;
 	JSONParser_fields((JSONParser *)self);
 	JSONParser_ctor(self, text);

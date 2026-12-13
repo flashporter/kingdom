@@ -4,13 +4,19 @@
 ApplicationDomain *ApplicationDomain__current;
 uint32_t ApplicationDomain_MIN_DOMAIN_MEMORY_LENGTH = 1024;
 
+static const As3GcRef ApplicationDomain_gcRefs[] = {
+	{(uint16_t)offsetof(ApplicationDomain, parentDomain), 0},
+	{(uint16_t)offsetof(ApplicationDomain, domainMemory), 1},
+};
 const As3Class ApplicationDomain_class = {
 	"ApplicationDomain", NULL, NULL,
+	.gcRefs = ApplicationDomain_gcRefs,
+	.gcRefCount = 2,
 };
 
 ApplicationDomain *ApplicationDomain_new(ApplicationDomain *parentDomain)
 {
-	ApplicationDomain *self = as3_alloc_obj(sizeof *self);
+	ApplicationDomain *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ApplicationDomain_class;
 	ApplicationDomain_fields((ApplicationDomain *)self);
 	ApplicationDomain_ctor(self, parentDomain);

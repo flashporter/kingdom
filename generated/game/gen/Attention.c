@@ -20,16 +20,46 @@ static const GameVT Attention_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Attention_gcRefs[] = {
+	{(uint16_t)offsetof(Attention, cameras), 0},
+	{(uint16_t)offsetof(Attention, velocity), 0},
+	{(uint16_t)offsetof(Attention, acceleration), 0},
+	{(uint16_t)offsetof(Attention, drag), 0},
+	{(uint16_t)offsetof(Attention, maxVelocity), 0},
+	{(uint16_t)offsetof(Attention, scrollFactor), 0},
+	{(uint16_t)offsetof(Attention, _point), 0},
+	{(uint16_t)offsetof(Attention, _rect), 0},
+	{(uint16_t)offsetof(Attention, last), 0},
+	{(uint16_t)offsetof(Attention, path), 0},
+	{(uint16_t)offsetof(Attention, origin), 0},
+	{(uint16_t)offsetof(Attention, offset), 0},
+	{(uint16_t)offsetof(Attention, scale), 0},
+	{(uint16_t)offsetof(Attention, blend), 0},
+	{(uint16_t)offsetof(Attention, framePixels), 0},
+	{(uint16_t)offsetof(Attention, _animations), 0},
+	{(uint16_t)offsetof(Attention, _curAnim), 0},
+	{(uint16_t)offsetof(Attention, _callback), 1},
+	{(uint16_t)offsetof(Attention, _pixels), 0},
+	{(uint16_t)offsetof(Attention, _flashPoint), 0},
+	{(uint16_t)offsetof(Attention, _flashRect), 0},
+	{(uint16_t)offsetof(Attention, _flashRect2), 0},
+	{(uint16_t)offsetof(Attention, _flashPointZero), 0},
+	{(uint16_t)offsetof(Attention, _colorTransform), 0},
+	{(uint16_t)offsetof(Attention, _matrix), 0},
+	{(uint16_t)offsetof(Attention, citizen), 0},
+};
 const As3Class Attention_class = {
 	"Attention", &FlxParticle_class, (void *(*)(void))Attention_new,
 	.gvt = &Attention_gvt,
+	.gcRefs = Attention_gcRefs,
+	.gcRefCount = 26,
 };
 
 Attention *Attention_new(void)
 {
 	if (!Attention_inited)
 		Attention_static_init();
-	Attention *self = as3_alloc_obj(sizeof *self);
+	Attention *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Attention_class;
 	self->x = NAN;
 	self->y = NAN;

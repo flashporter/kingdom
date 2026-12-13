@@ -25,16 +25,50 @@ static const GameVT SunMoon_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef SunMoon_gcRefs[] = {
+	{(uint16_t)offsetof(SunMoon, cameras), 0},
+	{(uint16_t)offsetof(SunMoon, velocity), 0},
+	{(uint16_t)offsetof(SunMoon, acceleration), 0},
+	{(uint16_t)offsetof(SunMoon, drag), 0},
+	{(uint16_t)offsetof(SunMoon, maxVelocity), 0},
+	{(uint16_t)offsetof(SunMoon, scrollFactor), 0},
+	{(uint16_t)offsetof(SunMoon, _point), 0},
+	{(uint16_t)offsetof(SunMoon, _rect), 0},
+	{(uint16_t)offsetof(SunMoon, last), 0},
+	{(uint16_t)offsetof(SunMoon, path), 0},
+	{(uint16_t)offsetof(SunMoon, origin), 0},
+	{(uint16_t)offsetof(SunMoon, offset), 0},
+	{(uint16_t)offsetof(SunMoon, scale), 0},
+	{(uint16_t)offsetof(SunMoon, blend), 0},
+	{(uint16_t)offsetof(SunMoon, framePixels), 0},
+	{(uint16_t)offsetof(SunMoon, _animations), 0},
+	{(uint16_t)offsetof(SunMoon, _curAnim), 0},
+	{(uint16_t)offsetof(SunMoon, _callback), 1},
+	{(uint16_t)offsetof(SunMoon, _pixels), 0},
+	{(uint16_t)offsetof(SunMoon, _flashPoint), 0},
+	{(uint16_t)offsetof(SunMoon, _flashRect), 0},
+	{(uint16_t)offsetof(SunMoon, _flashRect2), 0},
+	{(uint16_t)offsetof(SunMoon, _flashPointZero), 0},
+	{(uint16_t)offsetof(SunMoon, _colorTransform), 0},
+	{(uint16_t)offsetof(SunMoon, _matrix), 0},
+	{(uint16_t)offsetof(SunMoon, beam), 0},
+	{(uint16_t)offsetof(SunMoon, reflected), 0},
+	{(uint16_t)offsetof(SunMoon, darkness), 0},
+	{(uint16_t)offsetof(SunMoon, playstate), 0},
+	{(uint16_t)offsetof(SunMoon, weather), 0},
+};
 const As3Class SunMoon_class = {
 	"SunMoon", &Light_class, NULL,
 	.gvt = &SunMoon_gvt,
+	.gcRefs = SunMoon_gcRefs,
+	.gcRefCount = 30,
 };
 
 SunMoon *SunMoon_new(Weather *weather)
 {
 	if (!SunMoon_inited)
 		SunMoon_static_init();
-	SunMoon *self = as3_alloc_obj(sizeof *self);
+	SunMoon *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SunMoon_class;
 	self->x = NAN;
 	self->y = NAN;

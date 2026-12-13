@@ -33,16 +33,50 @@ static const GameVT Castle_gvt = {
 	.Buildable_canBuild = (void *)Castle_canBuild,
 	.Buildable_build = (void *)Castle_build,
 };
+static const As3GcRef Castle_gcRefs[] = {
+	{(uint16_t)offsetof(Castle, cameras), 0},
+	{(uint16_t)offsetof(Castle, velocity), 0},
+	{(uint16_t)offsetof(Castle, acceleration), 0},
+	{(uint16_t)offsetof(Castle, drag), 0},
+	{(uint16_t)offsetof(Castle, maxVelocity), 0},
+	{(uint16_t)offsetof(Castle, scrollFactor), 0},
+	{(uint16_t)offsetof(Castle, _point), 0},
+	{(uint16_t)offsetof(Castle, _rect), 0},
+	{(uint16_t)offsetof(Castle, last), 0},
+	{(uint16_t)offsetof(Castle, path), 0},
+	{(uint16_t)offsetof(Castle, origin), 0},
+	{(uint16_t)offsetof(Castle, offset), 0},
+	{(uint16_t)offsetof(Castle, scale), 0},
+	{(uint16_t)offsetof(Castle, blend), 0},
+	{(uint16_t)offsetof(Castle, framePixels), 0},
+	{(uint16_t)offsetof(Castle, _animations), 0},
+	{(uint16_t)offsetof(Castle, _curAnim), 0},
+	{(uint16_t)offsetof(Castle, _callback), 1},
+	{(uint16_t)offsetof(Castle, _pixels), 0},
+	{(uint16_t)offsetof(Castle, _flashPoint), 0},
+	{(uint16_t)offsetof(Castle, _flashRect), 0},
+	{(uint16_t)offsetof(Castle, _flashRect2), 0},
+	{(uint16_t)offsetof(Castle, _flashPointZero), 0},
+	{(uint16_t)offsetof(Castle, _colorTransform), 0},
+	{(uint16_t)offsetof(Castle, _matrix), 0},
+	{(uint16_t)offsetof(Castle, playstate), 0},
+	{(uint16_t)offsetof(Castle, light), 0},
+	{(uint16_t)offsetof(Castle, lights), 0},
+	{(uint16_t)offsetof(Castle, archers), 0},
+	{(uint16_t)offsetof(Castle, archer_positions), 0},
+};
 const As3Class Castle_class = {
 	"Castle", &FlxSprite_class, NULL,
 	.gvt = &Castle_gvt,
+	.gcRefs = Castle_gcRefs,
+	.gcRefCount = 30,
 };
 
 Castle *Castle_new(Number X, Number Y)
 {
 	if (!Castle_inited)
 		Castle_static_init();
-	Castle *self = as3_alloc_obj(sizeof *self);
+	Castle *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Castle_class;
 	self->x = NAN;
 	self->y = NAN;

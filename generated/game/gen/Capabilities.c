@@ -27,11 +27,13 @@ const char *Capabilities_version = "3DS 11,0,0,0";
 
 const As3Class Capabilities_class = {
 	"Capabilities", NULL, (void *(*)(void))Capabilities_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Capabilities *Capabilities_new(void)
 {
-	Capabilities *self = as3_alloc_obj(sizeof *self);
+	Capabilities *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Capabilities_class;
 	Capabilities_fields((Capabilities *)self);
 	Capabilities_ctor(self);

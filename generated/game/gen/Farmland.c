@@ -24,16 +24,45 @@ static const GameVT Farmland_gvt = {
 	.Workable_needsWork = (void *)Farmland_needsWork,
 	.Workable_work = (void *)Farmland_work,
 };
+static const As3GcRef Farmland_gcRefs[] = {
+	{(uint16_t)offsetof(Farmland, cameras), 0},
+	{(uint16_t)offsetof(Farmland, velocity), 0},
+	{(uint16_t)offsetof(Farmland, acceleration), 0},
+	{(uint16_t)offsetof(Farmland, drag), 0},
+	{(uint16_t)offsetof(Farmland, maxVelocity), 0},
+	{(uint16_t)offsetof(Farmland, scrollFactor), 0},
+	{(uint16_t)offsetof(Farmland, _point), 0},
+	{(uint16_t)offsetof(Farmland, _rect), 0},
+	{(uint16_t)offsetof(Farmland, last), 0},
+	{(uint16_t)offsetof(Farmland, path), 0},
+	{(uint16_t)offsetof(Farmland, origin), 0},
+	{(uint16_t)offsetof(Farmland, offset), 0},
+	{(uint16_t)offsetof(Farmland, scale), 0},
+	{(uint16_t)offsetof(Farmland, blend), 0},
+	{(uint16_t)offsetof(Farmland, framePixels), 0},
+	{(uint16_t)offsetof(Farmland, _animations), 0},
+	{(uint16_t)offsetof(Farmland, _curAnim), 0},
+	{(uint16_t)offsetof(Farmland, _callback), 1},
+	{(uint16_t)offsetof(Farmland, _pixels), 0},
+	{(uint16_t)offsetof(Farmland, _flashPoint), 0},
+	{(uint16_t)offsetof(Farmland, _flashRect), 0},
+	{(uint16_t)offsetof(Farmland, _flashRect2), 0},
+	{(uint16_t)offsetof(Farmland, _flashPointZero), 0},
+	{(uint16_t)offsetof(Farmland, _colorTransform), 0},
+	{(uint16_t)offsetof(Farmland, _matrix), 0},
+};
 const As3Class Farmland_class = {
 	"Farmland", &FlxSprite_class, NULL,
 	.gvt = &Farmland_gvt,
+	.gcRefs = Farmland_gcRefs,
+	.gcRefCount = 25,
 };
 
 Farmland *Farmland_new(int32_t X, int32_t Y)
 {
 	if (!Farmland_inited)
 		Farmland_static_init();
-	Farmland *self = as3_alloc_obj(sizeof *self);
+	Farmland *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Farmland_class;
 	self->x = NAN;
 	self->y = NAN;

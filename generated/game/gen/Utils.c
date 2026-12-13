@@ -23,13 +23,15 @@ As3List *Utils_ROMAN_LETTERS;
 
 const As3Class Utils_class = {
 	"Utils", NULL, (void *(*)(void))Utils_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Utils *Utils_new(void)
 {
 	if (!Utils_inited)
 		Utils_static_init();
-	Utils *self = as3_alloc_obj(sizeof *self);
+	Utils *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Utils_class;
 	Utils_ctor(self);
 	return self;

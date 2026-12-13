@@ -7,11 +7,13 @@ uint32_t ObjectEncoding_DEFAULT = 3;
 
 const As3Class ObjectEncoding_class = {
 	"ObjectEncoding", NULL, (void *(*)(void))ObjectEncoding_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 ObjectEncoding *ObjectEncoding_new(void)
 {
-	ObjectEncoding *self = as3_alloc_obj(sizeof *self);
+	ObjectEncoding *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ObjectEncoding_class;
 	ObjectEncoding_fields((ObjectEncoding *)self);
 	ObjectEncoding_ctor(self);

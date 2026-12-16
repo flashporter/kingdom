@@ -172,9 +172,11 @@ void PlayState_ctor(PlayState *self, const char *progress)
 /* === INITIALIZATION ==// */
 void PlayState_create(PlayState *self)
 {
+	FlxCamera *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	AS3_NN(FlxCamera *, FlxG_camera)->bgColor = 0xFFafb4c2u;
-	AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, FlxG_camera), AS3_NN(FlxCamera *, FlxG_camera)->bounds, FlxRect_new(0, 0, PlayState_GAME_WIDTH, 196));
+	_t1 = FlxG_camera, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, _t1), AS3_NN(FlxCamera *, _t1)->bounds, FlxRect_new(0, 0, PlayState_GAME_WIDTH, 196));
 	AS3_NN(FlxRect *, FlxG_worldBounds)->width = PlayState_GAME_WIDTH;
 	AS3_NN(FlxRect *, FlxG_worldBounds)->height = 300;
 	/*FlxG.framerate = 30;*/
@@ -210,7 +212,7 @@ void PlayState_create(PlayState *self)
 	/* Set up weathercontrols */
 	if (PlayState_WEATHERCONTROLS) {
 		AS3_STORE_FIELD(FlxInputText *, self, self->weatherInput, FlxInputText_new(10, 10, 400, 32, "", 0, NULL, 16, NULL));
-		AS3_NN(FlxPoint *, AS3_NN(FlxInputText *, self->weatherInput)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxInputText *, self->weatherInput)->scrollFactor)->y = 0);
+		_t2 = AS3_NN(FlxInputText *, self->weatherInput)->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxInputText *, self->weatherInput)->scrollFactor)->y = 0);
 		FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->weatherInput);
 		/* var setWeatherButton:FlxButton = new FlxButton(10,30,"SET", setWeatherFromInput); */
 		/* setWeatherButton.scrollFactor.x = setWeatherButton.scrollFactor.y = 0; */
@@ -232,7 +234,7 @@ void PlayState_setWeatherFromInput(PlayState *self)
 	AS3_SELF(self);
 	txt = TextField_get_text(FlxInputText_get_textField(self->weatherInput));
 	TextField_set_text(FlxInputText_get_textField(self->weatherInput), "");
-	object = ((JSON_inited ? (void)0 : JSON_static_init()), JSON_parse(txt, any_obj(NULL)));
+	object = JSON_parse(txt, any_obj(NULL));
 	AS3_STORE_WB(InteractiveObject *, AS3_NN(Stage *, FlxG_get_stage())->focus, (InteractiveObject *)FlxInputText_get_textField(self->weatherInput));
 	w = any_obj(Dict_of(12, "sky", any_num(0), "horizon", any_num(0), "haze", any_num(0), "darknessColor", any_num(0), "darkness", any_num(0), "contrast", any_num((-0.0)), "saturation", any_num(0), "ambient", any_num(0), "wind", any_num(0), "fog", any_num(0), "timeOfDay", any_num(0), "sunTint", any_num(0)));
 	for (_l1 = any_keys(w), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
@@ -244,7 +246,7 @@ void PlayState_setWeatherFromInput(PlayState *self)
 				FlxG_log(any_str(AS3_CAT(k, ": ", as3_num_toString(col, 16))));
 				dyn_index_set_in(&PlayState_class, w, any_str(k), any_num(col));
 			} else {
-				f = as3_str_num(any_to_str(dyn_index_in(&PlayState_class, object, any_str(k))));
+				f = as3_parseFloat(any_to_str(dyn_index_in(&PlayState_class, object, any_str(k))));
 				dyn_index_set_in(&PlayState_class, w, any_str(k), any_num(f));
 				FlxG_log(any_str(AS3_CAT(k, ": ", as3_num_str(f))));
 			}
@@ -278,12 +280,16 @@ void PlayState_buildLevel(PlayState *self, const void *levelXML)
 	int32_t t = 0;
 	FlxSprite *collider = NULL;
 	Wall *w = NULL;
+	Any _t1;
+	Any _t2;
+	FlxPoint *_t3;
+	FlxPoint *_t4;
 	AS3_SELF(self);
 	/* Load XML */
 	oel = Xml_new(as3_newv(levelXML, 0, NULL));
 	/* Variables */
-	backdropFarGraphic = any_to_classref(dyn_index_in(&PlayState_class, any_obj(self), any_str(Xml_attr(oel, "backdropFarImg"))));
-	backdropCloseGraphic = any_to_classref(dyn_index_in(&PlayState_class, any_obj(self), any_str(Xml_attr(oel, "backdropCloseImg"))));
+	backdropFarGraphic = ((_t1 = dyn_index_in(&PlayState_class, any_obj(self), any_str(Xml_attr(oel, "backdropFarImg")))), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL);
+	backdropCloseGraphic = ((_t2 = dyn_index_in(&PlayState_class, any_obj(self), any_str(Xml_attr(oel, "backdropCloseImg")))), _t2.tag == ANY_T_CLASS ? any_to_classref(_t2) : NULL);
 	waterHeight = AS3_INT(as3_str_num(Xml_attr(oel, "waterHeight")));
 	AS3_STORE_FIELD(FlxSprite *, self, self->darkness, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), FlxG_width, FlxG_height, 0x88000000u, false, NULL));
 	/* Basic setup */
@@ -315,7 +321,7 @@ void PlayState_buildLevel(PlayState *self, const void *levelXML)
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->props, FlxGroup_new(0))));
 	/* Effects */
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxGroup *, self, self->lights, FlxGroup_new(0))));
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->darkness)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->darkness)->scrollFactor)->y = 0);
+	_t3 = AS3_NN(FlxSprite *, self->darkness)->scrollFactor, AS3_NN(FlxPoint *, _t3)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->darkness)->scrollFactor)->y = 0);
 	AS3_STORE_WB(const char *, AS3_NN(FlxSprite *, self->darkness)->blend, "multiply");
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->darkness);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxText *, self, self->text, FlxText_new(10, 138, FlxG_width, "TEXT", true))));
@@ -335,7 +341,7 @@ void PlayState_buildLevel(PlayState *self, const void *levelXML)
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(Coinsack *, self, self->sack, Coinsack_new(270, 2))));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(Fog *, self, self->fog, Fog_new(self->weather))));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)(AS3_STORE_FIELD(FlxSprite *, self, self->noise, FlxSprite_new(0, 0, NULL))));
-	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->noise)->scrollFactor)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->noise)->scrollFactor)->y = 0);
+	_t4 = AS3_NN(FlxSprite *, self->noise)->scrollFactor, AS3_NN(FlxPoint *, _t4)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->noise)->scrollFactor)->y = 0);
 	FlxSprite_makeGraphic((FlxSprite *)self->noise, FlxG_width, FlxG_height, 0xFFFF00FFu, false, NULL);
 	BitmapData_noise((BitmapData *)(FlxSprite_get_pixels(self->noise)), 0, 0, 255, 7, true);
 	FlxSprite_set_alpha(self->noise, 0.015);
@@ -350,7 +356,7 @@ void PlayState_buildLevel(PlayState *self, const void *levelXML)
 	if (!any_eq(any_obj(Xml_child(oel, "ground")), ANY_UNDEF)) {
 		tileWidth = AS3_UINT(as3_str_num(Xml_attr(Xml_childAt(oel, "ground", 0), "tileWidth")));
 		tileHeight = AS3_UINT(as3_str_num(Xml_attr(Xml_childAt(oel, "ground", 0), "tileHeight")));
-		mapData = List_toString(AS3_NN(As3List *, Xml_child(oel, "ground")));
+		mapData = XmlList_toString(AS3_NN(As3List *, Xml_child(oel, "ground")));
 		FlxTilemap_loadMap((FlxTilemap *)self->floor_, mapData, PlayState_TilesImg, tileWidth, tileHeight, FlxTilemap_OFF, 0, 1, 1);
 	}
 	AS3_STORE_FIELD(As3List *, self, self->grassTiles, List_new());
@@ -412,6 +418,7 @@ void PlayState_buildObjects(PlayState *self, As3List *volatile nodes, FlxGroup *
 	const void *volatile simpleGraphic = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _t3;
 	AS3_SELF(self);
 	for (_l1 = nodes, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
@@ -423,7 +430,7 @@ void PlayState_buildObjects(PlayState *self, As3List *volatile nodes, FlxGroup *
 			bool _try2_pass = false;
 			as3_try_enter(&_try2);
 			if (setjmp(_try2.jb) == 0) {
-				classRef = (const void *)as3_getDefinitionByName(objType);
+				classRef = ((_t3 = any_classref(as3_getDefinitionByName(objType))), _t3.tag == ANY_T_CLASS ? any_to_classref(_t3) : NULL);
 				obj = AS3_ANY_TO(FlxSprite *, as3_newv(classRef, 2, (Any[]){any_str(Xml_attr(node, "x")), any_str(Xml_attr(node, "y"))}), &FlxSprite_class);
 				as3_try_leave();
 			}
@@ -452,6 +459,8 @@ void PlayState_update(PlayState *self)
 	Citizen *c = NULL;
 	Citizen *h = NULL;
 	int32_t _t1;
+	FlxText *_t2;
+	Number _t3;
 	AS3_SELF(self);
 	/* Collisions */
 	if (as3_str_truthy(self->restoreProgress)) {
@@ -522,7 +531,7 @@ void PlayState_update(PlayState *self)
 	if (self->textTimeout <= 0) {
 		PlayState_showText((PlayState *)self, NULL);
 	} else {
-		FlxSprite_set_alpha((FlxSprite *)self->text, Math_min(PlayState_TEXT_MAX_ALPHA, self->textTimeout));
+		_t2 = self->text, FlxSprite_set_alpha((FlxSprite *)_t2, (_t3 = Math_min(PlayState_TEXT_MAX_ALPHA, self->textTimeout)));
 		self->textTimeout -= FlxG_elapsed;
 	}
 	if (AS3_NN(FlxText *, self->centerText)->visible && (FlxSprite_get_alpha((FlxSprite *)self->centerText) < 0.001)) {
@@ -801,6 +810,7 @@ void PlayState_nextPhase(PlayState *self)
 	As3List *currentPhase = NULL;
 	int32_t p = 0;
 	Number weatherTweenTime = NAN;
+	PlayState *_t1;
 	AS3_SELF(self);
 	if (self->phasesPaused) {
 		return;
@@ -831,7 +841,7 @@ void PlayState_nextPhase(PlayState *self)
 		if (self->music != NULL) {
 			FlxSound_stop((FlxSound *)self->music);
 		}
-		AS3_STORE_FIELD(FlxSound *, self, self->music, FlxG_play(any_to_classref(List_get(currentPhase, 4)), 1.0, false, true));
+		_t1 = self, AS3_STORE_FIELD(FlxSound *, AS3_NN(PlayState *, _t1), AS3_NN(PlayState *, _t1)->music, FlxG_play(any_to_classref(List_get(currentPhase, 4)), 1.0, false, true));
 		FlxG_log(any_str(AS3_CAT("Playing ", any_to_str(List_get(currentPhase, 4)))));
 	}
 }
@@ -922,7 +932,7 @@ void PlayState_saveProgress(PlayState *self)
 	numCitizens = LIST(any_num(0), any_num(0), any_num(0), any_num(0));
 	for (i = 0; i < AS3_NN(FlxGroup *, self->characters)->length; i++) {
 		if (!any_is_null(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)) && any_to_bool((dyn_get_site(&_dx4, &PlayState_class, List_get(AS3_NN(FlxGroup *, self->characters)->members, i), "alive")))) {
-			_t1 = any_to_num(List_get(numCitizens, AS3_NN(Citizen *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)), Citizen)))->occupation)), List_set(numCitizens, AS3_NN(Citizen *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)), Citizen)))->occupation, any_add(List_get(numCitizens, AS3_NN(Citizen *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)), Citizen)))->occupation), any_num(1))), _t1;
+			_t1 = any_to_num(List_get(numCitizens, AS3_NN(Citizen *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)), Citizen)))->occupation)), List_set(numCitizens, AS3_NN(Citizen *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)), Citizen)))->occupation, any_num(((+(any_to_num(List_get(numCitizens, AS3_NN(Citizen *, (AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->characters)->members, i)), Citizen)))->occupation)))) + 1))), _t1;
 		}
 	}
 	_t2 = numCitizens, _t3 = Citizen_HUNTER, _t4 = any_add(List_get(numCitizens, Citizen_HUNTER), any_num(Math_max(0, FlxGroup_countLiving((FlxGroup *)self->archers)))), List_set(_t2, _t3, _t4);
@@ -968,17 +978,17 @@ void PlayState_setProgress(PlayState *self, const char *s)
 	PlayState_progressAll((PlayState *)self);
 	FlxG_flash(0xFFFFFFFFu, 3, any_obj(NULL), false);
 	FlxG_log(any_str(AS3_CAT("Skip to ", s)));
-	newDay = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("D(\\d+)"), ""))), 1))));
-	ph = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("A(\\d+)"), ""))), 1))));
-	playerX = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("X(\\d+)"), ""))), 1))));
-	numBeggars = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("B(\\d+)"), ""))), 1))));
-	numPoor = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("P(\\d+)"), ""))), 1))));
-	numFarmers = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("F(\\d+)"), ""))), 1))));
-	numHunters = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("H(\\d+)"), ""))), 1))));
-	wallStages = ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("W(\\d)(\\d)(\\d)(\\d)(\\d)(\\d)"), "")));
-	castleStage = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("C(\\d)"), ""))), 1))));
-	shopSupply = ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("S(\\d)(\\d)"), "")));
-	gold = AS3_INT(parseInt(any_to_str(List_get(((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringMatch(s, RegExp_new(any_str("G(\\d)"), ""))), 1))));
+	newDay = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("D(\\d+)"), any_str(""))), 1))));
+	ph = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("A(\\d+)"), any_str(""))), 1))));
+	playerX = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("X(\\d+)"), any_str(""))), 1))));
+	numBeggars = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("B(\\d+)"), any_str(""))), 1))));
+	numPoor = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("P(\\d+)"), any_str(""))), 1))));
+	numFarmers = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("F(\\d+)"), any_str(""))), 1))));
+	numHunters = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("H(\\d+)"), any_str(""))), 1))));
+	wallStages = RegExp_stringMatch(s, RegExp_new(any_str("W(\\d)(\\d)(\\d)(\\d)(\\d)(\\d)"), any_str("")));
+	castleStage = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("C(\\d)"), any_str(""))), 1))));
+	shopSupply = RegExp_stringMatch(s, RegExp_new(any_str("S(\\d)(\\d)"), any_str("")));
+	gold = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("G(\\d)"), any_str(""))), 1))));
 	while (FlxGroup_countLiving((FlxGroup *)self->beggars) < numBeggars) {
 		FlxGroup_add((FlxGroup *)self->beggars, (FlxBasic *)Citizen_new(AS3_INT(((Number)((self->kingdomRight + self->kingdomLeft)) / 2)), 0));
 	}
@@ -1126,12 +1136,14 @@ void PlayState_showCoins(PlayState *self)
 
 void PlayState_showText(PlayState *self, const char *t)
 {
+	FlxText *_t1;
+	Any _t2;
 	AS3_SELF(self);
 	if (t != NULL) {
 		AS3_STORE_FIELD(As3List *, self, self->textQueue, List_concat(AS3_NN(As3List *, self->textQueue), any_obj(as3_str_split(AS3_NN(const char *, t), "\n", 0x7fffffff))));
 	}
 	if (((int64_t)(AS3_NN(As3List *, self->textQueue)->length) > (int64_t)0) && (self->textTimeout <= 0)) {
-		FlxText_set_text(self->text, any_coerce_str(List_shift(AS3_NN(As3List *, self->textQueue))));
+		_t1 = self->text, FlxText_set_text(_t1, any_coerce_str((_t2 = List_shift(AS3_NN(As3List *, self->textQueue)))));
 		AS3_NN(FlxText *, self->text)->visible = true;
 		self->textTimeout = Math_max(PlayState_TEXT_MIN_TIME, (PlayState_TEXT_READ_SPEED * as3_strlen(AS3_NN(const char *, FlxText_get_text(self->text)))));
 	}

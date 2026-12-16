@@ -115,6 +115,9 @@ void MochiScores_setBoardID(const char *boardID)
 void MochiScores_showLeaderboard(Any options)
 {
 	Number n = NAN;
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
 	MochiScores_showLeaderboard_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
 	if (!any_is_null(options)) {
@@ -139,13 +142,13 @@ void MochiScores_showLeaderboard(Any options)
 			}
 			n = any_to_num(dyn_get_site(&_dx25, &MochiScores_class, options, "score"));
 			/* check if score is a numeric value */
-			if (isnan(n)) {
-				As3_traceOn ? as3_trace(AS3_CAT("ERROR: Submitted score '", any_to_str(dyn_get_site(&_dx26, &MochiScores_class, options, "score")), "' will be rejected, score is 'Not a Number'")) : (void)0;
+			if (isnan((Number)n)) {
+				_t1 = AS3_CAT("ERROR: Submitted score '", any_to_str(dyn_get_site(&_dx26, &MochiScores_class, options, "score")), "' will be rejected, score is 'Not a Number'"), (As3_traceOn ? as3_trace(_t1) : (void)0);
 			} else if ((n == (-INFINITY)) || (n == INFINITY)) {
-				As3_traceOn ? as3_trace(AS3_CAT("ERROR: Submitted score '", any_to_str(dyn_get_site(&_dx27, &MochiScores_class, options, "score")), "' will be rejected, score is an infinite")) : (void)0;
+				_t2 = AS3_CAT("ERROR: Submitted score '", any_to_str(dyn_get_site(&_dx27, &MochiScores_class, options, "score")), "' will be rejected, score is an infinite"), (As3_traceOn ? as3_trace(_t2) : (void)0);
 			} else {
 				if (as3_floor(n) != n) {
-					As3_traceOn ? as3_trace(AS3_CAT("WARNING: Submitted score '", any_to_str(dyn_get_site(&_dx28, &MochiScores_class, options, "score")), "' will be truncated")) : (void)0;
+					_t3 = AS3_CAT("WARNING: Submitted score '", any_to_str(dyn_get_site(&_dx28, &MochiScores_class, options, "score")), "' will be truncated"), (As3_traceOn ? as3_trace(_t3) : (void)0);
 				}
 				dyn_set_site(&_dx29, &MochiScores_class, options, "score", any_num(n));
 			}
@@ -217,15 +220,18 @@ void MochiScores_getPlayerInfo(Any callbackObj, Any callbackMethod)
  */
 void MochiScores_submit(Number score, const char *name, Any callbackObj, Any callbackMethod)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
 	score = score;
 	/* check if score is a numeric value */
-	if (isnan(score)) {
-		As3_traceOn ? as3_trace(AS3_CAT("ERROR: Submitted score '", as3_num_str(score), "' will be rejected, score is 'Not a Number'")) : (void)0;
+	if (isnan((Number)score)) {
+		_t1 = AS3_CAT("ERROR: Submitted score '", as3_num_str(score), "' will be rejected, score is 'Not a Number'"), (As3_traceOn ? as3_trace(_t1) : (void)0);
 	} else if ((score == (-INFINITY)) || (score == INFINITY)) {
-		As3_traceOn ? as3_trace(AS3_CAT("ERROR: Submitted score '", as3_num_str(score), "' will be rejected, score is an infinite")) : (void)0;
+		_t2 = AS3_CAT("ERROR: Submitted score '", as3_num_str(score), "' will be rejected, score is an infinite"), (As3_traceOn ? as3_trace(_t2) : (void)0);
 	} else {
 		if (as3_floor(score) != score) {
-			As3_traceOn ? as3_trace(AS3_CAT("WARNING: Submitted score '", as3_num_str(score), "' will be truncated")) : (void)0;
+			_t3 = AS3_CAT("WARNING: Submitted score '", as3_num_str(score), "' will be truncated"), (As3_traceOn ? as3_trace(_t3) : (void)0);
 		}
 		score = score;
 	}

@@ -120,8 +120,9 @@ void MochiUserData_request(MochiUserData *self, const char *volatile _operation,
 	const char *volatile api_token = NULL;
 	URLVariables *volatile args = NULL;
 	URLRequest *volatile req = NULL;
-	Any _t1;
-	const char *_t3;
+	URLRequest *_t1;
+	Any _t2;
+	const char *_t4;
 	AS3_SELF(self);
 	AS3_STORE_FIELD(const char *, self, self->operation, _operation);
 	api_url = ((MochiSocial_inited ? (void)0 : MochiSocial_static_init()), MochiSocial_getAPIURL());
@@ -137,29 +138,29 @@ void MochiUserData_request(MochiUserData *self, const char *volatile _operation,
 	req = URLRequest_new(AS3_CAT(((MochiSocial_inited ? (void)0 : MochiSocial_static_init()), MochiSocial_getAPIURL()), "/", "MochiUserData?", URLVariables_toString((URLVariables *)args)));
 	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, req), AS3_NN(URLRequest *, req)->method, URLRequestMethod_POST);
 	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, req), AS3_NN(URLRequest *, req)->contentType, "application/x-mochi-userdata");
-	AS3_STORE_FIELD(As3List *, AS3_NN(URLRequest *, req), AS3_NN(URLRequest *, req)->requestHeaders, (_t1 = any_obj(URLRequestHeader_new("x-mochi-services-version", ((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_getVersion()))), LIST(_t1, any_obj(URLRequestHeader_new("x-mochi-api-token", api_token)))));
+	_t1 = req, AS3_STORE_FIELD(As3List *, AS3_NN(URLRequest *, _t1), AS3_NN(URLRequest *, _t1)->requestHeaders, (_t2 = any_obj(URLRequestHeader_new("x-mochi-services-version", ((MochiServices_inited ? (void)0 : MochiServices_static_init()), MochiServices_getVersion()))), LIST(_t2, any_obj(URLRequestHeader_new("x-mochi-api-token", api_token)))));
 	AS3_STORE_WB_ANY(AS3_NN(URLRequest *, req)->data, any_obj(_data));
 	AS3_STORE_WB(const char *, AS3_NN(URLLoader *, self->_loader)->dataFormat, URLLoaderDataFormat_BINARY);
 	V_EventDispatcher_addEventListener(self->_loader, Event_COMPLETE, any_fn(self, (void *)MochiUserData_completeHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_loader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)MochiUserData_errorHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_loader, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)MochiUserData_securityErrorHandler), false, 0, false);
 	{
-		As3Try _try2;
-		bool _try2_pass = false;
-		as3_try_enter(&_try2);
-		if (setjmp(_try2.jb) == 0) {
+		As3Try _try3;
+		bool _try3_pass = false;
+		as3_try_enter(&_try3);
+		if (setjmp(_try3.jb) == 0) {
 			URLLoader_load((URLLoader *)self->_loader, req);
 			as3_try_leave();
 		}
-		else if (as3_is(any_to_inst(_try2.error), &SecurityError_class)) {
-			SecurityError *e = AS3_ANY_TO(SecurityError *, _try2.error, &SecurityError_class);
+		else if (as3_is(any_to_inst(_try3.error), &SecurityError_class)) {
+			SecurityError *e = AS3_ANY_TO(SecurityError *, _try3.error, &SecurityError_class);
 			(void)e;
-			MochiUserData_errorHandler((MochiUserData *)self, (_t3 = IOErrorEvent_IO_ERROR, IOErrorEvent_new(_t3, false, false, AS3_CAT("security error: ", Error_toString((Error *)e)), 0)));
+			MochiUserData_errorHandler((MochiUserData *)self, (_t4 = IOErrorEvent_IO_ERROR, IOErrorEvent_new(_t4, false, false, AS3_CAT("security error: ", Error_toString((Error *)e)), 0)));
 		}
 		else
-			_try2_pass = true; /* no catch for this error: on to the next try, after finally */
-		if (_try2_pass)
-			as3_throw(_try2.error);
+			_try3_pass = true; /* no catch for this error: on to the next try, after finally */
+		if (_try3_pass)
+			as3_throw(_try3.error);
 	}
 }
 
@@ -291,13 +292,14 @@ void MochiUserData_put(const char *key, Any obj, Any callback)
 void MochiUserData_onDataGet(MochiUserData *self, Any obj)
 {
 	As3Bytes *arr = NULL;
+	MochiUserData *_t1;
 	AS3_SELF(self);
 	if (dyn_bool_site(&_dx4, &MochiUserData_class, obj, "error")) {
 		self->isError = dyn_bool_site(&_dx5, &MochiUserData_class, obj, "error");
 		AS3_STORE_FIELD(const char *, self, self->errorCode, any_coerce_str(dyn_get_site(&_dx6, &MochiUserData_class, obj, "errorCode")));
 	} else {
 		arr = MochiUserData_base64decode((MochiUserData *)self, any_coerce_str(dyn_get_site(&_dx7, &MochiUserData_class, obj, "data")));
-		AS3_STORE_WB_ANY(self->data, MochiUserData_deserialize((MochiUserData *)self, arr));
+		_t1 = self, AS3_STORE_WB_ANY(AS3_NN(MochiUserData *, _t1)->data, MochiUserData_deserialize((MochiUserData *)self, arr));
 	}
 	if (!any_is_null(self->callback)) {
 		MochiUserData_performCallback((MochiUserData *)self);

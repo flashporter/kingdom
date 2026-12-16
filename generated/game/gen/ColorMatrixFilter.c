@@ -43,9 +43,13 @@ void ColorMatrixFilter_set_matrix(ColorMatrixFilter *self, As3List *value)
 {
 	int32_t i = 0;
 	AS3_SELF(self);
+	if (value == NULL) {
+		AS3_STORE_FIELD(As3List *, self, self->_matrix, LIST(any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0)));
+		return;
+	}
 	AS3_STORE_FIELD(As3List *, self, self->_matrix, List_new());
 	for (i = 0; i < 20; i++) {
-		List_push(AS3_NN(As3List *, self->_matrix), any_num((((value != NULL) && ((int64_t)i < (int64_t)(AS3_NN(As3List *, value)->length))) ? any_to_num(List_get(value, i)) : 0)));
+		List_push(AS3_NN(As3List *, self->_matrix), any_num((((int64_t)i < (int64_t)(AS3_NN(As3List *, value)->length)) ? any_to_num(List_get(value, i)) : 0)));
 	}
 }
 

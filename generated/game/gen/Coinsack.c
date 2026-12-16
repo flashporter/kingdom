@@ -88,9 +88,10 @@ Coinsack *Coinsack_new(Number X, Number Y)
 
 void Coinsack_ctor(Coinsack *self, Number X, Number Y)
 {
+	FlxPoint *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, X, Y, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, Coinsack_Img, true, false, 16, 16, false);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
+	_t1 = self->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0);
 	FlxSprite_addAnimation((FlxSprite *)self, "blink", LIST(any_num(8), any_num(0), any_num(8), any_num(0), any_num(8), any_num(0), any_num(8), any_num(0), any_num(8), any_num(0)), 5, false);
 }
 

@@ -133,10 +133,11 @@ void Light_draw(Light *self)
 
 void Light_dim(Light *self, const char *animName, uint32_t frameNumber, uint32_t frameIndex)
 {
-	Number _t1;
+	FlxSprite *_t1;
+	Number _t2;
 	AS3_SELF(self);
 	if (self->burning) {
-		FlxSprite_set_alpha(self->beam, (_t1 = FlxSprite_get_alpha(self->beam), (_t1 + ((FlxG_random() * 0.15) - 0.075))));
+		_t1 = self->beam, FlxSprite_set_alpha(_t1, (_t2 = FlxSprite_get_alpha(self->beam), (_t2 + ((FlxG_random() * 0.15) - 0.075))));
 		if (FlxSprite_get_alpha(self->beam) < 0.3) {
 			FlxSprite_set_alpha(self->beam, (FlxSprite_get_alpha(self->beam) + 0.01));
 		}

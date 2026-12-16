@@ -26,7 +26,7 @@ As3Bytes *pkgfn_domain_call(void)
 	if (any_is_null(memory)) {
 		as3_throw(any_obj(RangeError_new("Error #1506: the supplied index is out of bounds: domainMemory is not set.", 0)));
 	}
-	return ((As3Bytes *)any_to_obj(memory));
+	return (As3Bytes *)as3_as(any_to_inst(memory), &As3Bytes_class);
 	return NULL;
 }
 

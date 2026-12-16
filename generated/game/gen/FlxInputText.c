@@ -106,7 +106,7 @@ FlxInputText *FlxInputText_new(Number X, Number Y, uint32_t Width, uint32_t Heig
 void FlxInputText_ctor(FlxInputText *self, Number X, Number Y, uint32_t Width, uint32_t Height, const char *Text, uint32_t Color, const char *Font, uint32_t Size, const char *Justification)
 {
 	self->filterMode = FlxInputText_NO_FILTER;
-	AS3_STORE_FIELD(RegExp *, self, self->customFilterPattern, RegExp_new(any_str("[]*"), "g"));
+	AS3_STORE_FIELD(RegExp *, self, self->customFilterPattern, RegExp_new(any_str("[]*"), any_str("g")));
 	/* super(X, Y, Width, Height, Text, Color, Font, Size, Justification, Angle); */
 	SUPER(FlxText_ctor((FlxText *)self, X, Y, Width, Text, true));
 	FlxText_setFormat((FlxText *)self, Font, (Number)(Size), AS3_UINT(0xffffff), NULL, 0);
@@ -152,24 +152,28 @@ void FlxInputText_destroy(FlxInputText *self)
 void FlxInputText_onTextChange(FlxInputText *self, Event *event)
 {
 	RegExp *pattern = NULL;
-	int _s1;
-	uint32_t _t2;
+	TextField *_t1;
+	const char *_t2;
+	int _s3;
+	uint32_t _t4;
+	TextField *_t5;
+	const char *_t6;
 	AS3_SELF(self);
 	if (self->forceUpperCase) {
-		TextField_set_text(self->_textField, as3_str_toUpperCase(AS3_NN(const char *, TextField_get_text(self->_textField))));
+		_t1 = self->_textField, TextField_set_text(_t1, (_t2 = as3_str_toUpperCase(AS3_NN(const char *, TextField_get_text(self->_textField)))));
 	}
 	if (self->filterMode != FlxInputText_NO_FILTER) {
-		_t2 = self->filterMode;
-		_s1 = (_t2 == FlxInputText_ONLY_ALPHA) ? 0 : (_t2 == FlxInputText_ONLY_NUMERIC) ? 1 : (_t2 == FlxInputText_ONLY_ALPHANUMERIC) ? 2 : (_t2 == FlxInputText_CUSTOM_FILTER) ? 3 : 4;
-		switch (_s1) {
+		_t4 = self->filterMode;
+		_s3 = (_t4 == FlxInputText_ONLY_ALPHA) ? 0 : (_t4 == FlxInputText_ONLY_NUMERIC) ? 1 : (_t4 == FlxInputText_ONLY_ALPHANUMERIC) ? 2 : (_t4 == FlxInputText_CUSTOM_FILTER) ? 3 : 4;
+		switch (_s3) {
 		case 0:
-			pattern = RegExp_new(any_str("[^a-zA-Z]*"), "g");
+			pattern = RegExp_new(any_str("[^a-zA-Z]*"), any_str("g"));
 			break;
 		case 1:
-			pattern = RegExp_new(any_str("[^0-9]*"), "g");
+			pattern = RegExp_new(any_str("[^0-9]*"), any_str("g"));
 			break;
 		case 2:
-			pattern = RegExp_new(any_str("[^a-zA-Z0-9]*"), "g");
+			pattern = RegExp_new(any_str("[^a-zA-Z0-9]*"), any_str("g"));
 			break;
 		case 3:
 			pattern = self->customFilterPattern;
@@ -178,7 +182,7 @@ void FlxInputText_onTextChange(FlxInputText *self, Event *event)
 			as3_throw(any_obj(Error_new(AS3_CAT("FlxInputText: Unknown filterMode (", as3_num_str(self->filterMode), ")"), 0)));
 			;
 		}
-		TextField_set_text(self->_textField, ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringReplace(TextField_get_text(self->_textField), pattern, any_str(""))));
+		_t5 = self->_textField, TextField_set_text(_t5, (_t6 = RegExp_stringReplace(TextField_get_text(self->_textField), pattern, any_str(""))));
 	}
 }
 

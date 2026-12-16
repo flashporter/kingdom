@@ -7,8 +7,6 @@ static As3DynSite _dx3; /* a dynamic access's site */
 static As3DynSite _dx4; /* a dynamic access's site */
 static As3DynSite _dx5; /* a dynamic access's site */
 
-As3List *JSON_open;
-
 const As3Class JSON_class = {
 	"JSON", NULL, (void *(*)(void))JSON_new,
 	.gcRefs = as3_gc_no_refs,
@@ -17,8 +15,6 @@ const As3Class JSON_class = {
 
 JSON *JSON_new(void)
 {
-	if (!JSON_inited)
-		JSON_static_init();
 	JSON *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JSON_class;
 	JSON_fields((JSON *)self);
@@ -84,9 +80,7 @@ const char *JSON_stringify(Any value, Any replacer, Any space)
 	} else if (any_is_str(space)) {
 		indent = as3_str_substr(AS3_NN(const char *, any_String(space)), 0, 10);
 	}
-	JSON_open = List_new();
-	/* (an error thrown inside the last call left its objects there) */
-	out = JSON_write(value, (as3_is(any_to_inst(replacer), &As3Closure_class) ? replacer : any_obj(NULL)), ((As3List *)any_to_obj((as3_is(any_to_inst(replacer), &As3List_class) ? replacer : any_obj(NULL)))), indent, "", any_obj(Dict_of(1, "", value)), "");
+	out = JSON_write(value, (as3_is(any_to_inst(replacer), &As3Closure_class) ? replacer : any_obj(NULL)), ((As3List *)any_to_obj((as3_is(any_to_inst(replacer), &As3List_class) ? replacer : any_obj(NULL)))), indent, "", any_obj(Dict_of(1, "", value)), "", List_new());
 	return any_coerce_str((any_strict_eq(out, ANY_UNDEF) ? any_obj(NULL) : out));
 	return NULL;
 }
@@ -130,7 +124,7 @@ const char *JSON_quote(const char *s)
 	return NULL;
 }
 
-Any JSON_write(Any value, Any fn, As3List *keys, const char *indent, const char *gap, Any holder, const char *key)
+Any JSON_write(Any value, Any fn, As3List *keys, const char *indent, const char *gap, Any holder, const char *key, As3List *seen)
 {
 	Any text = ANY_UNDEF;
 	if (((!any_is_null(value) && as3_streq(any_typeof(value), "object")) && dyn_has_in(AS3_SCOPE_PUBLIC, value, any_str("toJSON"))) && as3_is(any_to_inst(dyn_get_site(&_dx2, &JSON_class, value, "toJSON")), &As3Closure_class)) {
@@ -149,30 +143,34 @@ Any JSON_write(Any value, Any fn, As3List *keys, const char *indent, const char 
 		return any_str((any_to_bool(value) ? "true" : "false"));
 	}
 	if (any_is_num(value)) {
-		return any_str((isfinite(any_to_num(value)) ? any_String(value) : "null"));
+		return any_str((isfinite((Number)(any_to_num(value))) ? any_String(value) : "null"));
 	}
 	if (any_is_str(value)) {
 		return any_str(JSON_quote(any_coerce_str(value)));
 	}
 	/* an object inside itself: TypeError #1129 (it recursed until the stack overflowed: audit, */
 	/* T_AuditLib) */
-	if (List_indexOf(AS3_NN(As3List *, JSON_open), value) >= 0) {
+	if (List_indexOf(AS3_NN(As3List *, seen), value) >= 0) {
 		as3_throw(any_obj(TypeError_new("Error #1129: Cyclic structure cannot be converted to JSON string.", 1129)));
 	}
-	List_push(AS3_NN(As3List *, JSON_open), value);
-	text = JSON_writeObject(value, fn, keys, indent, gap);
-	List_pop(AS3_NN(As3List *, JSON_open));
+	List_push(AS3_NN(As3List *, seen), value);
+	text = JSON_writeObject(value, fn, keys, indent, gap, seen);
+	List_pop(AS3_NN(As3List *, seen));
 	return text;
 	return ANY_UNDEF;
 }
 
-Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const char *gap)
+Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const char *gap, As3List *seen)
 {
 	const char *inner = NULL;
 	As3List *parts = NULL;
 	int32_t i = 0;
 	Any item = ANY_UNDEF;
 	As3List *names = NULL;
+	const char *className = NULL;
+	As3Xml *type = NULL;
+	As3Xml *f = NULL;
+	As3Xml *g = NULL;
 	const char *k = NULL;
 	Any v = ANY_UNDEF;
 	Any _t1;
@@ -181,13 +179,18 @@ Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const
 	const char *_t4;
 	const char *_t5;
 	Any _t6;
-	uint32_t _i7;
-	As3List *_l7;
+	const char *_t7;
+	uint32_t _i8;
+	As3List *_l8;
+	uint32_t _i9;
+	As3List *_l9;
+	uint32_t _i10;
+	As3List *_l10;
 	inner = AS3_CAT(gap, indent);
 	parts = List_new();
 	if (as3_is(any_to_inst(value), &As3List_class)) {
 		for (i = 0; i < any_to_num(dyn_get_site(&_dx5, &JSON_class, value, "length")); i++) {
-			item = (_t1 = dyn_index_in(&JSON_class, value, any_num(i)), _t2 = fn, _t3 = keys, _t4 = indent, _t5 = inner, _t6 = value, JSON_write(_t1, _t2, _t3, _t4, _t5, _t6, as3_num_str(i)));
+			item = (_t1 = dyn_index_in(&JSON_class, value, any_num(i)), _t2 = fn, _t3 = keys, _t4 = indent, _t5 = inner, _t6 = value, _t7 = as3_num_str(i), JSON_write(_t1, _t2, _t3, _t4, _t5, _t6, _t7, seen));
 			List_push(AS3_NN(As3List *, parts), (any_strict_eq(item, ANY_UNDEF) ? any_str("null") : item));
 		}
 		if ((int64_t)(AS3_NN(As3List *, parts)->length) == (int64_t)0) {
@@ -201,13 +204,38 @@ Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const
 	names = keys;
 	if (names == NULL) {
 		names = List_new();
-		for (_l7 = any_keys(value), _i7 = 0; _l7 != NULL && _i7 < _l7->length; _i7++) {
-			k = any_coerce_str(List_get(_l7, _i7));
+		/* an object of a class: its public variables (the base class's first) and getters, then its dynamic */
+		/* properties, as Flash writes them (Ruffle's json_stringify_order test; T_JsonClass). for-in alone */
+		/* gives only the dynamic properties: a game's save object came out as {} */
+		className = any_className(value);
+		/* Point and Rectangle have no reflection table here (they came out as {}): their variables, then their */
+		/* getters (T_JsonPoint) */
+		if (as3_streq(className, "flash.geom::Point") || as3_streq(className, "Point")) {
+			names = LIST(any_str("x"), any_str("y"), any_str("length"));
+		} else if (as3_streq(className, "flash.geom::Rectangle") || as3_streq(className, "Rectangle")) {
+			names = LIST(any_str("x"), any_str("y"), any_str("width"), any_str("height"), any_str("left"), any_str("right"), any_str("top"), any_str("bottom"), any_str("topLeft"), any_str("bottomRight"), any_str("size"));
+		} else if (!as3_streq(className, "Object")) {
+			type = as3_describeType(value);
+			for (_l8 = Xml_child(type, "variable"), _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
+				if (!list_has_item(_l8, _i8))
+					continue;
+				f = any_to_xml(List_get(_l8, _i8));
+				List_push(AS3_NN(As3List *, names), any_str(as3_String(Xml_attr(f, "name"))));
+			}
+			for (_l9 = Xml_child(type, "accessor"), _i9 = 0; _l9 != NULL && _i9 < _l9->length; _i9++) {
+				if (!list_has_item(_l9, _i9))
+					continue;
+				g = any_to_xml(List_get(_l9, _i9));
+				List_push(AS3_NN(As3List *, names), any_str(as3_String(Xml_attr(g, "name"))));
+			}
+		}
+		for (_l10 = any_keys(value), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+			k = any_coerce_str(List_get(_l10, _i10));
 			List_push(AS3_NN(As3List *, names), any_str(k));
 		}
 	}
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, names)->length); i++) {
-		v = JSON_write(dyn_index_in(&JSON_class, value, List_get(names, i)), fn, keys, indent, inner, value, any_coerce_str(List_get(names, i)));
+		v = JSON_write(dyn_index_in(&JSON_class, value, List_get(names, i)), fn, keys, indent, inner, value, any_coerce_str(List_get(names, i)), seen);
 		if (!any_strict_eq(v, ANY_UNDEF)) {
 			List_push(AS3_NN(As3List *, parts), any_str(AS3_CAT(JSON_quote(any_coerce_str(List_get(names, i))), ((as3_streq(indent, "") ? ":" : ": ")), any_to_str(v))));
 		}
@@ -227,11 +255,6 @@ void JSON_fields(JSON *self)
 {
 }
 
-bool JSON_inited;
 void JSON_static_init(void)
 {
-	if (JSON_inited)
-		return;
-	JSON_inited = true;
-	JSON_open = List_new();
 }

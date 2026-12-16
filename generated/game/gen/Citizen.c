@@ -161,10 +161,11 @@ Citizen *Citizen_morph(Citizen *self, int32_t occ)
 	uint32_t _t10;
 	BitmapData *_t11;
 	uint32_t _t12;
-	BitmapData *_t13;
-	uint32_t _t14;
-	BitmapData *_t15;
-	uint32_t _t16;
+	FlxPoint *_t13;
+	BitmapData *_t14;
+	uint32_t _t15;
+	BitmapData *_t16;
+	uint32_t _t17;
 	AS3_SELF(self);
 	self->action = Citizen_IDLE;
 	AS3_STORE_FIELD(As3List *, self, self->_animations, List_new());
@@ -215,7 +216,7 @@ Citizen *Citizen_morph(Citizen *self, int32_t occ)
 		FlxSprite_loadGraphic((FlxSprite *)self, Citizen_FarmerImg, true, true, 32, 32, true);
 		(Utils_inited ? (void)0 : Utils_static_init()), Utils_replaceColor(FlxSprite_get_pixels((FlxSprite *)self), Citizen_BASE_COLOR, self->myColor);
 		_t11 = FlxSprite_get_pixels((FlxSprite *)self), _t12 = Citizen_BASE_SHADE, ((Utils_inited ? (void)0 : Utils_static_init()), Utils_replaceColor(_t11, _t12, ((Utils_inited ? (void)0 : Utils_static_init()), Utils_interpolateColor(self->myColor, 0xFF000000u, 0.2))));
-		AS3_NN(FlxPoint *, self->maxVelocity)->x = (21 + (Math_random() * 3));
+		_t13 = self->maxVelocity, AS3_NN(FlxPoint *, _t13)->x = (21 + (Math_random() * 3));
 		FlxSprite_addAnimation((FlxSprite *)self, "walk", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, true);
 		FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(6), any_num(7), any_num(6), any_num(7), any_num(6), any_num(8)), 2, true);
 		FlxSprite_addAnimation((FlxSprite *)self, "shovel", LIST(any_num(8), any_num(9), any_num(10), any_num(9)), 6, true);
@@ -225,8 +226,8 @@ Citizen *Citizen_morph(Citizen *self, int32_t occ)
 		;
 	}
 	(Utils_inited ? (void)0 : Utils_static_init()), Utils_replaceColor(FlxSprite_get_pixels((FlxSprite *)self), Citizen_BASE_SKIN, self->skin);
-	_t13 = FlxSprite_get_pixels((FlxSprite *)self), _t14 = Citizen_BASE_DARK, ((Utils_inited ? (void)0 : Utils_static_init()), Utils_replaceColor(_t13, _t14, ((Utils_inited ? (void)0 : Utils_static_init()), Utils_interpolateColor(self->skin, 0xFF000000u, 0.2))));
-	_t15 = FlxSprite_get_pixels((FlxSprite *)self), _t16 = Citizen_BASE_EYES, ((Utils_inited ? (void)0 : Utils_static_init()), Utils_replaceColor(_t15, _t16, ((Utils_inited ? (void)0 : Utils_static_init()), Utils_interpolateColor(self->skin, 0xFF000000u, 0.5))));
+	_t14 = FlxSprite_get_pixels((FlxSprite *)self), _t15 = Citizen_BASE_DARK, ((Utils_inited ? (void)0 : Utils_static_init()), Utils_replaceColor(_t14, _t15, ((Utils_inited ? (void)0 : Utils_static_init()), Utils_interpolateColor(self->skin, 0xFF000000u, 0.2))));
+	_t16 = FlxSprite_get_pixels((FlxSprite *)self), _t17 = Citizen_BASE_EYES, ((Utils_inited ? (void)0 : Utils_static_init()), Utils_replaceColor(_t16, _t17, ((Utils_inited ? (void)0 : Utils_static_init()), Utils_interpolateColor(self->skin, 0xFF000000u, 0.5))));
 	FlxSprite_drawFrame((FlxSprite *)self, true);
 	self->occupation = occ;
 	AS3_NN(FlxPoint *, self->offset)->x = 12;
@@ -394,7 +395,7 @@ void Citizen_pickNewGoal(Citizen *self, Number preset)
 	/* TODO !!! Hunters don't target well at night */
 	a = AS3_AS((void *)FlxGroup_recycle((FlxGroup *)(AS3_NN(PlayState *, self->playstate)->fx), &Attention_class), Attention);
 	Attention_appearAt((Attention *)a, self);
-	if (!(isnan(preset))) {
+	if (!(isnan((Number)preset))) {
 		self->goal = preset;
 		return;
 	}

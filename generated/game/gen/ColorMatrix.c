@@ -158,10 +158,10 @@ void ColorMatrix_adjustSaturation(ColorMatrix *self, Number s)
 void ColorMatrix_adjustContrast(ColorMatrix *self, Number r, Number g, Number b)
 {
 	AS3_SELF(self);
-	if (isnan(g)) {
+	if (isnan((Number)g)) {
 		g = r;
 	}
-	if (isnan(b)) {
+	if (isnan((Number)b)) {
 		b = r;
 	}
 	r += 1;
@@ -173,10 +173,10 @@ void ColorMatrix_adjustContrast(ColorMatrix *self, Number r, Number g, Number b)
 void ColorMatrix_adjustBrightness(ColorMatrix *self, Number r, Number g, Number b)
 {
 	AS3_SELF(self);
-	if (isnan(g)) {
+	if (isnan((Number)g)) {
 		g = r;
 	}
-	if (isnan(b)) {
+	if (isnan((Number)b)) {
 		b = r;
 	}
 	ColorMatrix_concat((ColorMatrix *)self, LIST(any_num(1), any_num(0), any_num(0), any_num(0), any_num(r), any_num(0), any_num(1), any_num(0), any_num(0), any_num(g), any_num(0), any_num(0), any_num(1), any_num(0), any_num(b), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0)));

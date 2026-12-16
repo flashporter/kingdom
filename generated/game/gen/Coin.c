@@ -107,14 +107,16 @@ void Coin_ctor(Coin *self)
 Coin *Coin_drop(Coin *self, FlxSprite *from, FlxObject *owner, bool far_)
 {
 	Number _t1;
+	FlxPoint *_t2;
+	FlxPoint *_t3;
 	AS3_SELF(self);
 	_t1 = ((AS3_NN(FlxSprite *, from)->x + ((Number)(AS3_NN(FlxSprite *, from)->width) / 2)) - 5), V_FlxObject_reset(self, _t1, Math_max(40, (AS3_NN(FlxSprite *, from)->y - 10)));
 	self->lifespan = Coin_TOTAL_LIFESPAN;
 	if (far_) {
-		AS3_NN(FlxPoint *, self->velocity)->x = ((FlxG_random() * 140) - 70);
+		_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->x = ((FlxG_random() * 140) - 70);
 		AS3_NN(FlxPoint *, self->velocity)->y = (-180);
 	} else {
-		AS3_NN(FlxPoint *, self->velocity)->x = ((FlxG_random() * 60) - 30);
+		_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->x = ((FlxG_random() * 60) - 30);
 		AS3_NN(FlxPoint *, self->velocity)->y = (-180);
 	}
 	self->called = false;

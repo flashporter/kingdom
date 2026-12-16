@@ -113,14 +113,15 @@ void Troll_ctor(Troll *self)
 
 void Troll_reset(Troll *self, Number X, Number Y)
 {
-	Number _t1;
+	FlxPoint *_t1;
 	Number _t2;
+	Number _t3;
 	AS3_SELF(self);
 	self->retreating = false;
 	self->hasCoin = false;
 	self->wait = true;
 	self->visible = false;
-	AS3_NN(FlxPoint *, self->velocity)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->velocity)->y = 0);
 	if (!self->big == AS3_NN(PlayState *, self->playstate)->trollBig) {
 		self->big = AS3_NN(PlayState *, self->playstate)->trollBig;
 		Troll_loadAnims((Troll *)self);
@@ -131,9 +132,9 @@ void Troll_reset(Troll *self, Number X, Number Y)
 	self->maxSpeed = AS3_NN(PlayState *, self->playstate)->trollMaxSpeed;
 	self->jumpHeight = AS3_NN(PlayState *, self->playstate)->trollJumpHeight;
 	self->jumpiness = AS3_NN(PlayState *, self->playstate)->trollJumpiness;
-	self->jumpCooldown = (_t1 = self->jumpiness, (_t1 + ((Math_random() * 2) * self->jumpiness)));
+	self->jumpCooldown = (_t2 = self->jumpiness, (_t2 + ((Math_random() * 2) * self->jumpiness)));
 	self->confusion = AS3_NN(PlayState *, self->playstate)->trollConfusion;
-	self->confuseCooldown = (_t2 = self->confusion, (_t2 + ((Math_random() * 2) * self->confusion)));
+	self->confuseCooldown = (_t3 = self->confusion, (_t3 + ((Math_random() * 2) * self->confusion)));
 	self->t = 1;
 	if (FlxGroup_remove((FlxGroup *)(AS3_NN(PlayState *, self->playstate)->trollsNoCollide), (FlxBasic *)self, false) != NULL) {
 		FlxGroup_add((FlxGroup *)(AS3_NN(PlayState *, self->playstate)->trolls), (FlxBasic *)self);

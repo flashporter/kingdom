@@ -1,0 +1,2 @@
+port.go_on_a	day %d: click to go on
+port.new_game	N: new game

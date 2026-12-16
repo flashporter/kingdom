@@ -108,7 +108,10 @@ void URLLoader_static_init(void)
 static void URLLoader_fn1(URLLoader_load_env *_penv)
 {
 	(void)_penv;
-	Number _t1;
+	URLLoader *_t1;
+	Number _t2;
+	Number _t3;
+	URLLoader *_t4;
 	URLLoader *self = _penv->self;
 	(void)self;
 	if (_penv->id != AS3_NN(URLLoader *, _penv->self_)->_loading) {
@@ -121,14 +124,23 @@ static void URLLoader_fn1(URLLoader_load_env *_penv)
 		return;
 	}
 	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, Event_new(Event_OPEN, false, false));
-	AS3_NN(URLLoader *, _penv->self_)->bytesLoaded = AS3_UINT((_t1 = as3_strlen(AS3_NN(const char *, _penv->text)), AS3_NN(URLLoader *, _penv->self_)->bytesTotal = AS3_UINT(_t1), _t1));
+	if (_penv->id != AS3_NN(URLLoader *, _penv->self_)->_loading) {
+		return;
+	}
+	_t1 = _penv->self_, (_t3 = (_t2 = as3_strlen(AS3_NN(const char *, _penv->text)), AS3_NN(URLLoader *, _penv->self_)->bytesTotal = AS3_UINT(_t2), _t2), AS3_NN(URLLoader *, _t1)->bytesLoaded = AS3_UINT(_t3), _t3);
 	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)ProgressEvent_new(ProgressEvent_PROGRESS, false, false, as3_strlen(AS3_NN(const char *, _penv->text)), as3_strlen(AS3_NN(const char *, _penv->text))));
+	if (_penv->id != AS3_NN(URLLoader *, _penv->self_)->_loading) {
+		return;
+	}
 	if (as3_streq(AS3_NN(URLLoader *, _penv->self_)->dataFormat, URLLoaderDataFormat_VARIABLES)) {
-		AS3_STORE_WB_ANY(AS3_NN(URLLoader *, _penv->self_)->data, any_obj(URLVariables_new(_penv->text)));
+		_t4 = _penv->self_, AS3_STORE_WB_ANY(AS3_NN(URLLoader *, _t4)->data, any_obj(URLVariables_new(_penv->text)));
 	} else {
 		AS3_STORE_WB_ANY(AS3_NN(URLLoader *, _penv->self_)->data, any_str(_penv->text));
 	}
 	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)HTTPStatusEvent_new(HTTPStatusEvent_HTTP_STATUS, false, false, 200, false));
+	if (_penv->id != AS3_NN(URLLoader *, _penv->self_)->_loading) {
+		return;
+	}
 	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, Event_new(Event_COMPLETE, false, false));
 }
 

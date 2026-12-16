@@ -119,7 +119,6 @@ static const char *GameOverState_fn1(GameOverState_create_env *_penv, Any _this,
 	}
 	return any_coerce_str(dyn_callv_site(&_dx2, &GameOverState_class, _this, "f", 2, (Any[]){any_num((i + 1)), any_str(AS3_CAT(as3_str_add_any(s, dyn_callv_site(&_dx4, &GameOverState_class, dyn_index_in(&GameOverState_class, dyn_get_site(&_dx3, &GameOverState_class, _this, "n"), any_num(i)), "toString", 1, (Any[]){any_num(16)}))))}));
 	return NULL;
-	return NULL;
 }
 
 static Any GameOverState_fn1_thunk(void *_penv, int argc, const Any *argv)

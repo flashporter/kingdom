@@ -21,8 +21,9 @@ void pkgfn_scratch_ctor(pkgfn_scratch *self)
 
 As3Bytes *pkgfn_scratch_call(void)
 {
+	const void *_t1;
 	if (pkgvar__scratch_value == NULL) {
-		pkgvar__scratch_value = As3Bytes_new();
+		_t1 = &pkgvar__scratch_class, AS3_STORE_WB(As3Bytes *, pkgvar__scratch_value, As3Bytes_new());
 	}
 	AS3_STORE_WB(const char *, AS3_NN(As3Bytes *, pkgvar__scratch_value)->endian, "littleEndian");
 	AS3_NN(As3Bytes *, pkgvar__scratch_value)->position = 0;

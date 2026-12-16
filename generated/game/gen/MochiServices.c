@@ -469,6 +469,7 @@ MovieClip *MochiServices_loadCommunicator(const char *id, Any clip)
 	const char *servicesURL = NULL;
 	URLRequest *req = NULL;
 	URLVariables *vars = NULL;
+	URLVariables *_t1;
 	if (MochiServices__clip != NULL) {
 		return MochiServices__clip;
 	}
@@ -497,7 +498,7 @@ MovieClip *MochiServices_loadCommunicator(const char *id, Any clip)
 	/* variables for services.swf */
 	dyn_set_site(&_dx14, &MochiServices_class, any_obj(vars), "listenLC", any_str(MochiServices__listenChannelName));
 	dyn_set_site(&_dx18, &MochiServices_class, any_obj(vars), "mochiad_options", dyn_get_site(&_dx17, &MochiServices_class, dyn_get_site(&_dx16, &MochiServices_class, dyn_get_site(&_dx15, &MochiServices_class, clip, "loaderInfo"), "parameters"), "mochiad_options"));
-	dyn_set_site(&_dx19, &MochiServices_class, any_obj(vars), "api_version", any_str(MochiServices_getVersion()));
+	_t1 = vars, dyn_set_site(&_dx19, &MochiServices_class, any_obj(_t1), "api_version", any_str(MochiServices_getVersion()));
 	if (MochiServices_widget) {
 		dyn_set_site(&_dx20, &MochiServices_class, any_obj(vars), "widget", any_bool(true));
 	}
@@ -611,6 +612,8 @@ void MochiServices_onReceive(Any volatile pkg)
 	Any volatile method = ANY_UNDEF;
 	const char *volatile methodName = NULL;
 	Any volatile obj = ANY_NULL;
+	const char *_t2;
+	const char *_t4;
 	cb = any_coerce_str(dyn_get_site(&_dx35, &MochiServices_class, pkg, "callbackID"));
 	cblst = dyn_index_in(&MochiServices_class, MochiServices__callbacks, any_str(cb));
 	if (!(any_to_bool(cblst))) {
@@ -639,7 +642,7 @@ void MochiServices_onReceive(Any volatile pkg)
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
 				Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)error;
-				As3_traceOn ? as3_trace(AS3_CAT("Error invoking callback method '", methodName, "': ", Error_toString((Error *)error))) : (void)0;
+				_t2 = AS3_CAT("Error invoking callback method '", methodName, "': ", Error_toString((Error *)error)), (As3_traceOn ? as3_trace(_t2) : (void)0);
 			}
 			else
 				_try1_pass = true; /* no catch for this error: on to the next try, after finally */
@@ -648,22 +651,22 @@ void MochiServices_onReceive(Any volatile pkg)
 		}
 	} else if (!any_is_null(obj)) {
 		{
-			As3Try _try2;
-			bool _try2_pass = false;
-			as3_try_enter(&_try2);
-			if (setjmp(_try2.jb) == 0) {
+			As3Try _try3;
+			bool _try3_pass = false;
+			as3_try_enter(&_try3);
+			if (setjmp(_try3.jb) == 0) {
 				any_callv(obj, 1, (Any[]){dyn_get_site(&_dx40, &MochiServices_class, pkg, "args")});
 				as3_try_leave();
 			}
-			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-				Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
+			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
+				Error *error = AS3_ANY_TO(Error *, _try3.error, &Error_class);
 				(void)error;
-				As3_traceOn ? as3_trace(AS3_CAT("Error invoking method on object: ", Error_toString((Error *)error))) : (void)0;
+				_t4 = AS3_CAT("Error invoking method on object: ", Error_toString((Error *)error)), (As3_traceOn ? as3_trace(_t4) : (void)0);
 			}
 			else
-				_try2_pass = true; /* no catch for this error: on to the next try, after finally */
-			if (_try2_pass)
-				as3_throw(_try2.error);
+				_try3_pass = true; /* no catch for this error: on to the next try, after finally */
+			if (_try3_pass)
+				as3_throw(_try3.error);
 		}
 	}
 	dyn_delete(MochiServices__callbacks, any_str(cb));

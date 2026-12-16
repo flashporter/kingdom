@@ -4,6 +4,7 @@
 static const FlashKey keys[] = {
 	{PORT_BTN_A, 65536, "MenuState", NULL},
 	{PORT_BTN_TOUCH, 65536, "MenuState", NULL},
+	{PORT_BTN_X, 78, "MenuState", NULL},
 	{PORT_BTN_LEFT, 37, NULL, NULL},
 	{PORT_BTN_RIGHT, 39, NULL, NULL},
 	{PORT_BTN_DOWN, 40, NULL, NULL},

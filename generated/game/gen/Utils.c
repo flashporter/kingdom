@@ -395,7 +395,9 @@ As3List *Utils_explode(FlxSprite *object, FlxGroup *group, Number portion, int32
 	FlxParticle *gib = NULL;
 	int32_t x = 0;
 	int32_t y = 0;
-	int32_t _t1;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
+	int32_t _t3;
 	gibs = Vector_make(List_new(), false);
 	for (x = 0; x < (AS3_NN(FlxSprite *, object)->framePixels)->width; x += gibsize) {
 		for (y = 0; y < (AS3_NN(FlxSprite *, object)->framePixels)->height; y += gibsize) {
@@ -424,8 +426,8 @@ As3List *Utils_explode(FlxSprite *object, FlxGroup *group, Number portion, int32
 					AS3_NN(FlxParticle *, gib)->x = ((AS3_NN(FlxSprite *, object)->x - AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, object)->offset)->x) + x);
 					AS3_NN(FlxParticle *, gib)->y = ((AS3_NN(FlxSprite *, object)->y - AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, object)->offset)->y) + y);
 					AS3_NN(FlxPoint *, AS3_NN(FlxParticle *, gib)->acceleration)->y = 900;
-					AS3_NN(FlxPoint *, AS3_NN(FlxParticle *, gib)->velocity)->x = ((FlxG_random() * 80) - 40);
-					AS3_NN(FlxPoint *, AS3_NN(FlxParticle *, gib)->velocity)->y = (_t1 = (-130), (_t1 - (FlxG_random() * 30)));
+					_t1 = AS3_NN(FlxParticle *, gib)->velocity, AS3_NN(FlxPoint *, _t1)->x = ((FlxG_random() * 80) - 40);
+					_t2 = AS3_NN(FlxParticle *, gib)->velocity, AS3_NN(FlxPoint *, _t2)->y = (_t3 = (-130), (_t3 - (FlxG_random() * 30)));
 				}
 			}
 		}
@@ -442,11 +444,10 @@ const char *Utils_toRoman(int32_t n)
 	const char *s = NULL;
 	int32_t i = 0;
 	int32_t c = 0;
-	Number _t1;
 	s = "";
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, Utils_ROMAN_LETTERS)->length); i++) {
 		c = AS3_INT(as3_floor(((Number)n / (any_to_num(List_get(Utils_ROMAN_VALUES, i))))));
-		_t1 = (n - (c * any_to_num(List_get(Utils_ROMAN_VALUES, i)))), n = AS3_INT(_t1), _t1;
+		n = AS3_INT((n - (c * any_to_num(List_get(Utils_ROMAN_VALUES, i)))));
 		while (c > 0) {
 			s = AS3_CAT(as3_str_add_any(s, List_get(Utils_ROMAN_LETTERS, i)));
 			c--;

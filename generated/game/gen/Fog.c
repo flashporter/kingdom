@@ -41,15 +41,20 @@ Fog *Fog_new(Weather *weather)
 void Fog_ctor(Fog *self, Weather *weather)
 {
 	int32_t i = 0;
+	FlxPoint *_t1;
+	FlxSprite *_t2;
+	uint32_t _t3;
+	FlxSprite *_t4;
+	int32_t _t5;
 	AS3_STORE_FIELD(FlxPoint *, self, self->_point, FlxPoint_new(0, 0));
 	SUPER(FlxGroup_ctor((FlxGroup *)self, AS3_UINT(Fog_MAXFOG)));
 	AS3_STORE_FIELD(Weather *, self, self->weather, weather);
 	for (i = 0; i < Fog_MAXFOG; i++) {
 		AS3_STORE_FIELD(FlxSprite *, self, self->_fg, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), Fog_FogImg, true, true, 256, 96, false));
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_fg)->scrollFactor)->y = 1.2;
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_fg)->scrollFactor)->x = (((FlxG_random() < 0.5)) ? 1.5 : 2.5);
-		FlxSprite_set_facing(self->_fg, (((FlxG_random() < 0.5)) ? (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)) : (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))));
-		FlxSprite_set_frame(self->_fg, AS3_UINT(AS3_INT((FlxG_random() * 4))));
+		_t1 = AS3_NN(FlxSprite *, self->_fg)->scrollFactor, AS3_NN(FlxPoint *, _t1)->x = (((FlxG_random() < 0.5)) ? 1.5 : 2.5);
+		_t2 = self->_fg, FlxSprite_set_facing(_t2, (_t3 = (((FlxG_random() < 0.5)) ? (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_LEFT)) : (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT)))));
+		_t4 = self->_fg, FlxSprite_set_frame(_t4, AS3_UINT((_t5 = AS3_INT((FlxG_random() * 4)))));
 		V_FlxBasic_kill(self->_fg);
 		FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->_fg);
 	}
@@ -60,6 +65,7 @@ void Fog_update(Fog *self)
 	int32_t i = 0;
 	uint32_t comp = 0;
 	uint32_t color = 0;
+	FlxSprite *_t1;
 	AS3_SELF(self);
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
 		AS3_STORE_FIELD(FlxSprite *, self, self->_fg, AS3_ITEM_TO(FlxSprite *, List_get(self->members, i), List_getObj(self->members, i), &FlxSprite_class));
@@ -82,7 +88,7 @@ void Fog_update(Fog *self)
 			} else {
 				AS3_NN(FlxSprite *, self->_fg)->x = (((AS3_NN(FlxPoint *, AS3_NN(FlxCamera *, FlxG_camera)->scroll)->x) * AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_fg)->scrollFactor)->x) + FlxG_width);
 			}
-			AS3_NN(FlxSprite *, self->_fg)->y = (112 + (50 * FlxG_random()));
+			_t1 = self->_fg, AS3_NN(FlxSprite *, _t1)->y = (112 + (50 * FlxG_random()));
 			comp = AS3_UINT((((1 - AS3_NN(Weather *, self->weather)->darkness)) * 255));
 			color = AS3_UINT(((((int32_t)((uint32_t)(int32_t)(comp) << (16 & 31))) | ((int32_t)((uint32_t)(int32_t)(comp) << (8 & 31)))) | (int32_t)(comp)));
 			V_FlxSprite_set_color(self->_fg, color);

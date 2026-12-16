@@ -40,8 +40,13 @@ void HTTPStatusEvent_ctor(HTTPStatusEvent *self, const char *type, bool bubbles,
 
 Event *HTTPStatusEvent_clone(HTTPStatusEvent *self)
 {
+	HTTPStatusEvent *e = NULL;
 	AS3_SELF(self);
-	return (Event *)HTTPStatusEvent_new(self->type, self->bubbles, self->cancelable, self->status, self->redirected);
+	/* the fields the constructor does not take, or they are lost when an event is dispatched again (audit DR4) */
+	e = HTTPStatusEvent_new(self->type, self->bubbles, self->cancelable, self->status, self->redirected);
+	AS3_STORE_FIELD(const char *, AS3_NN(HTTPStatusEvent *, e), AS3_NN(HTTPStatusEvent *, e)->responseURL, self->responseURL);
+	AS3_STORE_FIELD(As3List *, AS3_NN(HTTPStatusEvent *, e), AS3_NN(HTTPStatusEvent *, e)->responseHeaders, self->responseHeaders);
+	return (Event *)e;
 	return NULL;
 }
 

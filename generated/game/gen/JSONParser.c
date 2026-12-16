@@ -244,7 +244,7 @@ Number JSONParser_number(JSONParser *self)
 		}
 	}
 	n = as3_str_num(as3_str_substring(AS3_NN(const char *, self->text), start, self->at));
-	if (isnan(n)) {
+	if (isnan((Number)n)) {
 		JSONParser_fail((JSONParser *)self);
 	}
 	return n;

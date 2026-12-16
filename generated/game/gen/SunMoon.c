@@ -96,9 +96,11 @@ SunMoon *SunMoon_new(Weather *weather)
 
 void SunMoon_ctor(SunMoon *self, Weather *weather)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	SUPER(Light_ctor((Light *)self, 0, 0));
-	AS3_NN(FlxPoint *, self->offset)->x = (AS3_NN(FlxPoint *, self->offset)->y = 16);
-	AS3_NN(FlxPoint *, self->scrollFactor)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0.0);
+	_t1 = self->offset, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->offset)->y = 16);
+	_t2 = self->scrollFactor, AS3_NN(FlxPoint *, _t2)->x = (AS3_NN(FlxPoint *, self->scrollFactor)->y = 0.0);
 	FlxSprite_loadGraphic((FlxSprite *)self, SunMoon_Img, true, false, 0, 0, false);
 	FlxSprite_loadGraphic((FlxSprite *)self->beam, SunMoon_LightMidImg, false, false, 0, 0, false);
 	FlxSprite_loadGraphic((FlxSprite *)self->reflected, SunMoon_LightReflectWideImg, false, false, 0, 0, false);

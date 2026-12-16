@@ -87,19 +87,22 @@ Dust *Dust_new(void)
 
 void Dust_ctor(Dust *self)
 {
+	FlxPoint *_t1;
 	SUPER(FlxParticle_ctor((FlxParticle *)self));
 	FlxSprite_loadGraphic((FlxSprite *)self, Dust_Img, true, false, 0, 0, false);
 	FlxSprite_addAnimation((FlxSprite *)self, "fade", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 5, false);
-	AS3_NN(FlxPoint *, self->drag)->x = (AS3_NN(FlxPoint *, self->drag)->y = 20);
+	_t1 = self->drag, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->drag)->y = 20);
 }
 
 void Dust_reset(Dust *self, Number X, Number Y)
 {
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	SUPER(FlxObject_reset((FlxObject *)self, X, Y));
 	self->x += (((Math_random() < 0.5)) ? 4 : (-4));
-	AS3_NN(FlxPoint *, self->velocity)->x = ((Math_random() * 40) - 20);
-	AS3_NN(FlxPoint *, self->velocity)->y = (((-(Math_random())) * 20) - 4);
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->x = ((Math_random() * 40) - 20);
+	_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->y = (((-(Math_random())) * 20) - 4);
 	self->lifespan = 1.0;
 	FlxSprite_play((FlxSprite *)self, "fade", true);
 }

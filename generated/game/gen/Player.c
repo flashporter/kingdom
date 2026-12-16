@@ -216,7 +216,10 @@ void Player_update(Player *self)
 	Number closest = NAN;
 	int32_t i = 0;
 	Coin *c = NULL;
-	Number _t1;
+	FlxPoint *_t1;
+	Number _t2;
+	FlxPoint *_t3;
+	FlxPoint *_t4;
 	AS3_SELF(self);
 	self->lastTrollHit += FlxG_elapsed;
 	/* Check for movement input */
@@ -229,7 +232,7 @@ void Player_update(Player *self)
 		if (self->food > 0) {
 			self->food -= FlxG_elapsed;
 		}
-		AS3_NN(FlxPoint *, self->maxVelocity)->x = (_t1 = Player_MIN_SPEED, (_t1 + (Math_min(1, ((Number)self->food / Player_MAX_FOOD_BONUS)) * ((Player_MAX_SPEED - Player_MIN_SPEED)))));
+		_t1 = self->maxVelocity, AS3_NN(FlxPoint *, _t1)->x = (_t2 = Player_MIN_SPEED, (_t2 + (Math_min(1, ((Number)self->food / Player_MAX_FOOD_BONUS)) * ((Player_MAX_SPEED - Player_MIN_SPEED)))));
 		if (!(AS3_NN(PlayState *, self->playstate)->horseAdvice) && (self->food < 10)) {
 			AS3_NN(PlayState *, self->playstate)->horseAdvice = true;
 			PlayState_showText((PlayState *)self->playstate, "Horse is tired. Let him rest on the grass.");
@@ -310,9 +313,9 @@ void Player_update(Player *self)
 	}
 	/* CAP WALKING AT LEVEL ENDS */
 	if (self->x < 0) {
-		AS3_NN(FlxPoint *, self->velocity)->x = Math_max(AS3_NN(FlxPoint *, self->velocity)->x, 0);
+		_t3 = self->velocity, AS3_NN(FlxPoint *, _t3)->x = Math_max(AS3_NN(FlxPoint *, self->velocity)->x, 0);
 	} else if ((self->x + self->width) > (*((PlayState_inited ? (void)0 : PlayState_static_init()), &PlayState_GAME_WIDTH))) {
-		AS3_NN(FlxPoint *, self->velocity)->x = Math_min(AS3_NN(FlxPoint *, self->velocity)->x, 0);
+		_t4 = self->velocity, AS3_NN(FlxPoint *, _t4)->x = Math_min(AS3_NN(FlxPoint *, self->velocity)->x, 0);
 	}
 }
 

@@ -143,7 +143,8 @@ void Water_draw(Water *self)
 	BitmapData *px = NULL;
 	Light *l = NULL;
 	int32_t i = 0;
-	Number _t1;
+	FlxSprite *_t1;
+	Number _t2;
 	AS3_SELF(self);
 	if (self->timer > 0.1) {
 		/* Update the water ripple */
@@ -171,7 +172,7 @@ void Water_draw(Water *self)
 		FlxObject_getScreenXY((FlxObject *)l, self->_point, NULL);
 		if ((AS3_NN(Light *, l)->visible && ((-64) < AS3_NN(FlxPoint *, self->_point)->x)) && (AS3_NN(FlxPoint *, self->_point)->x < ((int64_t)FlxG_width + 64))) {
 			FlxSprite_set_alpha(AS3_NN(Light *, l)->reflected, (AS3_NN(Weather *, self->weather)->darkness * 0.8));
-			FlxSprite_set_alpha(AS3_NN(Light *, l)->reflected, (_t1 = FlxSprite_get_alpha(AS3_NN(Light *, l)->reflected), (_t1 * Math_min(1.0, ((AS3_NN(Weather *, self->weather)->wind * 10))))));
+			_t1 = AS3_NN(Light *, l)->reflected, FlxSprite_set_alpha(_t1, (_t2 = FlxSprite_get_alpha(AS3_NN(Light *, l)->reflected), (_t2 * Math_min(1.0, ((AS3_NN(Weather *, self->weather)->wind * 10))))));
 			FlxSprite_drawFrame((FlxSprite *)(AS3_NN(Light *, l)->reflected), false);
 			FlxSprite_stamp((FlxSprite *)self, AS3_NN(Light *, l)->reflected, AS3_INT(((AS3_NN(FlxPoint *, self->_point)->x - ((Number)(AS3_NN(FlxSprite *, AS3_NN(Light *, l)->reflected)->width) / 2)) + 4)), AS3_INT((((self->y - AS3_NN(Light *, l)->y)) * 0.3)));
 		}

@@ -180,10 +180,12 @@ bool Castle_canBuild(Castle *self)
 
 void Castle_update(Castle *self)
 {
+	PlayState *_t1;
+	PlayState *_t2;
 	AS3_SELF(self);
 	self->t += FlxG_elapsed;
-	AS3_NN(PlayState *, self->playstate)->kingdomRight = Math_max(AS3_NN(PlayState *, self->playstate)->kingdomRight, (self->x + self->width));
-	AS3_NN(PlayState *, self->playstate)->kingdomLeft = Math_min(AS3_NN(PlayState *, self->playstate)->kingdomLeft, self->x);
+	_t1 = self->playstate, AS3_NN(PlayState *, _t1)->kingdomRight = Math_max(AS3_NN(PlayState *, self->playstate)->kingdomRight, (self->x + self->width));
+	_t2 = self->playstate, AS3_NN(PlayState *, _t2)->kingdomLeft = Math_min(AS3_NN(PlayState *, self->playstate)->kingdomLeft, self->x);
 }
 
 bool Castle_inited;

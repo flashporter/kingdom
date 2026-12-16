@@ -40,7 +40,7 @@ ApplicationDomain *ApplicationDomain_get_currentDomain(void)
 Any ApplicationDomain_getDefinition(ApplicationDomain *self, const char *name)
 {
 	AS3_SELF(self);
-	return any_raw(as3_getDefinitionByName(name));
+	return any_classref(as3_getDefinitionByName(name));
 	return ANY_NULL;
 }
 

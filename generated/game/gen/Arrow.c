@@ -103,13 +103,14 @@ void Arrow_ctor(Arrow *self)
 
 void Arrow_shotFrom(Arrow *self, Citizen *from, FlxObject *at)
 {
-	Number _t1;
+	FlxPoint *_t1;
+	Number _t2;
 	AS3_SELF(self);
 	self->x = ((AS3_NN(Citizen *, from)->x + ((Number)(AS3_NN(Citizen *, from)->width) / 2)) + (((FlxSprite_get_facing((FlxSprite *)from) == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? 6 : (-6))));
 	self->y = (AS3_NN(Citizen *, from)->y + 10);
 	FlxBasic_revive((FlxBasic *)self);
 	AS3_NN(FlxPoint *, self->velocity)->x = (((FlxSprite_get_facing((FlxSprite *)from) == (*((FlxObject_inited ? (void)0 : FlxObject_static_init()), &FlxObject_RIGHT))) ? AS3_NN(FlxPoint *, self->maxVelocity)->x : (-(AS3_NN(FlxPoint *, self->maxVelocity)->x))));
-	AS3_NN(FlxPoint *, self->velocity)->y = (_t1 = (-(Math_abs((AS3_NN(FlxObject *, at)->x - AS3_NN(Citizen *, from)->x)))), (_t1 + (FlxG_random() * 40)));
+	_t1 = self->velocity, AS3_NN(FlxPoint *, _t1)->y = (_t2 = (-(Math_abs((AS3_NN(FlxObject *, at)->x - AS3_NN(Citizen *, from)->x)))), (_t2 + (FlxG_random() * 40)));
 	self->lifespan = 10;
 	AS3_STORE_FIELD(Citizen *, self, self->shooter, from);
 }

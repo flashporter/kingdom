@@ -53,7 +53,7 @@ void URLVariables_decode(URLVariables *self, const char *source)
 		if (any_strict_eq(old, ANY_UNDEF)) {
 			dyn_index_set_in(NULL, any_obj(self), any_str(name), any_str(value));
 		} else if (as3_is(any_to_inst(old), &As3List_class)) {
-			List_push(AS3_NN(As3List *, (((As3List *)any_to_obj(old)))), any_str(value));
+			List_push(AS3_NN(As3List *, ((As3List *)as3_as(any_to_inst(old), &As3List_class))), any_str(value));
 		} else {
 			dyn_index_set_in(NULL, any_obj(self), any_str(name), any_obj(LIST(old, any_str(value))));
 		}
@@ -74,7 +74,7 @@ const char *URLVariables_toString(URLVariables *self)
 		k = any_coerce_str(List_get(_l1, _i1));
 		v = dyn_index_in(NULL, any_obj(self), any_str(k));
 		if (as3_is(any_to_inst(v), &As3List_class)) {
-			for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, (((As3List *)any_to_obj(v))))->length); i++) {
+			for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, ((As3List *)as3_as(any_to_inst(v), &As3List_class)))->length); i++) {
 				List_push(AS3_NN(As3List *, out), any_str(AS3_CAT(pkgfn_encodeURIComponent_call(k), "=", pkgfn_encodeURIComponent_call(any_String(dyn_index_in(NULL, v, any_num(i)))))));
 			}
 		} else {

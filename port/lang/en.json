@@ -7,5 +7,9 @@
   "GameOverState.create#3": "press A to retry",
   "PlayState.crownStolen#2": "Press A to continue.",
   "PlayState.crownStolen#3": "Press A to continue."
+ },
+ "keyboard": {
+  "port.go_on_a": "day %d: click to go on",
+  "port.new_game": "N: new game"
  }
 }

@@ -16,6 +16,8 @@ static PlayState *KG_play(void)
 
 /* the deep water (made by port/common/FlxSprite.c when the water was drawn: KG_deep, water rows) */
 extern BitmapData *KG_deep;
+/* the day of the save, 0: none (port/common/MenuState.c) */
+extern int KG_saveDay;
 
 /* its rows below the top screen's last one, at the top screen's scale: the two screens read as one */
 static bool KG_deepWater(BitmapData *dst, PlayState *ps)
@@ -102,7 +104,8 @@ static void KG_key(BitmapData *dst, int x, int y, const char *name, uint32_t col
 /* The title's lower screen. ADAPTATION: Flash has no second screen; the title (top screen) asks for a click. Below it,
    in the title's own night (its last rows are 0x171717): the game's campfire in its light, a coin turning on each side
    of the start text, and the console's buttons for what the title picture names with the PC's keys. A touch anywhere
-   starts, as the click did (port.json: TOUCH in MenuState). */
+   starts, as the click did (port.json: TOUCH in MenuState). With a save it goes on from it, and a button begins a new
+   game (MenuState.c). */
 static void KG_title(BitmapData *dst)
 {
 	BitmapData *fire = PortHooks_embedPicture(Campfire_CampfireImg), *coin = PortHooks_embedPicture(Coin_Img);
@@ -121,13 +124,27 @@ static void KG_title(BitmapData *dst)
 	/* the campfire, 32 x 64, 8 frames at 10 a second (Campfire.as), three times as large; its stones on row 120 */
 	PortHooks_pictureFrame(dst, fire, 32, 64, (int)(ms / 100 % 8), 160 - 48, -72, 3);
 	/* the start, between two turning coins (10 x 10, 8 frames) */
-	const char *start = PORT_TEXT("start", "TOUCH TO START");
+	const char *start = KG_saveDay > 0 ? PORT_TEXT("go_on", "CONTINUE") : PORT_TEXT("start", "TOUCH TO START");
 	PortHooks_text(dst, 0, 132, 320, start, 16, gold, "center", NULL);
 	int tw = (int)TextRender_advanceText("system", 16, start);
 	int frame = (int)(ms / 90 % 8);
 	PortHooks_pictureFrame(dst, coin, 10, 10, frame, 160 - tw / 2 - 34, 131, 2);
 	PortHooks_pictureFrame(dst, coin, 10, 10, (frame + 4) % 8, 160 + tw / 2 + 14, 131, 2);
-	PortHooks_text(dst, 0, 154, 320, PORT_TEXT("start_a", "or press A"), 8, dim, "center", NULL);
+	if (KG_saveDay > 0) {
+		char line[96];
+		snprintf(line, sizeof line, PORT_TEXT("go_on_a", "day %d: touch or press A"), KG_saveDay);
+		PortHooks_text(dst, 0, 152, 320, line, 8, dim, "center", NULL);
+		const int x = 110, y = 165, w = 100, h = 16;
+		bool lit = PortHooks_touchArea(x, y, w, h, "new game");
+		if (lit) {
+			PortHooks_key(78); /* N: MenuState.c */
+		}
+		PortHooks_rect(dst, x, y, w, h, lit ? gold : stone);
+		PortHooks_rect(dst, x + 1, y + 1, w - 2, h - 2, night);
+		PortHooks_text(dst, x, y + 4, w, PORT_TEXT("new_game", "X: new game"), 8, lit ? gold : stone, "center", NULL);
+	} else {
+		PortHooks_text(dst, 0, 154, 320, PORT_TEXT("start_a", "or press A"), 8, dim, "center", NULL);
+	}
 	/* the controls: what the title picture says with the PC's keys */
 	PortHooks_rect(dst, 40, 186, 240, 1, 0xFF2E2B28u);
 	KG_arrow(dst, 52, 201, -1, 0, stone);

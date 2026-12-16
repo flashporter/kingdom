@@ -1,0 +1,32 @@
+# The save on the card and the title's CONTINUE / new game (port/common/MenuState.c, PlayState.c).
+# A new game, its progress set to day 4 with 12 coins (setProgress saves it), the crown stolen and the game over waited
+# out: the title offers day 4. A goes on from it, with the 12 coins and both shops' supplies. Then back to the title, and
+# X begins a new game: day 0 or 1, and its first dawn leaves the day 4 save alone, so the title offers day 4 again.
+# Run it with an empty --out folder (the save is kept there).
+# stderr (SCRIPT lines), in order: new 0 | restored 4 12 1 2 | again 4 12 1 2 | fresh 0 or 1 | kept 4
+seed 0.5
+30 btn A down
+32 btn A up
+100 do log new {FlxG.state.day.value}
+110 do call FlxG.state.setProgress "D4 A17 X1932 B2 P1 F3 H6 W220021 C1 S12 G12"
+112 do log restored {FlxG.state.day.value} {FlxG.state.player.coins} {FlxG.state.shops.members.0.supply} {FlxG.state.shops.members.1.supply}
+200 do call FlxG.state.endGame
+260 btn A down
+262 btn A up
+320 do log title {FlxG.state}
+360 btn A down
+362 btn A up
+372 do log again {FlxG.state.day.value} {FlxG.state.player.coins} {FlxG.state.shops.members.0.supply} {FlxG.state.shops.members.1.supply}
+500 do call FlxG.state.endGame
+560 btn A down
+562 btn A up
+660 btn X down
+662 btn X up
+700 do log fresh {FlxG.state.day.value} {FlxG.state.savedProgress}
+1900 do log dawn {FlxG.state.day.value} {FlxG.state.savedProgress}
+1910 do call FlxG.state.endGame
+1960 btn A down
+1962 btn A up
+2060 btn A down
+2062 btn A up
+2080 do log kept {FlxG.state.day.value} {FlxG.state.player.coins}

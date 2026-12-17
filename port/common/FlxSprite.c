@@ -142,9 +142,12 @@ static BitmapData *KG_deepMap(const BitmapData *map, int rows)
 /* GLINTS: short bright dashes that light up on the waves and go out again, small at the shore, longer and faster past the
    eye the nearer the water is. The original's water is a still picture where nothing is reflected, and the lower screen is
    nearly all of it. ADAPTATION: drawn into the water of both screens (the rows go on from one to the other), with a random
-   sequence of their own (the game's is not touched). Rows [from, to) of the water at dst's row y - from; dx: the right eye */
+   sequence of their own (the game's is not touched). Rows [from, to) of the water at dst's row y - from; dx: the right eye.
+   dst NULL: kept in KG_glint, for the lower screen (PortHooks.c KG_deepWater), which draws them over the finished water:
+   drawn into KG_deep they were rippled too */
 enum { GLINT_W = 24, GLINT_LEVELS = 8, GLINTS = 110 };
 static Number KG_clock;
+enum { KG_DEEP = 256 }; /* the rows of the deep water */
 
 static uint32_t KG_hash(uint32_t v)
 {
@@ -152,6 +155,8 @@ static uint32_t KG_hash(uint32_t v)
 	return v ^ v >> 16;
 }
 
+float KG_glint[110][5]; /* column and row in KG_deep, width, height, strength 0 .. 7 */
+int KG_glintCount;
 static void KG_glints(BitmapData *dst, Water *w, int from, int to, Number y, Number x, int shift)
 {
 	static BitmapData *sheet;
@@ -193,7 +198,15 @@ static void KG_glints(BitmapData *dst, Water *w, int from, int to, Number y, Num
 		if (shift > 0) {
 			was = Stereo_enter((float)KG_waterDxAt(y + row - from, shift) / (float)Stereo_maxShift);
 		}
-		BitmapData_copyPixels(dst, sheet, Rectangle_new(0, level * 2, width < 1 ? 1 : width, depth > 0.45 ? 2 : 1),
+		width = width < 1 ? 1 : width;
+		int high = depth > 0.45 ? 2 : 1;
+		if (dst == NULL) {
+			float *g = KG_glint[KG_glintCount++];
+			g[0] = (float)(floor(u) - GLINT_W + x), g[1] = (float)row, g[2] = (float)width, g[3] = (float)high;
+			g[4] = (float)level;
+			continue;
+		}
+		BitmapData_copyPixels(dst, sheet, Rectangle_new(0, level * 2, width, high),
 			Point_new(floor(u) - GLINT_W + x, y + row - from), true);
 		if (shift > 0) {
 			Stereo_leave(was);
@@ -206,7 +219,6 @@ static void KG_glints(BitmapData *dst, Water *w, int from, int to, Number y, Num
    lights' reflections, the ripples), then PlayState.draw's weather colours, KG_DEEP rows instead of 44. Made at this moment: the camera picture holds the scene
    without what is drawn after the water (the HUD, the day's text). Water column u = screen column u + x. */
 BitmapData *KG_deep;
-static const int KG_DEEP = 256;
 static void KG_composeDeep(FlxSprite *water)
 {
 	Water *w = (Water *)water;
@@ -272,7 +284,8 @@ static void KG_composeDeep(FlxSprite *water)
 			BitmapData_fillRect(shade, Rectangle_new(0, y, wd, 4), (uint32_t)(0x90 * (y - band) / (KG_DEEP - band)) << 24 | 0x060A10u);
 	}
 	BitmapData_copyPixels(KG_deep, shade, Rectangle_new(0, band, wd, KG_DEEP - band), Point_new(0, band), true);
-	KG_glints(KG_deep, w, 0, KG_DEEP, 0, -px, 0);
+	KG_glintCount = 0;
+	KG_glints(NULL, w, 0, KG_DEEP, 0, -px, 0);
 	/* PlayState.draw: weather.ambientTransform over the camera picture; the lower screen is the same picture */
 	if (w->weather != NULL && w->weather->ambientTransform != NULL) {
 		ColorMatrix_applyFilter(w->weather->ambientTransform, KG_deep);

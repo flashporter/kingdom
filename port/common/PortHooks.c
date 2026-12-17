@@ -16,6 +16,9 @@ static PlayState *KG_play(void)
 
 /* the deep water (made by port/common/FlxSprite.c when the water was drawn: KG_deep, water rows) */
 extern BitmapData *KG_deep;
+/* the glints on it: column and row in KG_deep, width, height, strength 0 .. 7 */
+extern float KG_glint[110][5];
+extern int KG_glintCount;
 /* the day of the save, 0: none (port/common/MenuState.c) */
 extern int KG_saveDay;
 
@@ -34,6 +37,52 @@ static bool KG_deepWater(BitmapData *dst, PlayState *ps)
 	Number first = FlxG_camera->buffer->height - top; /* the water row after the top screen's last */
 	Matrix m = {s, 0, 0, s, (x - left) * s, -first * s};
 	BitmapData_draw(dst, KG_deep, &m, NULL, NULL, NULL, false);
+	/* The glints last, over the ripples, in the colour that the weather's colour matrix makes of them: the matrix is a
+	   straight sum, so mixed in after it they are what they would be mixed in before it */
+	Number in[4] = {0xF4, 0xF2, 0xE8, 255}, rgb[3] = {0xF4, 0xF2, 0xE8};
+	Water *w = (Water *)ps->water;
+	ColorMatrix *cm = w->weather != NULL ? w->weather->ambientTransform : NULL;
+	for (int i = 0; i < 3 && cm != NULL && cm->matrix != NULL && cm->matrix->length >= 20; i++) {
+		Number v = any_to_num(List_get(cm->matrix, i * 5 + 4));
+		for (int k = 0; k < 4; k++)
+			v += any_to_num(List_get(cm->matrix, i * 5 + k)) * in[k];
+		rgb[i] = v < 0 ? 0 : v;
+	}
+	Number most = fmax(255, fmax(rgb[0], fmax(rgb[1], rgb[2]))); /* brighter than white: that much more of it, in its own hue */
+	/* their picture: a row of 3 lines for each of the 8 strengths, made again when the colour has changed. Copies of one
+	   picture are one command for the GPU (a draw for each cost 0.6 ms a frame, Azahar, 2026-12-17) */
+	enum { WIDE = 48, LEVELS = 8 };
+	static BitmapData *sheet;
+	static uint32_t made;
+	uint32_t color = 0;
+	for (int i = 0; i < 3; i++)
+		color = color << 8 | ((uint32_t)(rgb[i] / most * 255) & 0xFC);
+	uint32_t now = color << 8 | (uint32_t)(most / 8);
+	if (sheet == NULL || made != now) {
+		if (sheet == NULL) {
+			sheet = BitmapData_new(WIDE, LEVELS * 3, true, 0);
+		}
+		made = now;
+		for (int k = 0; k < LEVELS; k++)
+			BitmapData_fillRect(sheet, Rectangle_new(0, k * 3, WIDE, 3), (uint32_t)fmin(255, (0x0C + k * 0x0B) * most / 255) << 24 | color);
+	}
+	for (int i = 0; i < KG_glintCount; i++) {
+		const float *g = KG_glint[i];
+		if (g[1] + g[3] <= first) {
+			continue;
+		}
+		int at[4]; /* the pixels whose middle lies in it, as a drawn picture has them */
+		const Number edge[4] = {g[0] + x - left, g[1] - first, g[0] + g[2] + x - left, g[1] + g[3] - first};
+		for (int k = 0; k < 4; k++) {
+			Number v = edge[k] * s - 0.5 + 1024;
+			at[k] = (int)v + ((int)v < v) - 1024; /* rounded up */
+		}
+		if (at[2] <= 0 || at[0] >= 320 || at[1] >= 240) {
+			continue;
+		}
+		int wide = at[2] - at[0], high = at[3] - at[1];
+		BitmapData_copyPixels(dst, sheet, Rectangle_new(0, g[4] * 3, wide < WIDE ? wide : WIDE, high < 3 ? high : 3), Point_new(at[0], at[1]), true);
+	}
 	return true;
 }
 

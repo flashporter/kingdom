@@ -43,6 +43,7 @@ static const As3GcRef Shape_gcRefs[] = {
 	{(uint16_t)offsetof(Shape, opaqueBackground), 1},
 	{(uint16_t)offsetof(Shape, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Shape, scale9Grid), 0},
+	{(uint16_t)offsetof(Shape, _clipBd), 0},
 	{(uint16_t)offsetof(Shape, _cacheBd), 0},
 	{(uint16_t)offsetof(Shape, _ct), 0},
 	{(uint16_t)offsetof(Shape, _graphics), 0},
@@ -51,7 +52,7 @@ const As3Class Shape_class = {
 	"Shape", &DisplayObject_class, (void *(*)(void))Shape_new,
 	.gvt = &Shape_gvt,
 	.gcRefs = Shape_gcRefs,
-	.gcRefCount = 16,
+	.gcRefCount = 17,
 };
 
 Shape *Shape_new(void)
@@ -75,6 +76,9 @@ void Shape_ctor(Shape *self)
 Graphics *Shape_get_graphics(Shape *self)
 {
 	AS3_SELF(self);
+	if (self->_graphics == NULL) {
+		AS3_STORE_FIELD(Graphics *, self, self->_graphics, Graphics_new());
+	}
 	return self->_graphics;
 	return NULL;
 }
@@ -82,7 +86,7 @@ Graphics *Shape_get_graphics(Shape *self)
 As3List *Shape_contentRect(Shape *self)
 {
 	AS3_SELF(self);
-	return Graphics_bounds((Graphics *)self->_graphics);
+	return ((self->_graphics == NULL) ? NULL : Graphics_bounds((Graphics *)self->_graphics));
 	return NULL;
 }
 
@@ -91,7 +95,9 @@ void Shape_renderContent(Shape *self, BitmapData *target, Matrix *m, ColorTransf
 	BitmapData *_t1;
 	As3List *_t2;
 	AS3_SELF(self);
-	_t1 = target, _t2 = ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_matrixToArr(m, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gM)))), Graphics_render((Graphics *)self->_graphics, _t1, _t2, ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_ctToArr(ct, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gCT)))));
+	if (self->_graphics != NULL) {
+		_t1 = target, _t2 = ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_matrixToArr(m, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gM)))), Graphics_render((Graphics *)self->_graphics, _t1, _t2, ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_ctToArr(ct, (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__gCT)))));
+	}
 }
 
 bool Shape_contentHitTest(Shape *self, Number lx, Number ly)
@@ -127,7 +133,6 @@ int32_t Shape_contentCacheKey(Shape *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void Shape_fields(Shape *self)
 {
-	AS3_STORE_FIELD(Graphics *, self, self->_graphics, Graphics_new());
 }
 
 bool Shape_inited;

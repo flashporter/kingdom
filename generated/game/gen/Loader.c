@@ -64,6 +64,7 @@ static const As3GcRef Loader_gcRefs[] = {
 	{(uint16_t)offsetof(Loader, opaqueBackground), 1},
 	{(uint16_t)offsetof(Loader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Loader, scale9Grid), 0},
+	{(uint16_t)offsetof(Loader, _clipBd), 0},
 	{(uint16_t)offsetof(Loader, _cacheBd), 0},
 	{(uint16_t)offsetof(Loader, _ct), 0},
 	{(uint16_t)offsetof(Loader, focusRect), 1},
@@ -77,7 +78,7 @@ const As3Class Loader_class = {
 	"Loader", &DisplayObjectContainer_class, (void *(*)(void))Loader_new,
 	.gvt = &Loader_gvt,
 	.gcRefs = Loader_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Loader *Loader_new(void)

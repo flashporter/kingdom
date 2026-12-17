@@ -44,6 +44,7 @@ static const As3GcRef KongregateOffline_gcRefs[] = {
 	{(uint16_t)offsetof(KongregateOffline, opaqueBackground), 1},
 	{(uint16_t)offsetof(KongregateOffline, accessibilityProperties), 1},
 	{(uint16_t)offsetof(KongregateOffline, scale9Grid), 0},
+	{(uint16_t)offsetof(KongregateOffline, _clipBd), 0},
 	{(uint16_t)offsetof(KongregateOffline, _cacheBd), 0},
 	{(uint16_t)offsetof(KongregateOffline, _ct), 0},
 	{(uint16_t)offsetof(KongregateOffline, focusRect), 1},
@@ -71,7 +72,7 @@ const As3Class KongregateOffline_class = {
 	"KongregateOffline", &MovieClip_class, (void *(*)(void))KongregateOffline_new,
 	.gvt = &KongregateOffline_gvt,
 	.gcRefs = KongregateOffline_gcRefs,
-	.gcRefCount = 36,
+	.gcRefCount = 37,
 };
 
 KongregateOffline *KongregateOffline_new(void)

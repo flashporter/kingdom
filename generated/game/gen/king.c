@@ -45,6 +45,7 @@ static const As3GcRef king_gcRefs[] = {
 	{(uint16_t)offsetof(king, opaqueBackground), 1},
 	{(uint16_t)offsetof(king, accessibilityProperties), 1},
 	{(uint16_t)offsetof(king, scale9Grid), 0},
+	{(uint16_t)offsetof(king, _clipBd), 0},
 	{(uint16_t)offsetof(king, _cacheBd), 0},
 	{(uint16_t)offsetof(king, _ct), 0},
 	{(uint16_t)offsetof(king, focusRect), 1},
@@ -69,7 +70,7 @@ const As3Class king_class = {
 	"king", &FlxGame_class, (void *(*)(void))king_new,
 	.gvt = &king_gvt,
 	.gcRefs = king_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 king *king_new(void)

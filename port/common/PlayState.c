@@ -30,7 +30,7 @@ void PlayState_saveProgress(PlayState *self)
 /* ADAPTATION: the original reads only the first digit of the coins (12 came back as 1), and the shops' supplies one place
    off (String.match gives the whole match first: no bows, and the bows' number as the scythes'). They come back as they
    were saved. */
-/* as2c-base: 0bf65b8959be */
+/* as2c-base: 279a606ed93a */
 void PlayState_setProgress(PlayState *self, const char *s)
 {
 	KG_restoring = true;

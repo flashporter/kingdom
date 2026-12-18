@@ -160,6 +160,7 @@ void Loader_failSoon(Loader *self, const char *url)
 void Loader_load(Loader *self, URLRequest *request, Any context)
 {
 	const char *url = NULL;
+	const char *path = NULL;
 	const void *movie = NULL;
 	AS3_SELF(self);
 	url = ((request == NULL) ? NULL : AS3_NN(URLRequest *, request)->url);
@@ -170,21 +171,23 @@ void Loader_load(Loader *self, URLRequest *request, Any context)
 		/* ADAPTATION: KongregateOffline.as */
 		return;
 	}
-	if ((url != NULL) && (as3_str_indexOf(AS3_NN(const char *, url), "://", 0) > 0)) {
+	path = ((URLLoader_inited ? (void)0 : URLLoader_static_init()), URLLoader_gameFile(url));
+	/* file:/// of the game's own folder: its own file (URLLoader.as) */
+	if ((path != NULL) && (as3_str_indexOf(AS3_NN(const char *, path), "://", 0) > 0)) {
 		Loader_failSoon((Loader *)self, url);
 		return;
 	}
-	if (Loader_isPicture(url) && !(NativePicture_exists(url))) {
+	if (Loader_isPicture(path) && !(NativePicture_exists(path))) {
 		/* a picture that is not in the game's files: Flash's IOErrorEvent #2035, as for a URL. It */
 		/* completed with an empty Bitmap (code scan KS-68) */
 		Loader_failSoon((Loader *)self, url);
 		return;
 	}
-	if (Loader_isPicture(url)) {
-		Loader_finish((Loader *)self, (DisplayObject *)Bitmap_new(NativePicture_load(url), "auto", false), NULL, NULL);
+	if (Loader_isPicture(path)) {
+		Loader_finish((Loader *)self, (DisplayObject *)Bitmap_new(NativePicture_load(path), "auto", false), NULL, NULL);
 		return;
 	}
-	movie = Loader_translatedMovie(url);
+	movie = Loader_translatedMovie(path);
 	if (movie != NULL) {
 		Loader_finish((Loader *)self, NULL, NULL, movie);
 	} else {

@@ -13,6 +13,8 @@ struct URLLoader_load_env {
 static void URLLoader_fn1(URLLoader_load_env *_penv);
 static Any URLLoader_fn1_thunk(void *_penv, int argc, const Any *argv);
 
+const char *URLLoader_GAME_FOLDER = "file:///";
+
 static const GameVT URLLoader_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -59,8 +61,21 @@ void URLLoader_ctor(URLLoader *self, URLRequest *request)
 
 bool URLLoader_isLocal(const char *url)
 {
+	url = URLLoader_gameFile(url);
 	return (((url != NULL) && (as3_str_indexOf(AS3_NN(const char *, url), "://", 0) < 0)) && (as3_str_indexOf(AS3_NN(const char *, url), "mailto:", 0) != 0));
 	return false;
+}
+
+/* the game's own folder as a URL: its loaderInfo.url is file:///game.swf (LoaderInfo.as), so a game that */
+/* makes the URL of a file next to it from its own asks for file:///<name> (Microputt's MicroPuttContent.txt). */
+/* Flash Player reads such a file from the SWF's folder too. -> the path in the game's files (else the URL) */
+const char *URLLoader_gameFile(const char *url)
+{
+	if ((url != NULL) && (as3_str_indexOf(AS3_NN(const char *, url), URLLoader_GAME_FOLDER, 0) == 0)) {
+		return as3_str_substr(AS3_NN(const char *, url), as3_strlen(AS3_NN(const char *, URLLoader_GAME_FOLDER)), 0x7fffffff);
+	}
+	return url;
+	return NULL;
 }
 
 void URLLoader_load(URLLoader *self, URLRequest *request)
@@ -74,7 +89,7 @@ void URLLoader_load(URLLoader *self, URLRequest *request)
 	_env->self_ = NULL;
 	_env->id = 0;
 	AS3_STORE_WB(const char *, _env->url, AS3_NN(URLRequest *, request)->url);
-	AS3_STORE_WB(const char *, _env->text, (URLLoader_isLocal(_env->url) ? NativeFile_read(_env->url) : NULL));
+	AS3_STORE_WB(const char *, _env->text, (URLLoader_isLocal(_env->url) ? NativeFile_read(URLLoader_gameFile(_env->url)) : NULL));
 	AS3_STORE_WB(URLLoader *, _env->self_, self);
 	_env->id = ++self->_loading;
 	(TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)URLLoader_fn1, URLLoader_fn1_thunk, 0), 0, List_new(), false);

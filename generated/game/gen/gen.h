@@ -3505,6 +3505,7 @@ extern BitmapData *DisplayObject_layerTarget;
 extern As3List *DisplayObject_layerPool;
 extern int32_t DisplayObject_layerUsed;
 extern int32_t DisplayObject_BAKES_PER_FRAME;
+extern bool DisplayObject_bakeOff;
 extern int32_t DisplayObject_bakeBudget;
 extern int32_t DisplayObject_layerFrame;
 extern int32_t DisplayObject_CACHE_MAX_PIXELS;
@@ -4906,9 +4907,11 @@ struct URLLoader {
 	URLLOADER_FIELDS
 };
 extern const As3Class URLLoader_class;
+extern const char *URLLoader_GAME_FOLDER;
 URLLoader *URLLoader_new(URLRequest *request);
 void URLLoader_ctor(URLLoader *self, URLRequest *request);
 bool URLLoader_isLocal(const char *url);
+const char *URLLoader_gameFile(const char *url);
 void URLLoader_load(URLLoader *self, URLRequest *request);
 void URLLoader_close(URLLoader *self);
 void URLLoader_static_init(void);

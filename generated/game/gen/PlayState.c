@@ -242,7 +242,7 @@ void PlayState_setWeatherFromInput(PlayState *self)
 		dyn_index_set_in(&PlayState_class, w, any_str(k), dyn_index_in(&PlayState_class, AS3_NN(Weather *, self->weather)->targetState, any_str(k)));
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, object, any_str(k))) {
 			if (as3_streq(any_to_str(dyn_callv_site(&_dx1, &PlayState_class, dyn_index_in(&PlayState_class, object, any_str(k)), "substr", 2, (Any[]){any_num(0), any_num(2)})), "0x")) {
-				col = AS3_UINT(parseInt(any_to_str(dyn_index_in(&PlayState_class, object, any_str(k)))));
+				col = AS3_UINT(parseInt(any_coerce_str(dyn_index_in(&PlayState_class, object, any_str(k)))));
 				FlxG_log(any_str(AS3_CAT(k, ": ", as3_num_toString(col, 16))));
 				dyn_index_set_in(&PlayState_class, w, any_str(k), any_num(col));
 			} else {
@@ -507,7 +507,7 @@ void PlayState_update(PlayState *self)
 		self->bunnySpawnTimer = PlayState_MIN_BUNNY_SPAWNTIME;
 		probAdd = (0.5 + ((2 * p) * ((1 - p))));
 		if (FlxG_random() < probAdd) {
-			rx = AS3_INT((FlxG_random() * AS3_NN(As3List *, self->grassTiles)->length));
+			rx = AS3_INT((FlxG_random() * List_length(AS3_NN(As3List *, self->grassTiles))));
 			FlxGroup_add((FlxGroup *)self->bunnies, (FlxBasic *)Bunny_new(AS3_INT((any_to_num(List_get(self->grassTiles, rx)) * 32)), 0));
 		}
 	} else {
@@ -815,10 +815,10 @@ void PlayState_nextPhase(PlayState *self)
 	if (self->phasesPaused) {
 		return;
 	}
-	if ((int64_t)self->phase < (int64_t)(AS3_NN(As3List *, self->PHASES)->length)) {
+	if ((int64_t)self->phase < (int64_t)(List_length(AS3_NN(As3List *, self->PHASES)))) {
 		currentPhase = ((As3List *)List_getObj(self->PHASES, self->phase));
 	} else {
-		p = AS3_INT(as3_mod((((int64_t)self->phase - (AS3_NN(As3List *, self->PHASES)->length))), 5));
+		p = AS3_INT(as3_mod((((int64_t)self->phase - (List_length(AS3_NN(As3List *, self->PHASES))))), 5));
 		currentPhase = ((As3List *)List_getObj(self->PHASES_CYCLE, p));
 	}
 	self->timeToNextPhase = any_to_num(List_get(currentPhase, 1));
@@ -896,7 +896,7 @@ void PlayState_spawnTrolls(PlayState *self, int32_t amount)
 void PlayState_updateTrollSpawn(PlayState *self)
 {
 	AS3_SELF(self);
-	if (((int64_t)(AS3_NN(As3List *, self->trollsToSpawn)->length) > (int64_t)0) && (self->trollSpawnTimer <= 0)) {
+	if (((int64_t)(List_length(AS3_NN(As3List *, self->trollsToSpawn))) > (int64_t)0) && (self->trollSpawnTimer <= 0)) {
 		Troll_go((Troll *)(AS3_AS(any_to_inst(List_shift(AS3_NN(As3List *, self->trollsToSpawn))), Troll)));
 		Troll_go((Troll *)(AS3_AS(any_to_inst(List_shift(AS3_NN(As3List *, self->trollsToSpawn))), Troll)));
 		self->trollSpawnTimer = PlayState_MIN_TROLL_SPAWNTIME;
@@ -978,17 +978,17 @@ void PlayState_setProgress(PlayState *self, const char *s)
 	PlayState_progressAll((PlayState *)self);
 	FlxG_flash(0xFFFFFFFFu, 3, any_obj(NULL), false);
 	FlxG_log(any_str(AS3_CAT("Skip to ", s)));
-	newDay = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("D(\\d+)"), any_str(""))), 1))));
-	ph = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("A(\\d+)"), any_str(""))), 1))));
-	playerX = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("X(\\d+)"), any_str(""))), 1))));
-	numBeggars = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("B(\\d+)"), any_str(""))), 1))));
-	numPoor = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("P(\\d+)"), any_str(""))), 1))));
-	numFarmers = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("F(\\d+)"), any_str(""))), 1))));
-	numHunters = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("H(\\d+)"), any_str(""))), 1))));
+	newDay = AS3_INT(parseInt(any_coerce_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("D(\\d+)"), any_str(""))), 1))));
+	ph = AS3_INT(parseInt(any_coerce_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("A(\\d+)"), any_str(""))), 1))));
+	playerX = AS3_INT(parseInt(any_coerce_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("X(\\d+)"), any_str(""))), 1))));
+	numBeggars = AS3_INT(parseInt(any_coerce_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("B(\\d+)"), any_str(""))), 1))));
+	numPoor = AS3_INT(parseInt(any_coerce_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("P(\\d+)"), any_str(""))), 1))));
+	numFarmers = AS3_INT(parseInt(any_coerce_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("F(\\d+)"), any_str(""))), 1))));
+	numHunters = AS3_INT(parseInt(any_coerce_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("H(\\d+)"), any_str(""))), 1))));
 	wallStages = RegExp_stringMatch(s, RegExp_new(any_str("W(\\d)(\\d)(\\d)(\\d)(\\d)(\\d)"), any_str("")));
-	castleStage = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("C(\\d)"), any_str(""))), 1))));
+	castleStage = AS3_INT(parseInt(any_coerce_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("C(\\d)"), any_str(""))), 1))));
 	shopSupply = RegExp_stringMatch(s, RegExp_new(any_str("S(\\d)(\\d)"), any_str("")));
-	gold = AS3_INT(parseInt(any_to_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("G(\\d)"), any_str(""))), 1))));
+	gold = AS3_INT(parseInt(any_coerce_str(List_get(RegExp_stringMatch(s, RegExp_new(any_str("G(\\d)"), any_str(""))), 1))));
 	while (FlxGroup_countLiving((FlxGroup *)self->beggars) < numBeggars) {
 		FlxGroup_add((FlxGroup *)self->beggars, (FlxBasic *)Citizen_new(AS3_INT(((Number)((self->kingdomRight + self->kingdomLeft)) / 2)), 0));
 	}
@@ -1014,10 +1014,10 @@ void PlayState_setProgress(PlayState *self, const char *s)
 		numHunters--;
 	}
 	for (i = 0; i < AS3_NN(FlxGroup *, self->walls)->length; i++) {
-		_t1 = AS3_INT(parseInt(any_to_str(List_get(wallStages, (int32_t)(uint32_t)(((int64_t)i + 1)))))), Wall_buildTo((Wall *)(AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->walls)->members, i)), Wall)), _t1, true);
+		_t1 = AS3_INT(parseInt(any_coerce_str(List_getN(wallStages, (Number)(((int64_t)i + 1)))))), Wall_buildTo((Wall *)(AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->walls)->members, i)), Wall)), _t1, true);
 	}
-	Shop_setSupply((Shop *)(AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->shops)->members, 0)), Shop)), AS3_INT(parseInt(any_to_str(List_get(shopSupply, 0)))));
-	Shop_setSupply((Shop *)(AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->shops)->members, 1)), Shop)), AS3_INT(parseInt(any_to_str(List_get(shopSupply, 1)))));
+	Shop_setSupply((Shop *)(AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->shops)->members, 0)), Shop)), AS3_INT(parseInt(any_coerce_str(List_get(shopSupply, 0)))));
+	Shop_setSupply((Shop *)(AS3_AS(any_to_inst(List_get(AS3_NN(FlxGroup *, self->shops)->members, 1)), Shop)), AS3_INT(parseInt(any_coerce_str(List_get(shopSupply, 1)))));
 	Castle_morph((Castle *)self->castle, castleStage);
 	Player_changeCoins((Player *)(AS3_AS((void *)self->player, Player)), (int32_t)(uint32_t)(((int64_t)gold - (AS3_NN(Player *, (AS3_AS((void *)self->player, Player)))->coins))));
 	self->phase = (int32_t)(uint32_t)(((int64_t)ph - 1));
@@ -1142,7 +1142,7 @@ void PlayState_showText(PlayState *self, const char *t)
 	if (t != NULL) {
 		AS3_STORE_FIELD(As3List *, self, self->textQueue, List_concat(AS3_NN(As3List *, self->textQueue), any_obj(as3_str_split(AS3_NN(const char *, t), "\n", 0x7fffffff))));
 	}
-	if (((int64_t)(AS3_NN(As3List *, self->textQueue)->length) > (int64_t)0) && (self->textTimeout <= 0)) {
+	if (((int64_t)(List_length(AS3_NN(As3List *, self->textQueue))) > (int64_t)0) && (self->textTimeout <= 0)) {
 		_t1 = self->text, FlxText_set_text(_t1, any_coerce_str((_t2 = List_shift(AS3_NN(As3List *, self->textQueue)))));
 		AS3_NN(FlxText *, self->text)->visible = true;
 		self->textTimeout = Math_max(PlayState_TEXT_MIN_TIME, (PlayState_TEXT_READ_SPEED * as3_strlen(AS3_NN(const char *, FlxText_get_text(self->text)))));

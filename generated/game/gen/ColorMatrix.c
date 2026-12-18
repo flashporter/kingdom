@@ -546,12 +546,12 @@ void ColorMatrix_normalize(ColorMatrix *self)
 	for (i = 0; i < 4; i++) {
 		sum = 0;
 		for (j = 0; j < 4; j++) {
-			sum += (any_to_num(List_get(self->matrix, AS3_INT((((Number)i * 5) + j)))) * any_to_num(List_get(self->matrix, AS3_INT((((Number)i * 5) + j)))));
+			sum += (any_to_num(List_getN(self->matrix, (((Number)i * 5) + j))) * any_to_num(List_getN(self->matrix, (((Number)i * 5) + j))));
 		}
 		sum = ((Number)1 / (Math_sqrt(sum)));
 		if (sum != 1) {
 			for (j = 0; j < 4; j++) {
-				List_set(self->matrix, AS3_INT((((Number)i * 5) + j)), any_num((any_to_num(List_get(self->matrix, AS3_INT((((Number)i * 5) + j)))) * sum)));
+				List_setN(self->matrix, (((Number)i * 5) + j), any_num((any_to_num(List_getN(self->matrix, (((Number)i * 5) + j))) * sum)));
 			}
 		}
 	}
@@ -859,7 +859,7 @@ void ColorMatrix_transformVector(ColorMatrix *self, As3List *values)
 	Number b = NAN;
 	Number a = NAN;
 	AS3_SELF(self);
-	if ((int64_t)(AS3_NN(As3List *, values)->length) != (int64_t)4) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, values))) != (int64_t)4) {
 		return;
 	}
 	r = any_to_num(any_add(any_num(((((any_to_num(List_get(values, 0)) * any_to_num(List_get(self->matrix, 0))) + (any_to_num(List_get(values, 1)) * any_to_num(List_get(self->matrix, 1)))) + (any_to_num(List_get(values, 2)) * any_to_num(List_get(self->matrix, 2)))) + (any_to_num(List_get(values, 3)) * any_to_num(List_get(self->matrix, 3))))), List_get(self->matrix, 4)));
@@ -916,9 +916,9 @@ void ColorMatrix_rotateColor(ColorMatrix *self, Number degrees, int32_t x, int32
 	AS3_SELF(self);
 	degrees *= ColorMatrix_RAD;
 	mat = List_slice(AS3_NN(As3List *, ColorMatrix_IDENTITY), 0, 0x7fffffff);
-	_t1 = mat, _t2 = (x + ((Number)x * 5)), _t6 = (_t3 = mat, _t4 = (y + ((Number)y * 5)), _t5 = cos(degrees), List_set(_t3, AS3_INT(_t4), any_num(_t5))), List_set(_t1, AS3_INT(_t2), _t6);
-	_t7 = mat, _t8 = (y + ((Number)x * 5)), _t9 = sin(degrees), List_set(_t7, AS3_INT(_t8), any_num(_t9));
-	_t10 = mat, _t11 = (x + ((Number)y * 5)), _t12 = (-(sin(degrees))), List_set(_t10, AS3_INT(_t11), any_num(_t12));
+	_t1 = mat, _t2 = (x + ((Number)x * 5)), _t6 = (_t3 = mat, _t4 = (y + ((Number)y * 5)), _t5 = cos(degrees), List_setN(_t3, _t4, any_num(_t5))), List_setN(_t1, _t2, _t6);
+	_t7 = mat, _t8 = (y + ((Number)x * 5)), _t9 = sin(degrees), List_setN(_t7, _t8, any_num(_t9));
+	_t10 = mat, _t11 = (x + ((Number)y * 5)), _t12 = (-(sin(degrees))), List_setN(_t10, _t11, any_num(_t12));
 	ColorMatrix_concat((ColorMatrix *)self, mat);
 }
 
@@ -927,8 +927,8 @@ void ColorMatrix_shearColor(ColorMatrix *self, int32_t x, int32_t y1_, Number d1
 	As3List *mat = NULL;
 	AS3_SELF(self);
 	mat = List_slice(AS3_NN(As3List *, ColorMatrix_IDENTITY), 0, 0x7fffffff);
-	List_set(mat, AS3_INT((y1_ + ((Number)x * 5))), any_num(d1));
-	List_set(mat, AS3_INT((y2 + ((Number)x * 5))), any_num(d2));
+	List_setN(mat, (y1_ + ((Number)x * 5)), any_num(d1));
+	List_setN(mat, (y2 + ((Number)x * 5)), any_num(d2));
 	ColorMatrix_concat((ColorMatrix *)self, mat);
 }
 

@@ -94,8 +94,8 @@ void Base64Decoder_decode(Base64Decoder *self, const char *encoded)
 		c = as3_str_charCodeAt(AS3_NN(const char *, encoded), (Number)(i));
 		if (c == Base64Decoder_ESCAPE_CHAR_CODE) {
 			_t1 = self->work, _t2 = self->count++, _t3 = (-1), List_set(_t1, _t2, any_num(_t3));
-		} else if (!any_eq(List_get(Base64Decoder_inverse, AS3_INT(c)), any_num(64))) {
-			_t4 = self->work, _t5 = self->count++, _t6 = List_get(Base64Decoder_inverse, AS3_INT(c)), List_set(_t4, _t5, _t6);
+		} else if (!any_eq(List_getN(Base64Decoder_inverse, c), any_num(64))) {
+			_t4 = self->work, _t5 = self->count++, _t6 = List_getN(Base64Decoder_inverse, c), List_set(_t4, _t5, _t6);
 		} else {
 			continue;
 		}

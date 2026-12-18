@@ -4,6 +4,9 @@
 static const GameVT ColorMatrixFilter_gvt = {
 	.BitmapFilter_clone = (void *)ColorMatrixFilter_clone,
 	.BitmapFilter_applyTo = (void *)ColorMatrixFilter_applyTo,
+	.BitmapFilter_padX = (void *)BitmapFilter_padX,
+	.BitmapFilter_padY = (void *)BitmapFilter_padY,
+	.BitmapFilter_filterKey = (void *)ColorMatrixFilter_filterKey,
 };
 static const As3GcRef ColorMatrixFilter_gcRefs[] = {
 	{(uint16_t)offsetof(ColorMatrixFilter, _matrix), 0},
@@ -49,7 +52,7 @@ void ColorMatrixFilter_set_matrix(ColorMatrixFilter *self, As3List *value)
 	}
 	AS3_STORE_FIELD(As3List *, self, self->_matrix, List_new());
 	for (i = 0; i < 20; i++) {
-		List_push(AS3_NN(As3List *, self->_matrix), any_num((((int64_t)i < (int64_t)(AS3_NN(As3List *, value)->length)) ? any_to_num(List_get(value, i)) : 0)));
+		List_push(AS3_NN(As3List *, self->_matrix), any_num((((int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, value)))) ? any_to_num(List_get(value, i)) : 0)));
 	}
 }
 
@@ -64,6 +67,18 @@ void ColorMatrixFilter_applyTo(ColorMatrixFilter *self, BitmapData *target, Bitm
 {
 	AS3_SELF(self);
 	FilterNative_colorMatrix(target, (const BitmapData *)source, (*sourceRect), (*destPoint), self->_matrix);
+}
+
+Number ColorMatrixFilter_filterKey(ColorMatrixFilter *self, Number h)
+{
+	int32_t i = 0;
+	AS3_SELF(self);
+	h = ((h * 0.97) + 6.0);
+	for (i = 0; i < 20; i++) {
+		h = ((h * 0.97) + (any_to_num(List_get(self->_matrix, i)) * ((2.3 + (i * 0.37)))));
+	}
+	return h;
+	return NAN;
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

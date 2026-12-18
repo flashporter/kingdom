@@ -164,9 +164,9 @@ BitmapData *PngDecoder_decode(As3Bytes *volatile b)
 		filter = (_t3 = data, _t4 = at++, As3Bytes_get(_t3, (int32_t)(_t4)));
 		for (i = 0; i < stride; i++) {
 			x0 = (_t5 = data, _t6 = at++, As3Bytes_get(_t5, (int32_t)(_t6)));
-			a = AS3_INT(any_to_num(((i >= bpp) ? List_get(row, (int32_t)(uint32_t)(((int64_t)i - bpp))) : any_num(0))));
+			a = AS3_INT(any_to_num(((i >= bpp) ? List_getN(row, (Number)(((int64_t)i - bpp))) : any_num(0))));
 			up = AS3_INT(any_to_num(List_get(prev, i)));
-			c = AS3_INT(any_to_num(((i >= bpp) ? List_get(prev, (int32_t)(uint32_t)(((int64_t)i - bpp))) : any_num(0))));
+			c = AS3_INT(any_to_num(((i >= bpp) ? List_getN(prev, (Number)(((int64_t)i - bpp))) : any_num(0))));
 			if (filter == 1) {
 				x0 += a;
 			} else if (filter == 2) {
@@ -202,7 +202,7 @@ int32_t PngDecoder_pngSample(As3List *row, int32_t n, int32_t depth)
 		return AS3_INT(any_to_num(List_get(row, n)));
 	}
 	if (depth == 16) {
-		return AS3_INT(any_to_num(List_get(row, AS3_INT(((Number)n * 2)))));
+		return AS3_INT(any_to_num(List_getN(row, ((Number)n * 2))));
 	}
 	bit = AS3_INT(((Number)n * depth));
 	v = ((AS3_SAR(AS3_INT(any_to_num(List_get(row, AS3_SAR(bit, 3)))), (int32_t)(uint32_t)((((int64_t)((int64_t)8 - depth) - ((bit & 7))))))) & (int32_t)(uint32_t)((((int64_t)(((int32_t)((uint32_t)1 << (depth & 31)))) - 1))));
@@ -234,14 +234,14 @@ uint32_t PngDecoder_pngPixel(As3List *row, int32_t x, int32_t ctype, int32_t dep
 	if (ctype == 3) {
 		bit = AS3_INT(((Number)x * depth));
 		index_ = AS3_INT(any_to_num(((depth == 8) ? List_get(row, x) : any_num(((AS3_SAR(AS3_INT(any_to_num(List_get(row, AS3_SAR(bit, 3)))), (int32_t)(uint32_t)((((int64_t)((int64_t)8 - depth) - ((bit & 7))))))) & (int32_t)(uint32_t)((((int64_t)(((int32_t)((uint32_t)1 << (depth & 31)))) - 1))))))));
-		rgb = AS3_UINT(any_to_num((((int64_t)index_ < (int64_t)(AS3_NN(As3List *, palette)->length)) ? List_get(palette, index_) : any_num(0))));
-		al = AS3_UINT(any_to_num((((int64_t)index_ < (int64_t)(AS3_NN(As3List *, alphas)->length)) ? List_get(alphas, index_) : any_num(255))));
+		rgb = AS3_UINT(any_to_num((((int64_t)index_ < (int64_t)(List_length(AS3_NN(As3List *, palette)))) ? List_get(palette, index_) : any_num(0))));
+		al = AS3_UINT(any_to_num((((int64_t)index_ < (int64_t)(List_length(AS3_NN(As3List *, alphas)))) ? List_get(alphas, index_) : any_num(255))));
 		return AS3_UINT(((((int32_t)((uint32_t)(int32_t)(al) << (24 & 31)))) | (int32_t)(rgb)));
 	}
 	if (ctype == 0) {
 		gb = AS3_INT(((Number)x * depth));
-		raw = AS3_INT(any_to_num(((depth == 16) ? any_num(((((int32_t)((uint32_t)(AS3_INT(any_to_num(List_get(row, AS3_INT(((Number)x * 2)))))) << (8 & 31)))) | AS3_INT(any_to_num(List_get(row, AS3_INT((((Number)x * 2) + 1))))))) : ((depth == 8) ? List_get(row, x) : any_num(((AS3_SAR(AS3_INT(any_to_num(List_get(row, AS3_SAR(gb, 3)))), (int32_t)(uint32_t)((((int64_t)((int64_t)8 - depth) - ((gb & 7))))))) & (int32_t)(uint32_t)((((int64_t)(((int32_t)((uint32_t)1 << (depth & 31)))) - 1)))))))));
-		g = AS3_INT(any_to_num(((depth == 16) ? List_get(row, AS3_INT(((Number)x * 2))) : any_num(((depth == 8) ? raw : PngDecoder_ctypeScale(raw, depth))))));
+		raw = AS3_INT(any_to_num(((depth == 16) ? any_num(((((int32_t)((uint32_t)(AS3_INT(any_to_num(List_getN(row, ((Number)x * 2))))) << (8 & 31)))) | AS3_INT(any_to_num(List_getN(row, (((Number)x * 2) + 1)))))) : ((depth == 8) ? List_get(row, x) : any_num(((AS3_SAR(AS3_INT(any_to_num(List_get(row, AS3_SAR(gb, 3)))), (int32_t)(uint32_t)((((int64_t)((int64_t)8 - depth) - ((gb & 7))))))) & (int32_t)(uint32_t)((((int64_t)(((int32_t)((uint32_t)1 << (depth & 31)))) - 1)))))))));
+		g = AS3_INT(any_to_num(((depth == 16) ? List_getN(row, ((Number)x * 2)) : any_num(((depth == 8) ? raw : PngDecoder_ctypeScale(raw, depth))))));
 		ga = AS3_UINT(((((trnsGrey >= 0) && (raw == trnsGrey))) ? 0 : 255));
 		return AS3_UINT(((((((int32_t)((uint32_t)(int32_t)(ga) << (24 & 31)))) | (((int32_t)((uint32_t)g << (16 & 31))))) | (((int32_t)((uint32_t)g << (8 & 31))))) | g));
 	}

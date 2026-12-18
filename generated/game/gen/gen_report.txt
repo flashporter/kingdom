@@ -1,8 +1,8 @@
 as2c report
-classes written: 233
+classes written: 236
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 102
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 104
   Accessibility
   AccessibilityProperties
   AsyncErrorEvent
@@ -45,9 +45,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FontWeight
   GameInput
   GlowFilter
+  GradientBevelFilter
+  GradientGlowFilter
   GradientType
-  GraphicsTrianglePath
-  IllegalOperationError
   InterpolationMethod
   InvalidSWFError
   JointStyle
@@ -55,6 +55,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   LoaderContext
   MemoryError
   MochiAd
+  MorphShape
   MouseCursor
   MouseCursorData
   Multitouch
@@ -79,6 +80,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StageOrientation
   StageOrientationEvent
   StageQuality
+  StaticText
   SwfCharacter
   SwfChunk
   SwfClip
@@ -106,11 +108,12 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgfn_sendToURL
   pkgfn_setInterval
 
-class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 7
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 8
   FlxG.as:481: _game._requestedState = new (FlxU.getClass(FlxU.getClassName(_game._state,false)))();
   FlxU.as:467: static public function getClass(Name:String):Class
   FlxU.as:469: return getDefinitionByName(Name) as Class;
   FlxPreloader.as:155: var mainClass:Class = Class(getDefinitionByName(className));
+  Loader.as:128: return getDefinitionByName(name) as Class;
   ApplicationDomain.as:25: return getDefinitionByName(name);
   ApplicationDomain.as:31: return getDefinitionByName(name) != null;
   PlayState.as:410: var classRef:Class = getDefinitionByName(objType) as Class;
@@ -126,5 +129,5 @@ texts by id (port/lang): 3 of 3 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 247
-  A ALT ANY B BACKSLASH BACKSPACE C CAPSLOCK COMMA CONTROL D DELETE DOWN E EIGHT END ENTER ESCAPE F FIVE FOUR G GET H HEAD HOME I INSERT Img L LBRACKET LEFT M MINUS N NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO ONE OPTIONS P PAGEDOWN PAGEUP PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT S SCOREBOARD_ID SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB TEXT THREE TWO U UP V W X Z ZERO _mochiad_ctr_failed addChild addEventListener align alive alpha ambient ambientAmount api_token api_url api_version apply args artist auto bitmapData blue boardID bottom call callbackID callbackMethod callbackObject callee cancel clear click close code coins color cols concat connect consumable contrast count current darkness data enabled enterFrame error errorCode event f fade float fog font get green handshake height histogram id id3 inc indent index init input item key keyDown kill lang last lc leading left length listenLC loaderInfo loaderURL log m matrix mochiad_options mouseDown mouseMove mouseUp mute n name newChannel numChildren object onClose onDataGet onDataPut onDisplay onError onEvent onReceive op open options os parameters paused phase play privateProperties progress properties push put rain red removeEventListener render resize retreat right round rows saturation save score screen scroll scrollFactor select send servURL services servicesURL setChildIndex size slice solid songName sound splice split stage stats status stop string substr t tag target text timeOfDay timeToNextPhase timer toJSON toString top type unload value volume w walk watch widget width wind x y
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 259
+  A ALT ANY B BACKSLASH BACKSPACE C CAPSLOCK COMMA CONTROL D DELETE DOWN E EIGHT END ENTER ESCAPE F FIVE FOUR G GET H HEAD HOME I INSERT Img L LBRACKET LEFT M MINUS N NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO ONE OPTIONS P PAGEDOWN PAGEUP PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT S SCOREBOARD_ID SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB TEXT THREE TWO U UP UTC V W X Z ZERO _mochiad_ctr_failed addChild addEventListener align alive alpha ambient ambientAmount api_token api_url api_version apply args artist auto bitmapData blue boardID bottom call callProperty callbackID callbackMethod callbackObject callee cancel clear click close code coins color cols concat connect consumable contrast count current darkness data deleteProperty enabled enterFrame error errorCode event f fade float fog font get getDescendants getProperty green handshake hasProperty height histogram id id3 inc indent index init input isAttribute item key keyDown kill lang last lc leading left length listenLC loaderInfo loaderURL log m matrix mochiad_options mouseDown mouseMove mouseUp mute n name newChannel nextName nextNameIndex nextValue numChildren object onClose onDataGet onDataPut onDisplay onError onEvent onReceive op open options os parameters paused phase play privateProperties progress properties push put rain red removeEventListener render resize retreat right round rows saturation save score screen scroll scrollFactor select send servURL services servicesURL setChildIndex setProperty size slice solid songName sound splice split stage stats status stop string substr t tag target text timeOfDay timeToNextPhase timer toJSON toString top type unload value volume w walk watch widget width wind x y z

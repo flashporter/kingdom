@@ -599,7 +599,7 @@ void MochiServices_initComChannels(void)
 		dyn_set_site(&_dx31, &MochiServices_class, any_obj(MochiServices__clip), "onReceive", any_fn(NULL, (void *)MochiServices_onReceive));
 		dyn_set_site(&_dx32, &MochiServices_class, any_obj(MochiServices__clip), "onEvent", any_fn(NULL, (void *)MochiServices_onEvent));
 		dyn_set_site(&_dx33, &MochiServices_class, any_obj(MochiServices__clip), "onError", any_fn4(_env, (void *)MochiServices_fn3, MochiServices_fn3_thunk, 0));
-		while ((int64_t)(AS3_NN(As3List *, MochiServices__queue)->length) > (int64_t)0) {
+		while ((int64_t)(List_length(AS3_NN(As3List *, MochiServices__queue))) > (int64_t)0) {
 			dyn_callv_site(&_dx34, &MochiServices_class, any_obj(MochiServices__mochiLocalConnection), "send", 3, (Any[]){any_str(MochiServices__sendChannelName), any_str("onReceive"), List_shift(AS3_NN(As3List *, MochiServices__queue))});
 		}
 	}
@@ -708,7 +708,7 @@ void MochiServices_flush(bool error)
 	Any request = ANY_NULL;
 	Any callback = ANY_NULL;
 	if ((MochiServices__clip != NULL) && (MochiServices__queue != NULL)) {
-		while ((int64_t)(AS3_NN(As3List *, MochiServices__queue)->length) > (int64_t)0) {
+		while ((int64_t)(List_length(AS3_NN(As3List *, MochiServices__queue))) > (int64_t)0) {
 			request = List_shift(AS3_NN(As3List *, MochiServices__queue));
 			callback = any_obj(NULL);
 			if (!any_is_null(request)) {
@@ -816,8 +816,8 @@ Any MochiServices_urlOptions(Any clip)
 	}
 	if (as3_str_truthy(options)) {
 		pairs = as3_str_split(AS3_NN(const char *, options), "&", 0x7fffffff);
-		for (i = 0; i < AS3_NN(As3List *, pairs)->length; i++) {
-			kv = ((As3List *)any_to_obj(dyn_callv_site(&_dx76, &MochiServices_class, List_get(pairs, AS3_INT(i)), "split", 1, (Any[]){any_str("=")})));
+		for (i = 0; i < List_length(AS3_NN(As3List *, pairs)); i++) {
+			kv = ((As3List *)any_to_obj(dyn_callv_site(&_dx76, &MochiServices_class, List_getN(pairs, i), "split", 1, (Any[]){any_str("=")})));
 			_t1 = opts, _t2 = pkgfn_unescape_call(any_coerce_str(List_get(kv, 0))), _t3 = pkgfn_unescape_call(any_coerce_str(List_get(kv, 1))), dyn_index_set_in(&MochiServices_class, _t1, any_str(_t2), any_str(_t3));
 		}
 	}
@@ -919,7 +919,7 @@ MovieClip *MochiServices_clickMovie(const char *url, Any cb)
 	As3Bytes_writeShort(cpool, 1);
 	As3Bytes_writeUTFBytes(cpool, AS3_CAT(url, " ", lc_name));
 	As3Bytes_writeByte(cpool, 0);
-	actionLength = (uint32_t)(((int64_t)((int64_t)(AS3_NN(As3List *, avm1_bytecode)->length) + (AS3_NN(As3Bytes *, cpool)->length)) + 4));
+	actionLength = (uint32_t)(((int64_t)((int64_t)(List_length(AS3_NN(As3List *, avm1_bytecode))) + (AS3_NN(As3Bytes *, cpool)->length)) + 4));
 	fileLength = (uint32_t)(((int64_t)actionLength + 35));
 	AS3_STORE_WB(const char *, AS3_NN(As3Bytes *, ba)->endian, Endian_LITTLE_ENDIAN);
 	As3Bytes_writeUTFBytes(ba, "FWS");

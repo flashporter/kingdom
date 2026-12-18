@@ -44,6 +44,7 @@ static const As3GcRef Shape_gcRefs[] = {
 	{(uint16_t)offsetof(Shape, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Shape, scale9Grid), 0},
 	{(uint16_t)offsetof(Shape, _clipBd), 0},
+	{(uint16_t)offsetof(Shape, _filterBd), 0},
 	{(uint16_t)offsetof(Shape, _cacheBd), 0},
 	{(uint16_t)offsetof(Shape, _ct), 0},
 	{(uint16_t)offsetof(Shape, _graphics), 0},
@@ -52,7 +53,7 @@ const As3Class Shape_class = {
 	"Shape", &DisplayObject_class, (void *(*)(void))Shape_new,
 	.gvt = &Shape_gvt,
 	.gcRefs = Shape_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Shape *Shape_new(void)

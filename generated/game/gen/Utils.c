@@ -172,11 +172,11 @@ void Utils_gradientOverlay(BitmapData *bitmap, As3List *colors, Number rotation,
 	matrix = as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix));
 	Matrix_createGradientBox((Matrix *)matrix, ((Number)bitmap->width / chunks), ((Number)bitmap->height / chunks), (rotation * Utils_DEG_TO_RAD), 0, 0);
 	s = Shape_new();
-	ratios = List_newLength((Number)(AS3_NN(As3List *, colors)->length));
-	alphas = List_newLength((Number)(AS3_NN(As3List *, colors)->length));
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, colors)->length); i++) {
+	ratios = List_newLength((Number)(List_length(AS3_NN(As3List *, colors))));
+	alphas = List_newLength((Number)(List_length(AS3_NN(As3List *, colors))));
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, colors))); i++) {
 		List_set(alphas, i, any_num(((Number)(AS3_SHR(AS3_INT(any_to_num(List_get(colors, i))), 24)) / 255)));
-		List_set(ratios, i, any_num((((i * (((Number)1 / (((int64_t)(AS3_NN(As3List *, colors)->length) - 1)))))) * 255)));
+		List_set(ratios, i, any_num((((i * (((Number)1 / (((int64_t)(List_length(AS3_NN(As3List *, colors))) - 1)))))) * 255)));
 	}
 	Graphics_beginGradientFill((Graphics *)(Shape_get_graphics(s)), "linear", colors, alphas, ratios, matrix, "pad", "rgb", 0);
 	Graphics_drawRect((Graphics *)(Shape_get_graphics(s)), 0, 0, ((Number)bitmap->width / chunks), ((Number)bitmap->height / chunks));
@@ -445,7 +445,7 @@ const char *Utils_toRoman(int32_t n)
 	int32_t i = 0;
 	int32_t c = 0;
 	s = "";
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, Utils_ROMAN_LETTERS)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, Utils_ROMAN_LETTERS))); i++) {
 		c = AS3_INT(as3_floor(((Number)n / (any_to_num(List_get(Utils_ROMAN_VALUES, i))))));
 		n = AS3_INT((n - (c * any_to_num(List_get(Utils_ROMAN_VALUES, i)))));
 		while (c > 0) {

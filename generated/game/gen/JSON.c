@@ -193,7 +193,7 @@ Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const
 			item = (_t1 = dyn_index_in(&JSON_class, value, any_num(i)), _t2 = fn, _t3 = keys, _t4 = indent, _t5 = inner, _t6 = value, _t7 = as3_num_str(i), JSON_write(_t1, _t2, _t3, _t4, _t5, _t6, _t7, seen));
 			List_push(AS3_NN(As3List *, parts), (any_strict_eq(item, ANY_UNDEF) ? any_str("null") : item));
 		}
-		if ((int64_t)(AS3_NN(As3List *, parts)->length) == (int64_t)0) {
+		if ((int64_t)(List_length(AS3_NN(As3List *, parts))) == (int64_t)0) {
 			return any_str("[]");
 		}
 		if (as3_streq(indent, "")) {
@@ -234,13 +234,13 @@ Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const
 			List_push(AS3_NN(As3List *, names), any_str(k));
 		}
 	}
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, names)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, names))); i++) {
 		v = JSON_write(dyn_index_in(&JSON_class, value, List_get(names, i)), fn, keys, indent, inner, value, any_coerce_str(List_get(names, i)), seen);
 		if (!any_strict_eq(v, ANY_UNDEF)) {
 			List_push(AS3_NN(As3List *, parts), any_str(AS3_CAT(JSON_quote(any_coerce_str(List_get(names, i))), ((as3_streq(indent, "") ? ":" : ": ")), any_to_str(v))));
 		}
 	}
-	if ((int64_t)(AS3_NN(As3List *, parts)->length) == (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, parts))) == (int64_t)0) {
 		return any_str("{}");
 	}
 	if (as3_streq(indent, "")) {

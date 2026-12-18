@@ -86,11 +86,13 @@ const As3Class *const As3_classTable[] = {
 	&GraphicsPathCommand_class,
 	&GraphicsSolidFill_class,
 	&GraphicsStroke_class,
+	&GraphicsTrianglePath_class,
 	&GridFitType_class,
 	&HTTPStatusEvent_class,
 	&Haze_class,
 	&IOError_class,
 	&IOErrorEvent_class,
+	&IllegalOperationError_class,
 	&IndexBuffer3D_class,
 	&Input_class,
 	&InteractiveObject_class,
@@ -132,6 +134,7 @@ const As3Class *const As3_classTable[] = {
 	&Preloader_class,
 	&Program3D_class,
 	&ProgressEvent_class,
+	&Proxy_class,
 	&RangeError_class,
 	&Reed_class,
 	&ReferenceError_class,
@@ -442,6 +445,8 @@ static const As3StaticInfo statics[] = {
 	{"DisplayObject.clipsDrawn", &DisplayObject_clipsDrawn, sizeof(DisplayObject_clipsDrawn)},
 	{"DisplayObject.CLIP_STILL", &DisplayObject_CLIP_STILL, sizeof(DisplayObject_CLIP_STILL)},
 	{"DisplayObject.CLIP_GPU_MIN", &DisplayObject_CLIP_GPU_MIN, sizeof(DisplayObject_CLIP_GPU_MIN)},
+	{"DisplayObject.FILTER_MAX_PIXELS", &DisplayObject_FILTER_MAX_PIXELS, sizeof(DisplayObject_FILTER_MAX_PIXELS)},
+	{"DisplayObject._ignoreSelfFilter", &DisplayObject__ignoreSelfFilter, sizeof(DisplayObject__ignoreSelfFilter)},
 	{"DisplayObject.layerTarget", &DisplayObject_layerTarget, sizeof(DisplayObject_layerTarget)},
 	{"DisplayObject.layerPool", &DisplayObject_layerPool, sizeof(DisplayObject_layerPool)},
 	{"DisplayObject.layerUsed", &DisplayObject_layerUsed, sizeof(DisplayObject_layerUsed)},
@@ -834,6 +839,7 @@ static const As3StaticInfo statics[] = {
 	{"Sound.<inited>", &Sound_inited, sizeof(Sound_inited)},
 	{"Sound.SAMPLED_MAX", &Sound_SAMPLED_MAX, sizeof(Sound_SAMPLED_MAX)},
 	{"Sound.extracted", &Sound_extracted, sizeof(Sound_extracted)},
+	{"Sound.lastExtracted", &Sound_lastExtracted, sizeof(Sound_lastExtracted)},
 	{"SoundChannel.<inited>", &SoundChannel_inited, sizeof(SoundChannel_inited)},
 	{"SoundChannel._live", &SoundChannel__live, sizeof(SoundChannel__live)},
 	{"SoundMixer.<inited>", &SoundMixer_inited, sizeof(SoundMixer_inited)},
@@ -1080,7 +1086,7 @@ static const As3StaticInfo statics[] = {
 
 /* static initialisers of every class (AS3 runs them when a class is first used) */
 extern const As3ClassInfo As3_reflect[]; /* reflect.c */
-void Game_static_init(void)
+void As3_gameTablesInit(void)
 {
 	As3_reflectTable = As3_reflect;
 	As3_staticTable = statics;

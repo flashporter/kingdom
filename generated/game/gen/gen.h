@@ -87,6 +87,7 @@ typedef struct GraphicsPath GraphicsPath;
 typedef struct GraphicsPathCommand GraphicsPathCommand;
 typedef struct GraphicsSolidFill GraphicsSolidFill;
 typedef struct GraphicsStroke GraphicsStroke;
+typedef struct GraphicsTrianglePath GraphicsTrianglePath;
 typedef struct GridFitType GridFitType;
 typedef struct HTTPStatusEvent HTTPStatusEvent;
 typedef struct Haze Haze;
@@ -95,6 +96,7 @@ typedef struct IGraphicsData IGraphicsData;
 typedef struct IGraphicsFill IGraphicsFill;
 typedef struct IOError IOError;
 typedef struct IOErrorEvent IOErrorEvent;
+typedef struct IllegalOperationError IllegalOperationError;
 typedef struct IndexBuffer3D IndexBuffer3D;
 typedef struct Input Input;
 typedef struct InteractiveObject InteractiveObject;
@@ -136,6 +138,7 @@ typedef struct PngDecoder PngDecoder;
 typedef struct Preloader Preloader;
 typedef struct Program3D Program3D;
 typedef struct ProgressEvent ProgressEvent;
+typedef struct Proxy Proxy;
 typedef struct RangeError RangeError;
 typedef struct Reed Reed;
 typedef struct ReferenceError ReferenceError;
@@ -291,6 +294,15 @@ typedef struct GameVT {
 	void *IEventDispatcher_willTrigger;
 	void *BitmapFilter_clone;
 	void *BitmapFilter_applyTo;
+	void *BitmapFilter_padX;
+	void *BitmapFilter_padY;
+	void *BitmapFilter_filterKey;
+	void *Proxy_getProperty;
+	void *Proxy_setProperty;
+	void *Proxy_hasProperty;
+	void *Proxy_deleteProperty;
+	void *Proxy_nextNameIndex;
+	void *Proxy_nextName;
 	void *Buildable_canBuild;
 	void *Buildable_build;
 	void *Workable_needsWork;
@@ -970,6 +982,13 @@ extern const char Mouse_ImgDefaultCursor[];
 	Number _clipSeen; \
 	int32_t _clipStill; \
 	int32_t _clipFrame; \
+	BitmapData *_filterBd; \
+	Number _filterKey; \
+	int32_t _filterW; \
+	int32_t _filterH; \
+	Number _filterOffX; \
+	Number _filterOffY; \
+	int32_t _filterFrame; \
 	BitmapData *_cacheBd; \
 	int32_t _cacheKey; \
 	Number _cacheMa; \
@@ -1028,6 +1047,12 @@ extern const char Mouse_ImgDefaultCursor[];
 	const char *joints; \
 	Number miterLimit; \
 	void *fill;
+#define GRAPHICSTRIANGLEPATH_FIELDS \
+	AS3_OBJECT_FIELDS \
+	As3List *indices; \
+	As3List *vertices; \
+	As3List *uvtData; \
+	const char *culling;
 #define INTERACTIVEOBJECT_FIELDS \
 	DISPLAYOBJECT_FIELDS \
 	bool mouseEnabled; \
@@ -1205,6 +1230,8 @@ extern const char Mouse_ImgDefaultCursor[];
 	int32_t data32PerVertex;
 #define EOFERROR_FIELDS \
 	IOERROR_FIELDS
+#define ILLEGALOPERATIONERROR_FIELDS \
+	ERROR_FIELDS
 #define IOERROR_FIELDS \
 	ERROR_FIELDS
 #define ERROREVENT_FIELDS \
@@ -1475,6 +1502,7 @@ extern const char Mouse_ImgDefaultCursor[];
 	Number _height; \
 	int32_t _scrollV; \
 	As3List *_lines; \
+	As3List *_runs; \
 	int32_t _selBegin; \
 	int32_t _selEnd; \
 	int32_t _anchor; \
@@ -1525,6 +1553,8 @@ extern const char Mouse_ImgDefaultCursor[];
 #define FLASH_UI_MOUSE_FIELDS \
 	AS3_OBJECT_FIELDS
 #define ENDIAN_FIELDS \
+	AS3_OBJECT_FIELDS
+#define PROXY_FIELDS \
 	AS3_OBJECT_FIELDS
 #define PKGFN_SETTIMEOUT_FIELDS \
 	AS3_OBJECT_FIELDS
@@ -1747,7 +1777,7 @@ extern const char MenuState_PezImg[];
 #define MOCHIEVENTS_FIELDS \
 	AS3_OBJECT_FIELDS
 #define MOCHIINVENTORY_FIELDS \
-	AS3_OBJECT_FIELDS \
+	PROXY_FIELDS \
 	struct As3Dict *_dyn; \
 	Timer *_timer; \
 	Any _consumableProperties; \
@@ -3469,6 +3499,8 @@ extern Number DisplayObject_hitLocalY;
 extern int32_t DisplayObject_clipsDrawn;
 extern int32_t DisplayObject_CLIP_STILL;
 extern int32_t DisplayObject_CLIP_GPU_MIN;
+extern int32_t DisplayObject_FILTER_MAX_PIXELS;
+extern DisplayObject *DisplayObject__ignoreSelfFilter;
 extern BitmapData *DisplayObject_layerTarget;
 extern As3List *DisplayObject_layerPool;
 extern int32_t DisplayObject_layerUsed;
@@ -3550,6 +3582,8 @@ void DisplayObject_renderContent(DisplayObject *self, BitmapData *target, Matrix
 void DisplayObject_renderTree(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 void DisplayObject_renderClipped(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
 void DisplayObject_showClip(BitmapData *target, BitmapData *picture, int32_t x0, int32_t y0_, int32_t w, int32_t h);
+void DisplayObject_renderFiltered(DisplayObject *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+void DisplayObject_drawFilteredPic(BitmapData *target, BitmapData *pic, Number x0, Number y0_, int32_t w, int32_t h, ColorTransform *ct);
 Number DisplayObject_clipKey(DisplayObject *self, As3List *cm, As3List *maskM, ColorTransform *ct, int32_t x0, int32_t y0_, int32_t w, int32_t h);
 Number DisplayObject_mixMatrix(Number h, As3List *m, int32_t x0, int32_t y0_);
 As3List *DisplayObject_rectThrough(Number x, Number y, Number w, Number h, As3List *m);
@@ -3587,6 +3621,7 @@ bool DisplayObjectContainer_hitTestPoint(DisplayObjectContainer *self, Number x,
 InteractiveObject *DisplayObjectContainer_mouseTargetAt(DisplayObjectContainer *self, Number x, Number y);
 As3List *DisplayObjectContainer_getObjectsUnderPoint(DisplayObjectContainer *self, Point *point);
 void DisplayObjectContainer_adoptDocument(DisplayObjectContainer *self, DisplayObject *child);
+void DisplayObjectContainer_documentReady(DisplayObjectContainer *self, DisplayObject *doc);
 DisplayObject *DisplayObjectContainer_addChild(DisplayObjectContainer *self, DisplayObject *child);
 DisplayObject *DisplayObjectContainer_addChildAt(DisplayObjectContainer *self, DisplayObject *child, int32_t index_);
 void DisplayObjectContainer_broadcastTree(DisplayObject *o, const char *type);
@@ -3643,6 +3678,8 @@ void Graphics_drawRoundRect(Graphics *self, Number x, Number y, Number width, Nu
 void Graphics_drawCircle(Graphics *self, Number x, Number y, Number radius);
 void Graphics_drawEllipse(Graphics *self, Number x, Number y, Number width, Number height);
 void Graphics_drawPath(Graphics *self, As3List *commands, As3List *data, const char *winding);
+void Graphics_drawTriangles(Graphics *self, As3List *vertices, As3List *indices, As3List *uvtData, const char *culling);
+As3List *Graphics_uvFill(As3List *fill, As3List *uvt, int32_t stride, int32_t i0, int32_t i1, int32_t i2, Number x0, Number y0_, Number x1, Number y1_, Number x2, Number y2);
 void Graphics_drawGraphicsData(Graphics *self, As3List *graphicsData);
 void Graphics_copyFrom(Graphics *self, Graphics *source);
 As3List *Graphics_bounds(Graphics *self);
@@ -3726,6 +3763,16 @@ void GraphicsStroke_ctor(GraphicsStroke *self, Number thickness, bool pixelHinti
 void GraphicsStroke_static_init(void);
 void GraphicsStroke_fields(GraphicsStroke *self);
 
+/* ---- flash/display/GraphicsTrianglePath.as ---- */
+struct GraphicsTrianglePath {
+	GRAPHICSTRIANGLEPATH_FIELDS
+};
+extern const As3Class GraphicsTrianglePath_class;
+GraphicsTrianglePath *GraphicsTrianglePath_new(As3List *indices, As3List *vertices, As3List *uvtData, const char *culling);
+void GraphicsTrianglePath_ctor(GraphicsTrianglePath *self, As3List *indices, As3List *vertices, As3List *uvtData, const char *culling);
+void GraphicsTrianglePath_static_init(void);
+void GraphicsTrianglePath_fields(GraphicsTrianglePath *self);
+
 /* ---- flash/display/IGraphicsData.as ---- */
 
 /* ---- flash/display/IGraphicsFill.as ---- */
@@ -3790,10 +3837,12 @@ bool Loader_isPicture(const char *url);
 bool Loader_endsWith(const char *u, const char *x);
 void Loader_failSoon(Loader *self, const char *url);
 void Loader_load(Loader *self, URLRequest *request, Any context);
+const char *Loader_movieClassName(const char *url);
+const void *Loader_translatedMovie(const char *url);
 void Loader_loadBytes(Loader *self, Any bytes, Any context);
 BitmapData *Loader_decodePng(As3Bytes *b);
 int32_t Loader_swfFrames(As3Bytes *b);
-void Loader_finish(Loader *self, DisplayObject *c, As3List *sounds);
+void Loader_finish(Loader *self, DisplayObject *c, As3List *sounds, const void *movie);
 void Loader_unload(Loader *self);
 void Loader_unloadAndStop(Loader *self, bool gc);
 void Loader_close(Loader *self);
@@ -4165,6 +4214,16 @@ void EOFError_ctor(EOFError *self, const char *message, int32_t id);
 void EOFError_static_init(void);
 void EOFError_fields(EOFError *self);
 
+/* ---- flash/errors/IllegalOperationError.as ---- */
+struct IllegalOperationError {
+	ILLEGALOPERATIONERROR_FIELDS
+};
+extern const As3Class IllegalOperationError_class;
+IllegalOperationError *IllegalOperationError_new(const char *message, int32_t id);
+void IllegalOperationError_ctor(IllegalOperationError *self, const char *message, int32_t id);
+void IllegalOperationError_static_init(void);
+void IllegalOperationError_fields(IllegalOperationError *self);
+
 /* ---- flash/errors/IOError.as ---- */
 struct IOError {
 	IOERROR_FIELDS
@@ -4453,12 +4512,23 @@ BitmapFilter *BitmapFilter_new(void);
 void BitmapFilter_ctor(BitmapFilter *self);
 BitmapFilter *BitmapFilter_clone(BitmapFilter *self);
 void BitmapFilter_applyTo(BitmapFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+int32_t BitmapFilter_padX(BitmapFilter *self);
+int32_t BitmapFilter_padY(BitmapFilter *self);
+Number BitmapFilter_filterKey(BitmapFilter *self, Number h);
 void BitmapFilter_boxBlur(As3List *px, int32_t w, int32_t h, int32_t rx, int32_t ry, int32_t passes);
 void BitmapFilter_blurLine(As3List *px, As3List *tmp, int32_t w, int32_t h, int32_t r, bool horizontal);
 int32_t BitmapFilter_index(int32_t line, int32_t i, int32_t w, bool horizontal);
 As3List *BitmapFilter_read(BitmapData *source, Rectangle *r);
 void BitmapFilter_write(BitmapData *target, As3List *px, int32_t w, int32_t h, Point *p);
 uint32_t BitmapFilter_over(uint32_t src, uint32_t dst);
+As3List *BitmapFilter_alphaPlane(As3List *src, int32_t w, int32_t h, bool invert, Number blurX, Number blurY, int32_t quality);
+uint32_t BitmapFilter_planeAt(As3List *plane, int32_t w, int32_t h, int32_t x, int32_t y, uint32_t outside);
+uint32_t BitmapFilter_gradientAt(As3List *colors, As3List *alphas, As3List *ratios, Number v);
+Number BitmapFilter_ratio(As3List *ratios, int32_t i, int32_t n);
+uint32_t BitmapFilter_stop(As3List *colors, As3List *alphas, int32_t i);
+uint32_t BitmapFilter_mix(uint32_t a, uint32_t b, Number t);
+uint32_t BitmapFilter_fade(uint32_t c, Number k);
+uint32_t BitmapFilter_gradientPut(uint32_t s, uint32_t g, const char *type, bool knockout);
 void BitmapFilter_shadow(BitmapData *target, BitmapData *source, Rectangle *r, Point *p, uint32_t color, Number alpha, Number blurX, Number blurY, Number strength, int32_t quality, Number dx, Number dy, bool inner, bool knockout, bool hideObject);
 void BitmapFilter_static_init(void);
 void BitmapFilter_fields(BitmapFilter *self);
@@ -4472,6 +4542,9 @@ BlurFilter *BlurFilter_new(Number blurX, Number blurY, int32_t quality);
 void BlurFilter_ctor(BlurFilter *self, Number blurX, Number blurY, int32_t quality);
 BitmapFilter *BlurFilter_clone(BlurFilter *self);
 void BlurFilter_applyTo(BlurFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+int32_t BlurFilter_padX(BlurFilter *self);
+int32_t BlurFilter_padY(BlurFilter *self);
+Number BlurFilter_filterKey(BlurFilter *self, Number h);
 void BlurFilter_static_init(void);
 void BlurFilter_fields(BlurFilter *self);
 
@@ -4486,6 +4559,7 @@ As3List *ColorMatrixFilter_get_matrix(ColorMatrixFilter *self);
 void ColorMatrixFilter_set_matrix(ColorMatrixFilter *self, As3List *value);
 BitmapFilter *ColorMatrixFilter_clone(ColorMatrixFilter *self);
 void ColorMatrixFilter_applyTo(ColorMatrixFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint);
+Number ColorMatrixFilter_filterKey(ColorMatrixFilter *self, Number h);
 void ColorMatrixFilter_static_init(void);
 void ColorMatrixFilter_fields(ColorMatrixFilter *self);
 
@@ -4615,6 +4689,7 @@ struct Sound {
 extern const As3Class Sound_class;
 extern int32_t Sound_SAMPLED_MAX;
 extern Sound *Sound_extracted;
+extern Sound *Sound_lastExtracted;
 Sound *Sound_new(URLRequest *stream, SoundLoaderContext *context);
 void Sound_ctor(Sound *self, URLRequest *stream, SoundLoaderContext *context);
 void Sound_loadEmbedded(Sound *self, const char *embedName);
@@ -4624,6 +4699,7 @@ void Sound_toPcm(As3Bytes *from, uint32_t values, bool short16, As3Bytes *to);
 Number Sound_get_length(Sound *self);
 uint32_t Sound_get_bytesLoaded(Sound *self);
 int32_t Sound_get_bytesTotal(Sound *self);
+bool Sound_playable(Sound *self);
 SoundChannel *Sound_play(Sound *self, Number startTime, int32_t loops, SoundTransform *sndTransform);
 SoundChannel *Sound_playSampled(Sound *self, As3Bytes *data, SoundTransform *sndTransform);
 SoundChannel *Sound_begin(int32_t id, Number startTime, int32_t loops, SoundTransform *sndTransform);
@@ -5043,6 +5119,17 @@ TextFormat *TextField_get_defaultTextFormat(TextField *self);
 void TextField_set_defaultTextFormat(TextField *self, TextFormat *f);
 void TextField_setTextFormat(TextField *self, TextFormat *format, int32_t beginIndex, int32_t endIndex);
 TextFormat *TextField_getTextFormat(TextField *self, int32_t beginIndex, int32_t endIndex);
+void TextField_shared(TextFormat *f, TextFormat *g);
+int32_t TextField_runAt(TextField *self, int32_t index_);
+TextFormat *TextField_formatAt(TextField *self, int32_t index_);
+int32_t TextField_runEnd(TextField *self, int32_t r);
+void TextField_formatRange(TextField *self, TextFormat *format, int32_t b, int32_t e);
+As3List *TextField_splitRuns(As3List *runs, int32_t index_);
+void TextField_spliceRuns(TextField *self, int32_t b, int32_t e, int32_t n);
+void TextField_setRuns(TextField *self, As3List *runs);
+int32_t TextField_sizeOf(TextFormat *f);
+int32_t TextField_spacingOf(TextFormat *f);
+int32_t TextField_leadingOf(TextFormat *f);
 const char *TextField_fontName(TextField *self);
 int32_t TextField_fontSize(TextField *self);
 const char *TextField_get_text(TextField *self);
@@ -5053,6 +5140,11 @@ void TextField_insertXMLText(TextField *self, int32_t beginIndex, int32_t endInd
 void TextField_replaceText(TextField *self, int32_t beginIndex, int32_t endIndex, const char *newText);
 const char *TextField_get_htmlText(TextField *self);
 void TextField_set_htmlText(TextField *self, const char *value);
+const char *TextField_htmlChar(const char *out, const char *c, TextFormat *cur, As3List *parts);
+void TextField_htmlParts(TextField *self, const char *out, As3List *parts);
+bool TextField_sameRuns(TextField *self, As3List *runs);
+const char *TextField_htmlRuns(TextField *self);
+const char *TextField_htmlPart(const char *s, TextFormat *f);
 bool TextField_sameFormat(TextFormat *a, TextFormat *b);
 TextFormat *TextField_htmlTag(TextField *self, const char *raw, const char *tag, TextFormat *cur, As3List *open);
 const char *TextField_htmlAttr(const char *raw, const char *tag, const char *name);
@@ -5073,6 +5165,12 @@ As3List *TextField_contentRect(TextField *self);
 bool TextField_contentBox(TextField *self);
 void TextField_autoSizeNow(TextField *self);
 int32_t TextField_widthOf(TextField *self, const char *s);
+int32_t TextField_widthIn(const char *s, TextFormat *f);
+int32_t TextField_widthRange(TextField *self, int32_t from, int32_t to);
+void TextField_lineBox(TextField *self, As3List *line);
+int32_t TextField_rowHeight(TextField *self, As3List *lines, int32_t row);
+Number TextField_rowTop(TextField *self, As3List *lines, int32_t row);
+int32_t TextField_visibleFrom(TextField *self, int32_t row);
 As3List *TextField_layout(TextField *self);
 int32_t TextField_lineHeight(TextField *self);
 int32_t TextField_get_numLines(TextField *self);
@@ -5105,10 +5203,11 @@ void TextField_edited(TextField *self, bool back);
 void TextField_moveCaret(TextField *self, int32_t by);
 void TextField_insert(TextField *self, const char *ch);
 bool TextField_allowed(TextField *self, const char *s);
-Number TextField_lineX(TextField *self, Number lineWidth);
+Number TextField_lineX(TextField *self, Number lineWidth, int32_t start);
 bool TextField_pixelContent(TextField *self);
 int32_t TextField_contentCacheKey(TextField *self);
 void TextField_renderContent(TextField *self, BitmapData *target, Matrix *m, ColorTransform *ct);
+void TextField_renderRuns(TextField *self, BitmapData *target, Matrix *m, As3List *lines, Number rm, Number gm, Number bm, Number am, Number ro, Number go, Number bo, Number ao);
 void TextField_static_init(void);
 void TextField_fields(TextField *self);
 extern bool TextField_inited;
@@ -5330,6 +5429,27 @@ Endian *Endian_new(void);
 void Endian_ctor(Endian *self);
 void Endian_static_init(void);
 void Endian_fields(Endian *self);
+
+/* ---- flash/utils/Proxy.as ---- */
+struct Proxy {
+	PROXY_FIELDS
+};
+extern const As3Class Proxy_class;
+Proxy *Proxy_new(void);
+void Proxy_ctor(Proxy *self);
+Any Proxy_notImplemented(const char *method);
+Any Proxy_getProperty(Proxy *self, Any name);
+void Proxy_setProperty(Proxy *self, Any name, Any value);
+Any Proxy_callProperty(Proxy *self, Any name, As3List *rest);
+bool Proxy_hasProperty(Proxy *self, Any name);
+bool Proxy_deleteProperty(Proxy *self, Any name);
+Any Proxy_getDescendants(Proxy *self, Any name);
+bool Proxy_isAttribute(Proxy *self, Any name);
+int32_t Proxy_nextNameIndex(Proxy *self, int32_t index_);
+const char *Proxy_nextName(Proxy *self, int32_t index_);
+Any Proxy_nextValue(Proxy *self, int32_t index_);
+void Proxy_static_init(void);
+void Proxy_fields(Proxy *self);
 
 /* ---- flash/utils/setTimeout.as ---- */
 struct pkgfn_setTimeout {
@@ -7199,6 +7319,114 @@ static inline void *VF_BitmapFilter_applyTo(const void *self)
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->BitmapFilter_applyTo != NULL ? t->BitmapFilter_applyTo : (void *)BitmapFilter_applyTo;
 }
+static inline int32_t V_BitmapFilter_padX(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_padX != NULL) { return ((int32_t (*)(void *))t->BitmapFilter_padX)(self); }
+	return BitmapFilter_padX((BitmapFilter *)self);
+}
+static inline void *VF_BitmapFilter_padX(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_padX != NULL ? t->BitmapFilter_padX : (void *)BitmapFilter_padX;
+}
+static inline int32_t V_BitmapFilter_padY(void *self)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_padY != NULL) { return ((int32_t (*)(void *))t->BitmapFilter_padY)(self); }
+	return BitmapFilter_padY((BitmapFilter *)self);
+}
+static inline void *VF_BitmapFilter_padY(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_padY != NULL ? t->BitmapFilter_padY : (void *)BitmapFilter_padY;
+}
+static inline Number V_BitmapFilter_filterKey(void *self, Number a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->BitmapFilter_filterKey != NULL) { return ((Number (*)(void *, Number))t->BitmapFilter_filterKey)(self, a0); }
+	return BitmapFilter_filterKey((BitmapFilter *)self, a0);
+}
+static inline void *VF_BitmapFilter_filterKey(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->BitmapFilter_filterKey != NULL ? t->BitmapFilter_filterKey : (void *)BitmapFilter_filterKey;
+}
+static inline Any V_Proxy_getProperty(void *self, Any a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->Proxy_getProperty != NULL) { return ((Any (*)(void *, Any))t->Proxy_getProperty)(self, a0); }
+	return Proxy_getProperty((Proxy *)self, a0);
+}
+static inline void *VF_Proxy_getProperty(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->Proxy_getProperty != NULL ? t->Proxy_getProperty : (void *)Proxy_getProperty;
+}
+static inline void V_Proxy_setProperty(void *self, Any a0, Any a1)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->Proxy_setProperty != NULL) { ((void (*)(void *, Any, Any))t->Proxy_setProperty)(self, a0, a1); return; }
+	Proxy_setProperty((Proxy *)self, a0, a1);
+}
+static inline void *VF_Proxy_setProperty(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->Proxy_setProperty != NULL ? t->Proxy_setProperty : (void *)Proxy_setProperty;
+}
+static inline bool V_Proxy_hasProperty(void *self, Any a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->Proxy_hasProperty != NULL) { return ((bool (*)(void *, Any))t->Proxy_hasProperty)(self, a0); }
+	return Proxy_hasProperty((Proxy *)self, a0);
+}
+static inline void *VF_Proxy_hasProperty(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->Proxy_hasProperty != NULL ? t->Proxy_hasProperty : (void *)Proxy_hasProperty;
+}
+static inline bool V_Proxy_deleteProperty(void *self, Any a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->Proxy_deleteProperty != NULL) { return ((bool (*)(void *, Any))t->Proxy_deleteProperty)(self, a0); }
+	return Proxy_deleteProperty((Proxy *)self, a0);
+}
+static inline void *VF_Proxy_deleteProperty(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->Proxy_deleteProperty != NULL ? t->Proxy_deleteProperty : (void *)Proxy_deleteProperty;
+}
+static inline int32_t V_Proxy_nextNameIndex(void *self, int32_t a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->Proxy_nextNameIndex != NULL) { return ((int32_t (*)(void *, int32_t))t->Proxy_nextNameIndex)(self, a0); }
+	return Proxy_nextNameIndex((Proxy *)self, a0);
+}
+static inline void *VF_Proxy_nextNameIndex(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->Proxy_nextNameIndex != NULL ? t->Proxy_nextNameIndex : (void *)Proxy_nextNameIndex;
+}
+static inline const char * V_Proxy_nextName(void *self, int32_t a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->Proxy_nextName != NULL) { return ((const char * (*)(void *, int32_t))t->Proxy_nextName)(self, a0); }
+	return Proxy_nextName((Proxy *)self, a0);
+}
+static inline void *VF_Proxy_nextName(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->Proxy_nextName != NULL ? t->Proxy_nextName : (void *)Proxy_nextName;
+}
 static inline bool V_Buildable_canBuild(void *self)
 {
 	AS3_SELF(self); /* Flash: TypeError #1009 */
@@ -7255,9 +7483,9 @@ static inline Buildable *as3_as_Buildable(const void *o) { return as3_is_Buildab
 extern const As3Class IEventDispatcher_class;
 static inline bool as3_is_IEventDispatcher(const void *o) { return o != NULL && (as3_is(o, &EventDispatcher_class)); }
 static inline IEventDispatcher *as3_as_IEventDispatcher(const void *o) { return as3_is_IEventDispatcher(o) ? (IEventDispatcher *)o : NULL; }
-/* interface IGraphicsData: GraphicsBitmapFill, GraphicsEndFill, GraphicsPath, GraphicsSolidFill, GraphicsStroke */
+/* interface IGraphicsData: GraphicsBitmapFill, GraphicsEndFill, GraphicsPath, GraphicsSolidFill, GraphicsStroke, GraphicsTrianglePath */
 extern const As3Class IGraphicsData_class;
-static inline bool as3_is_IGraphicsData(const void *o) { return o != NULL && (as3_is(o, &GraphicsBitmapFill_class) || as3_is(o, &GraphicsEndFill_class) || as3_is(o, &GraphicsPath_class) || as3_is(o, &GraphicsSolidFill_class) || as3_is(o, &GraphicsStroke_class)); }
+static inline bool as3_is_IGraphicsData(const void *o) { return o != NULL && (as3_is(o, &GraphicsBitmapFill_class) || as3_is(o, &GraphicsEndFill_class) || as3_is(o, &GraphicsPath_class) || as3_is(o, &GraphicsSolidFill_class) || as3_is(o, &GraphicsStroke_class) || as3_is(o, &GraphicsTrianglePath_class)); }
 static inline IGraphicsData *as3_as_IGraphicsData(const void *o) { return as3_is_IGraphicsData(o) ? (IGraphicsData *)o : NULL; }
 /* interface IGraphicsFill: GraphicsBitmapFill, GraphicsEndFill, GraphicsSolidFill */
 extern const As3Class IGraphicsFill_class;

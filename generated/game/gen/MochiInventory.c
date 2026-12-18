@@ -38,6 +38,14 @@ const char *MochiInventory_VALUE_ERROR = "InvValueError";
 const char *MochiInventory_NOT_READY = "InvNotReady";
 MochiEventDispatcher *MochiInventory__dispatcher;
 
+static const GameVT MochiInventory_gvt = {
+	.Proxy_getProperty = (void *)MochiInventory_getProperty,
+	.Proxy_setProperty = (void *)MochiInventory_setProperty,
+	.Proxy_hasProperty = (void *)MochiInventory_hasProperty,
+	.Proxy_deleteProperty = (void *)MochiInventory_deleteProperty,
+	.Proxy_nextNameIndex = (void *)MochiInventory_nextNameIndex,
+	.Proxy_nextName = (void *)MochiInventory_nextName,
+};
 static const As3GcRef MochiInventory_gcRefs[] = {
 	{(uint16_t)offsetof(MochiInventory, _dyn), 0},
 	{(uint16_t)offsetof(MochiInventory, _timer), 0},
@@ -46,7 +54,8 @@ static const As3GcRef MochiInventory_gcRefs[] = {
 	{(uint16_t)offsetof(MochiInventory, _storeSync), 1},
 };
 const As3Class MochiInventory_class = {
-	"MochiInventory", NULL, (void *(*)(void))MochiInventory_new,
+	"MochiInventory", &Proxy_class, (void *(*)(void))MochiInventory_new,
+	.gvt = &MochiInventory_gvt,
 	.gcRefs = MochiInventory_gcRefs,
 	.gcRefCount = 5,
 };
@@ -57,6 +66,7 @@ MochiInventory *MochiInventory_new(void)
 		MochiInventory_static_init();
 	MochiInventory *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MochiInventory_class;
+	Proxy_fields((Proxy *)self);
 	AS3_STORE_WB_ANY(self->_consumableProperties, ANY_NULL);
 	self->_outstandingID = NAN;
 	self->_syncID = NAN;
@@ -67,6 +77,7 @@ MochiInventory *MochiInventory_new(void)
 
 void MochiInventory_ctor(MochiInventory *self)
 {
+	SUPER(Proxy_ctor((Proxy *)self));
 	(MochiCoins_inited ? (void)0 : MochiCoins_static_init()), MochiCoins_addEventListener((*((MochiCoins_inited ? (void)0 : MochiCoins_static_init()), &MochiCoins_ITEM_OWNED)), any_fn(self, (void *)MochiInventory_itemOwned));
 	(MochiCoins_inited ? (void)0 : MochiCoins_static_init()), MochiCoins_addEventListener((*((MochiCoins_inited ? (void)0 : MochiCoins_static_init()), &MochiCoins_ITEM_NEW)), any_fn(self, (void *)MochiInventory_newItems));
 	(MochiSocial_inited ? (void)0 : MochiSocial_static_init()), MochiSocial_addEventListener((*((MochiSocial_inited ? (void)0 : MochiSocial_static_init()), &MochiSocial_LOGGED_IN)), any_fn(self, (void *)MochiInventory_loggedIn));
@@ -295,14 +306,14 @@ void MochiInventory_setProperty(MochiInventory *self, Any name, Any value)
 int32_t MochiInventory_nextNameIndex(MochiInventory *self, int32_t index_)
 {
 	AS3_SELF(self);
-	return AS3_INT(((((int64_t)index_ >= (int64_t)(AS3_NN(As3List *, self->_names)->length))) ? 0 : (Number)((((int64_t)index_ + 1)))));
+	return AS3_INT(((((int64_t)index_ >= (int64_t)(List_length(AS3_NN(As3List *, self->_names))))) ? 0 : (Number)((((int64_t)index_ + 1)))));
 	return 0;
 }
 
 const char *MochiInventory_nextName(MochiInventory *self, int32_t index_)
 {
 	AS3_SELF(self);
-	return any_coerce_str(List_get(self->_names, (int32_t)(uint32_t)(((int64_t)index_ - 1))));
+	return any_coerce_str(List_getN(self->_names, (Number)(((int64_t)index_ - 1))));
 	return NULL;
 }
 

@@ -354,9 +354,9 @@ void Citizen_checkGuard(Citizen *self)
 	int32_t i = 0;
 	FlxPoint *pos = NULL;
 	AS3_SELF(self);
-	if ((self->action == Citizen_IDLE) && ((int64_t)(AS3_NN(As3List *, AS3_NN(Castle *, self->castle)->archer_positions)->length) > (int64_t)0)) {
+	if ((self->action == Citizen_IDLE) && ((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(Castle *, self->castle)->archer_positions))) > (int64_t)0)) {
 		if (Math_abs((AS3_NN(Castle *, self->castle)->x - self->x)) < 192) {
-			for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, AS3_NN(Castle *, self->castle)->archer_positions)->length); i++) {
+			for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(Castle *, self->castle)->archer_positions))); i++) {
 				pos = AS3_ITEM_TO(FlxPoint *, List_get(AS3_NN(Castle *, self->castle)->archer_positions, i), List_getObj(AS3_NN(Castle *, self->castle)->archer_positions, i), &FlxPoint_class);
 				if (Math_abs(((AS3_NN(Castle *, self->castle)->x + AS3_NN(FlxPoint *, pos)->x) - self->x)) < 4) {
 					self->x = (AS3_NN(Castle *, self->castle)->x + AS3_NN(FlxPoint *, pos)->x);

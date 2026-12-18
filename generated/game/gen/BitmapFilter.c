@@ -4,6 +4,9 @@
 static const GameVT BitmapFilter_gvt = {
 	.BitmapFilter_clone = (void *)BitmapFilter_clone,
 	.BitmapFilter_applyTo = (void *)BitmapFilter_applyTo,
+	.BitmapFilter_padX = (void *)BitmapFilter_padX,
+	.BitmapFilter_padY = (void *)BitmapFilter_padY,
+	.BitmapFilter_filterKey = (void *)BitmapFilter_filterKey,
 };
 const As3Class BitmapFilter_class = {
 	"BitmapFilter", NULL, (void *(*)(void))BitmapFilter_new,
@@ -37,6 +40,29 @@ void BitmapFilter_applyTo(BitmapFilter *self, BitmapData *target, BitmapData *so
 {
 	AS3_SELF(self);
 	BitmapData_copyPixels((BitmapData *)target, (const BitmapData *)source, (*sourceRect), (*destPoint), false);
+}
+
+/* margin in pixels the filter can paint outside the object's bounds */
+int32_t BitmapFilter_padX(BitmapFilter *self)
+{
+	AS3_SELF(self);
+	return 0;
+	return 0;
+}
+
+int32_t BitmapFilter_padY(BitmapFilter *self)
+{
+	AS3_SELF(self);
+	return 0;
+	return 0;
+}
+
+/* mixes the filter's current parameters into h for DisplayObject's filter cache */
+Number BitmapFilter_filterKey(BitmapFilter *self, Number h)
+{
+	AS3_SELF(self);
+	return ((h * 0.97) + 1.0);
+	return NAN;
 }
 
 /* ---- helpers for the filters --------------------------------------------------------------- */
@@ -186,73 +212,131 @@ uint32_t BitmapFilter_over(uint32_t src, uint32_t dst)
 	return 0;
 }
 
-/* a shadow / glow: the source's alpha, blurred, in one colour, `dx` `dy` away, under the source */
-void BitmapFilter_shadow(BitmapData *target, BitmapData *source, Rectangle *r, Point *p, uint32_t color, Number alpha, Number blurX, Number blurY, Number strength, int32_t quality, Number dx, Number dy, bool inner, bool knockout, bool hideObject)
+/* the source's alpha (inverted for an inner glow), blurred, as 0..255 per pixel (gradient filters) */
+As3List *BitmapFilter_alphaPlane(As3List *src, int32_t w, int32_t h, bool invert, Number blurX, Number blurY, int32_t quality)
 {
-	int32_t w = 0;
-	int32_t h = 0;
-	As3List *src = NULL;
-	As3List *sh = NULL;
-	int32_t ox = 0;
-	int32_t oy = 0;
-	int32_t y = 0;
-	int32_t x = 0;
-	int32_t sx = 0;
-	int32_t sy = 0;
-	uint32_t a = 0;
-	uint32_t rgb = 0;
+	As3List *plane = NULL;
 	int32_t i = 0;
-	Number sa = NAN;
-	uint32_t s = 0;
-	uint32_t shadowPx = 0;
-	uint32_t inside = 0;
+	uint32_t a = 0;
 	As3List *_t1;
 	int32_t _t2;
 	int32_t _t3;
 	int32_t _t4;
 	int32_t _t5;
-	As3List *_t6;
-	int32_t _t7;
-	uint32_t _t8;
-	As3List *_t9;
-	int32_t _t10;
-	Number _t11;
-	As3List *_t12;
-	int32_t _t13;
-	uint32_t _t14;
-	w = AS3_INT(r->width);
-	h = AS3_INT(r->height);
-	src = BitmapFilter_read(source, r);
-	sh = Vector_make(List_filled(AS3_INT(((Number)w * h)), any_num(0)), false);
-	ox = AS3_INT(Math_round(dx));
-	oy = AS3_INT(Math_round(dy));
-	for (y = 0; y < h; y++) {
-		for (x = 0; x < w; x++) {
-			sx = (int32_t)(uint32_t)(((int64_t)x - ox));
-			sy = (int32_t)(uint32_t)(((int64_t)y - oy));
-			a = AS3_UINT(((((((sx >= 0) && (sy >= 0)) && (sx < w)) && (sy < h))) ? (Number)(AS3_SHR((int32_t)(AS3_UINT(any_to_num(List_get(src, AS3_INT((((Number)sy * w) + sx)))))), 24)) : 0));
-			if (inner) {
-				a = (uint32_t)(((int64_t)255 - a));
-			}
-			List_set(sh, AS3_INT((((Number)y * w) + x)), any_num(AS3_UINT(((int32_t)((uint32_t)(int32_t)(a) << (24 & 31))))));
-		}
-	}
-	_t1 = sh, _t2 = w, _t3 = h, _t4 = AS3_INT(((Number)blurX / 2)), _t5 = AS3_INT(((Number)blurY / 2)), BitmapFilter_boxBlur(_t1, _t2, _t3, _t4, _t5, AS3_INT(Math_max(1, quality)));
-	rgb = AS3_UINT(((int32_t)(color) & 0xFFFFFF));
+	plane = Vector_make(List_filled(AS3_INT(((Number)w * h)), any_num(0)), false);
 	for (i = 0; i < ((Number)w * h); i++) {
-		sa = Math_min(255, (((AS3_SHR((int32_t)(AS3_UINT(any_to_num(List_get(sh, i)))), 24)) * strength) * alpha));
-		s = AS3_UINT(any_to_num(List_get(src, i)));
-		shadowPx = AS3_UINT(((((int32_t)((uint32_t)(int32_t)(AS3_UINT(sa)) << (24 & 31)))) | (int32_t)(rgb)));
-		if (inner) {
-			inside = AS3_UINT(((((int32_t)((uint32_t)(int32_t)(AS3_UINT(Math_min(255, ((Number)(sa * (AS3_SHR((int32_t)(s), 24))) / 255)))) << (24 & 31)))) | (int32_t)(rgb)));
-			_t6 = sh, _t7 = i, _t8 = (knockout ? inside : BitmapFilter_over(inside, s)), List_set(_t6, _t7, any_num(_t8));
-		} else if (knockout || hideObject) {
-			_t9 = sh, _t10 = i, _t11 = (knockout ? ((((int32_t)((uint32_t)(int32_t)(AS3_UINT(Math_max(0, (sa - (AS3_SHR((int32_t)(s), 24)))))) << (24 & 31)))) | (int32_t)(rgb)) : (Number)(shadowPx)), List_set(_t9, _t10, any_num(AS3_UINT(_t11)));
-		} else {
-			_t12 = sh, _t13 = i, _t14 = BitmapFilter_over(s, shadowPx), List_set(_t12, _t13, any_num(_t14));
-		}
+		a = AS3_SHR((int32_t)(AS3_UINT(any_to_num(List_get(src, i)))), 24);
+		List_set(plane, i, any_num(AS3_UINT(((int32_t)((uint32_t)(AS3_INT(((invert ? (Number)(((int64_t)255 - a)) : (Number)(a))))) << (24 & 31))))));
 	}
-	BitmapFilter_write(target, sh, w, h, p);
+	_t1 = plane, _t2 = w, _t3 = h, _t4 = AS3_INT(((Number)blurX / 2)), _t5 = AS3_INT(((Number)blurY / 2)), BitmapFilter_boxBlur(_t1, _t2, _t3, _t4, _t5, AS3_INT(Math_max(1, quality)));
+	for (i = 0; i < ((Number)w * h); i++) {
+		List_set(plane, i, any_num(AS3_SHR((int32_t)(AS3_UINT(any_to_num(List_get(plane, i)))), 24)));
+	}
+	return plane;
+	return NULL;
+}
+
+/* a plane's value at x, y (`outside` past its edges) */
+uint32_t BitmapFilter_planeAt(As3List *plane, int32_t w, int32_t h, int32_t x, int32_t y, uint32_t outside)
+{
+	return ((((((x >= 0) && (y >= 0)) && (x < w)) && (y < h))) ? AS3_UINT(any_to_num(List_get(plane, AS3_INT((((Number)y * w) + x))))) : outside);
+	return 0;
+}
+
+/* the colour of a gradient (colors, alphas 0..1, ratios 0..255) at position v (0..255), as ARGB */
+uint32_t BitmapFilter_gradientAt(As3List *colors, As3List *alphas, As3List *ratios, Number v)
+{
+	int32_t n = 0;
+	Number r0 = NAN;
+	int32_t i = 0;
+	Number r1 = NAN;
+	Number t = NAN;
+	uint32_t c0 = 0;
+	uint32_t c1 = 0;
+	int32_t _t1;
+	int32_t _t2;
+	int32_t _t3;
+	n = AS3_INT(((colors == NULL) ? 0 : (Number)(List_length(AS3_NN(As3List *, colors)))));
+	if (n == 0) {
+		return 0;
+	}
+	r0 = BitmapFilter_ratio(ratios, 0, n);
+	if ((n == 1) || (v <= r0)) {
+		return BitmapFilter_stop(colors, alphas, 0);
+	}
+	for (i = 1; i < n; i++) {
+		r1 = BitmapFilter_ratio(ratios, i, n);
+		if (v <= r1) {
+			t = ((r1 > r0) ? ((Number)((v - r0)) / ((r1 - r0))) : 1);
+			c0 = BitmapFilter_stop(colors, alphas, (int32_t)(uint32_t)(((int64_t)i - 1)));
+			c1 = BitmapFilter_stop(colors, alphas, i);
+			return AS3_UINT((_t3 = (_t2 = (_t1 = (((int32_t)((uint32_t)(int32_t)(BitmapFilter_mix(AS3_SHR((int32_t)(c0), 24), AS3_SHR((int32_t)(c1), 24), t)) << (24 & 31)))), (_t1 | (((int32_t)((uint32_t)(int32_t)(BitmapFilter_mix(AS3_UINT(((AS3_SAR((int32_t)(c0), 16)) & 255)), AS3_UINT(((AS3_SAR((int32_t)(c1), 16)) & 255)), t)) << (16 & 31)))))), (_t2 | (((int32_t)((uint32_t)(int32_t)(BitmapFilter_mix(AS3_UINT(((AS3_SAR((int32_t)(c0), 8)) & 255)), AS3_UINT(((AS3_SAR((int32_t)(c1), 8)) & 255)), t)) << (8 & 31)))))), (_t3 | (int32_t)(BitmapFilter_mix(AS3_UINT(((int32_t)(c0) & 255)), AS3_UINT(((int32_t)(c1) & 255)), t)))));
+		}
+		r0 = r1;
+	}
+	return BitmapFilter_stop(colors, alphas, (int32_t)(uint32_t)(((int64_t)n - 1)));
+	return 0;
+}
+
+Number BitmapFilter_ratio(As3List *ratios, int32_t i, int32_t n)
+{
+	return (((ratios != NULL) && ((int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, ratios))))) ? any_to_num(List_get(ratios, i)) : (((n > 1) ? ((Number)((Number)i * 255) / (((int64_t)n - 1))) : 0)));
+	return NAN;
+}
+
+uint32_t BitmapFilter_stop(As3List *colors, As3List *alphas, int32_t i)
+{
+	Number a = NAN;
+	int32_t _t1;
+	a = (((alphas != NULL) && ((int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, alphas))))) ? any_to_num(List_get(alphas, i)) : 1);
+	return AS3_UINT((_t1 = (((int32_t)((uint32_t)(int32_t)(AS3_UINT(Math_round((Math_max(0, Math_min(1, a)) * 255)))) << (24 & 31)))), (_t1 | (((int32_t)(AS3_UINT(any_to_num(List_get(colors, i)))) & 0xFFFFFF)))));
+	return 0;
+}
+
+uint32_t BitmapFilter_mix(uint32_t a, uint32_t b, Number t)
+{
+	uint32_t _t1;
+	Number _t2;
+	return AS3_UINT(Math_round((_t1 = a, (_t1 + (((_t2 = (Number)(b), (_t2 - (Number)(a)))) * t)))));
+	return 0;
+}
+
+/* ARGB with its alpha scaled by k (0..1) */
+uint32_t BitmapFilter_fade(uint32_t c, Number k)
+{
+	uint32_t _t1;
+	return AS3_UINT(((((int32_t)((uint32_t)(int32_t)(AS3_UINT(Math_round((_t1 = (AS3_SHR((int32_t)(c), 24)), (_t1 * Math_max(0, Math_min(1, k))))))) << (24 & 31)))) | (((int32_t)(c) & 0xFFFFFF))));
+	return 0;
+}
+
+/* a gradient filter's colour g put with the source pixel s: inner tints the object (its alpha */
+/* stays), outer goes under it, full over it; knockout leaves the object out */
+uint32_t BitmapFilter_gradientPut(uint32_t s, uint32_t g, const char *type, bool knockout)
+{
+	Number sa = NAN;
+	Number k = NAN;
+	int32_t _t1;
+	int32_t _t2;
+	int32_t _t3;
+	sa = ((Number)(AS3_SHR((int32_t)(s), 24)) / 255);
+	if (as3_streq(type, "inner")) {
+		if (knockout) {
+			return BitmapFilter_fade(g, sa);
+		}
+		k = ((Number)(AS3_SHR((int32_t)(g), 24)) / 255);
+		return AS3_UINT((_t3 = (_t2 = (_t1 = (((int32_t)(s) & (int32_t)(0xFF000000u))), (_t1 | (((int32_t)((uint32_t)(int32_t)(BitmapFilter_mix(AS3_UINT(((AS3_SAR((int32_t)(s), 16)) & 255)), AS3_UINT(((AS3_SAR((int32_t)(g), 16)) & 255)), k)) << (16 & 31)))))), (_t2 | (((int32_t)((uint32_t)(int32_t)(BitmapFilter_mix(AS3_UINT(((AS3_SAR((int32_t)(s), 8)) & 255)), AS3_UINT(((AS3_SAR((int32_t)(g), 8)) & 255)), k)) << (8 & 31)))))), (_t3 | (int32_t)(BitmapFilter_mix(AS3_UINT(((int32_t)(s) & 255)), AS3_UINT(((int32_t)(g) & 255)), k)))));
+	}
+	if (as3_streq(type, "outer")) {
+		return (knockout ? BitmapFilter_fade(g, (1 - sa)) : BitmapFilter_over(s, g));
+	}
+	return (knockout ? g : BitmapFilter_over(g, s));
+	return 0;
+}
+
+/* a shadow / glow: the source's alpha, blurred, in one colour, `dx` `dy` away, under the source */
+void BitmapFilter_shadow(BitmapData *target, BitmapData *source, Rectangle *r, Point *p, uint32_t color, Number alpha, Number blurX, Number blurY, Number strength, int32_t quality, Number dx, Number dy, bool inner, bool knockout, bool hideObject)
+{
+	FilterNative_shadow(target, (const BitmapData *)source, (*r), (*p), color, alpha, blurX, blurY, strength, quality, dx, dy, inner, knockout, hideObject);
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

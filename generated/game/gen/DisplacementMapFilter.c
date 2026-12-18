@@ -4,6 +4,9 @@
 static const GameVT DisplacementMapFilter_gvt = {
 	.BitmapFilter_clone = (void *)DisplacementMapFilter_clone,
 	.BitmapFilter_applyTo = (void *)DisplacementMapFilter_applyTo,
+	.BitmapFilter_padX = (void *)BitmapFilter_padX,
+	.BitmapFilter_padY = (void *)BitmapFilter_padY,
+	.BitmapFilter_filterKey = (void *)BitmapFilter_filterKey,
 };
 static const As3GcRef DisplacementMapFilter_gcRefs[] = {
 	{(uint16_t)offsetof(DisplacementMapFilter, mapBitmap), 0},

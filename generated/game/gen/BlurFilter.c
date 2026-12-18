@@ -4,6 +4,9 @@
 static const GameVT BlurFilter_gvt = {
 	.BitmapFilter_clone = (void *)BlurFilter_clone,
 	.BitmapFilter_applyTo = (void *)BlurFilter_applyTo,
+	.BitmapFilter_padX = (void *)BlurFilter_padX,
+	.BitmapFilter_padY = (void *)BlurFilter_padY,
+	.BitmapFilter_filterKey = (void *)BlurFilter_filterKey,
 };
 const As3Class BlurFilter_class = {
 	"BlurFilter", &BitmapFilter_class, NULL,
@@ -39,16 +42,31 @@ BitmapFilter *BlurFilter_clone(BlurFilter *self)
 
 void BlurFilter_applyTo(BlurFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint)
 {
-	As3List *px = NULL;
-	As3List *_t1;
-	int32_t _t2;
-	int32_t _t3;
-	int32_t _t4;
-	int32_t _t5;
 	AS3_SELF(self);
-	px = BitmapFilter_read(source, sourceRect);
-	_t1 = px, _t2 = AS3_INT(sourceRect->width), _t3 = AS3_INT(sourceRect->height), _t4 = AS3_INT(((Number)self->blurX / 2)), _t5 = AS3_INT(((Number)self->blurY / 2)), BitmapFilter_boxBlur(_t1, _t2, _t3, _t4, _t5, AS3_INT(Math_max(1, self->quality)));
-	BitmapFilter_write(target, px, AS3_INT(sourceRect->width), AS3_INT(sourceRect->height), destPoint);
+	FilterNative_blur(target, (const BitmapData *)source, (*sourceRect), (*destPoint), self->blurX, self->blurY, self->quality);
+}
+
+int32_t BlurFilter_padX(BlurFilter *self)
+{
+	Number _t1;
+	AS3_SELF(self);
+	return AS3_INT(((self->blurX > 0) ? Math_min(64, (_t1 = ceil((self->blurX * 0.5)), (_t1 * Math_max(1, Math_min(3, self->quality))))) : 0));
+	return 0;
+}
+
+int32_t BlurFilter_padY(BlurFilter *self)
+{
+	Number _t1;
+	AS3_SELF(self);
+	return AS3_INT(((self->blurY > 0) ? Math_min(64, (_t1 = ceil((self->blurY * 0.5)), (_t1 * Math_max(1, Math_min(3, self->quality))))) : 0));
+	return 0;
+}
+
+Number BlurFilter_filterKey(BlurFilter *self, Number h)
+{
+	AS3_SELF(self);
+	return (((((((((h * 0.97) + 2.0)) * 0.97) + (self->blurX * 3.1)) + (self->blurY * 5.3))) * 0.97) + (self->quality * 7.1));
+	return NAN;
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

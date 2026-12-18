@@ -78,7 +78,7 @@ As3List *ApplicationDomain_getQualifiedDefinitionNames(ApplicationDomain *self)
 	AS3_SELF(self);
 	out = Vector_make(List_new(), false);
 	names = NativeClasses_names();
-	for (i = 0; (names != NULL) && ((int64_t)i < (int64_t)(AS3_NN(As3List *, names)->length)); i++) {
+	for (i = 0; (names != NULL) && ((int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, names)))); i++) {
 		List_push(AS3_NN(As3List *, out), any_str(any_coerce_str(List_get(names, i))));
 	}
 	return out;

@@ -106,7 +106,7 @@ void Minimap_draw(Minimap *self)
 	int32_t i = 0;
 	AS3_SELF(self);
 	FlxSprite_fill((FlxSprite *)self, AS3_UINT(0x55000000));
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->members)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, self->members))); i++) {
 		Minimap_drawDot((Minimap *)self, AS3_ITEM_TO(FlxBasic *, List_get(self->members, i), List_getObj(self->members, i), &FlxBasic_class), AS3_UINT(any_to_num(List_get(self->colors, i))));
 	}
 	self->dirty = true;

@@ -127,7 +127,7 @@ void Castle_morph(Castle *self, int32_t stage)
 	uint32_t _i1;
 	As3List *_l1;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(As3List *, self, self->archer_positions, ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &Castle_class, dyn_index_in(&Castle_class, any_obj(Castle_ARCHER_POSITIONS), List_get(Castle_ARCHER_POSITION_INDEX, stage)), "slice", 0, NULL))));
+	AS3_STORE_FIELD(As3List *, self, self->archer_positions, ((As3List *)any_to_obj(dyn_callv_site(&_dx1, &Castle_class, List_index_in(&Castle_class, Castle_ARCHER_POSITIONS, List_get(Castle_ARCHER_POSITION_INDEX, stage)), "slice", 0, NULL))));
 	for (_l1 = AS3_NN(FlxGroup *, self->archers)->members, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
@@ -163,7 +163,7 @@ void Castle_morph(Castle *self, int32_t stage)
 void Castle_build(Castle *self)
 {
 	AS3_SELF(self);
-	if ((int64_t)self->stage < (int64_t)(AS3_NN(As3List *, Castle_ARCHER_POSITION_INDEX)->length)) {
+	if ((int64_t)self->stage < (int64_t)(List_length(AS3_NN(As3List *, Castle_ARCHER_POSITION_INDEX)))) {
 		self->t = 0;
 		(Utils_inited ? (void)0 : Utils_static_init()), Utils_explode((FlxSprite *)self, AS3_NN(PlayState *, self->playstate)->gibs, 0.4, 4, true);
 		Castle_morph((Castle *)self, (int32_t)(uint32_t)(((int64_t)self->stage + 1)));
